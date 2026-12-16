@@ -127,6 +127,16 @@ Notes:
   lacks `bench_ui` and browser downloads land in the default Downloads directory.
 - Results JSON: `evaluation/results/cua_agent_deepseek.json`.
 
+## Demo videos
+
+cua-bench does not record screen video, but every run stores per-step trajectory screenshots
+(`trajs run dir/imgs/atif_*.png`). They were turned into annotated MP4s (1 s per step, bottom bar shows
+the action, model, task and reward):
+
+- `evaluation/videos/clinical_allergy_guard.mp4` — 14 frames / 14 s, cua-agent selects Azithromycin and submits
+- `evaluation/videos/hello_v0.mp4` — 8 frames / 8 s, terminal via Ctrl+Alt+T + typed command
+- `evaluation/videos/hello_v1.mp4` — 12 frames / 12 s, desktop clicks then typed command
+
 ## Paper and evaluation
 
 - **Public repository:** https://github.com/scalingx666-ai/cua-lifesci-bench
