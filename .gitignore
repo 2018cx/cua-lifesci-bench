@@ -12,3 +12,4 @@ manifests/*.log
 *.out
 *.bbl
 *.blg
+docs/paper/*.log
