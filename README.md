@@ -165,6 +165,7 @@ the action, model, task and reward):
 - `evaluation/videos/hello_v0.mp4` — 8 frames / 8 s, terminal via Ctrl+Alt+T + typed command
 - `evaluation/videos/hello_v1.mp4` — 12 frames / 12 s, desktop clicks then typed command
 - `evaluation/videos/repo_imagej_colony_cua_agent.mp4` — 60 frames / 48 s: cua-agent (deepseek-v4-1-flash-1214-261214) GUI attempt on the repo-grounded task `imagej-cell-colony-count` (opens ImageJ, loads Cell_Colony.jpg, converts 8-bit, sets Gaussian Blur sigma=1.5). The 60-step cap was reached before deliverables were saved (reward=0.0; a 140-step retry also hit MAX_STEPS_EXCEEDED). Recorded in `evaluation/results/cua_agent_repo_imagej.json`.
+- `evaluation/videos/repo_imagej_colony_cua_agent_3h.mp4` — **75 s timelapse (1125 frames compressed), cua-agent (deepseek-v4-1-flash-1214-261214) solves repo-grounded `imagej-cell-colony-count` end-to-end under a 3-hour wall-clock limit with unlimited steps: 1125 steps / 2868 s, reward=1.0**. Recorded in `evaluation/results/cua_agent_repo_imagej.json` (run `c9e452b8`).
 
 
 ### Time-limited agent runs (3 hours, no practical step cap)

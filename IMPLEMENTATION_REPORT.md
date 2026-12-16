@@ -153,3 +153,8 @@ PyMOL 打 `patch_pymol.py` 兼容 Python 3.12 无 `imp` 模块问题），推送
 - 镜像升级 `localhost:5000/lifesci-gui:1.3` 固定 scikit-image==0.26.0、lifelines==0.30.3（并保留 wfdb 6.3.0、biopython 1.88、sklearn 1.6.1 等）。
 - 每个任务 5 个离线单测；真实 cua-bench 沙箱逐个跑 oracle：10/10 reward=1.0（18-82s），结果 `evaluation/results/repo_bio_oracle.json`。
 - cua-agent 时长上限改为 3 小时墙钟（不限制步数），补丁与脚本见 evaluation/patches/cua_bench_time_limit.patch、evaluation/run_cua_agent_time_limited.sh。
+
+## 13. 3 小时墙钟上限 agent 实测成功（2026-12-16）
+
+- 用 `CUA_AGENT_TIME_LIMIT_S=10800`、`--max-steps 1000000` 重跑 `imagej-cell-colony-count`（run `c9e452b8`）：cua-agent（openai/deepseek-v4-1-flash-1214-261214）1125 步、2868 秒（约 48 分钟）完成全部 ImageJ 交付物，真实沙箱评测 reward=1.0。
+- 成功轨迹时间压缩视频：`evaluation/videos/repo_imagej_colony_cua_agent_3h.mp4`（75 秒，2250 帧，1280x870）；记录 `evaluation/results/cua_agent_repo_imagej.json`。
