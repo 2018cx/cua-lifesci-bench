@@ -3,8 +3,8 @@
 
 Real microscopy images are licensed artifacts; for an offline, redistributable
 benchmark we synthesize 8-bit grayscale TIFFs whose positive-pixel fraction is
-known by construction. The ImageJ task checker validates the *exported* CSV
-range, not these pixels, so the images only need to be valid openable TIFFs.
+known by construction. The ImageJ task checker independently validates both the exported CSV
+and a binary PNG against the source pixels.
 Run once; outputs field_A.tif / field_B.tif next to this script.
 Requires: pip install pillow (already in the bench venv).
 """
@@ -25,7 +25,7 @@ def make_field(name: str, positive_frac: float, seed: int) -> None:
     while placed < target:
         x, y = random.randrange(W), random.randrange(H)
         if px[x, y] > 120:  # only paint background pixels
-            px[x, y] = random.randrange(20, 70)  # dark blue-ish signal
+            px[x, y] = random.randrange(20, 70)  # dark synthetic signal
             placed += 1
     img.save(HERE / name)
 
