@@ -127,33 +127,32 @@ Notes:
   lacks `bench_ui` and browser downloads land in the default Downloads directory.
 - Results JSON: `evaluation/results/cua_agent_deepseek.json`.
 
-## Repo-grounded bioinformatics tasks (10, `tasks/repo-bio/`)
+## Paper-code complex tasks (10, `tasks/paper-bio/`)
 
-All ten research tasks are now grounded in **real public GitHub repositories** (pinned commits,
-tracked in `manifests/repo_task_sources.json`): input data comes from the repository and
-expected values come from its library/tests/golden files or a pinned reference run of its
-example pipeline. Each task requires **GUI software + coding** deliverables, has a coding
-oracle and a partial-credit deterministic checker (5 offline contract tests per task, 50 total).
+All ten tasks are strictly screened multi-method biology/chemistry tasks grounded in published
+open-source paper code, with bundled small data, deterministic partial-credit checkers, coding
+oracles and 5 offline tests each (50 tests). Old `tasks/repo-bio/` tasks were removed after
+migration. Provenance (repo URL, pinned commit, license, paper, data paths, expected origin) is
+in `manifests/paper_task_sources.json`; details in `tasks/paper-bio/README.md`.
 
-| Slug | Source repo (pinned commit) | GUI + coding | Deliverables |
+| Slug | Source paper code | Methods / GUI deliverables | Oracle |
 |---|---|---|---|
-| `imagej-cell-colony-count` | imagej/ImageJ `d4fa7025` | ImageJ | colony_results.csv, colony_overlay.png, summary.json |
-| `wfdb-ecg-100-summary` | MIT-LCP/wfdb-python `a9292db1` | wfdb + LibreOffice Calc | ecg_summary.json, rr_intervals.csv, ecg_plot.png, ecg_review.ods |
-| `biopython-1a8o-structure-review` | biopython/biopython `6ba358c8` | Bio.PDB + PyMOL | structure_summary.json, residue_table.csv, structure.png, structure.pse |
-| `igv-chr22-variant-review` | igvteam/igv.js `816c6dfe` | IGV + Python + Calc | variant_summary.json, sample_stats.csv, variant_review.ods, igv_review.png, igv_session.xml |
-| `pymol-2beg-dssp-review` | biopython/biopython `6ba358c8` | Bio.PDB.DSSP + PyMOL | secondary_structure.csv, dssp_summary.json, fibril.png, fibril.pse |
-| `sklearn-breast-cancer-ml-dashboard` | scikit-learn/scikit-learn `107d174f` | scikit-learn + Calc | model_metrics.csv, feature_top10.csv, ml_summary.json, ml_dashboard.ods |
-| `lifelines-lung-survival-report` | CamDavidsonPilon/lifelines `7a8fc34a` | lifelines + Calc/Writer | km_summary.json, sex_survival.csv, cox_model.csv, survival_plot.png, survival_report.ods/.odt |
-| `gimp-mitosis-montage` | scikit-image/scikit-image `9d3d93d2` | scikit-image + GIMP | mitosis_metrics.json, panel_report.json, figure_panel.xcf, figure_panel.png |
-| `imagej-embryos-analysis` | imagej/ImageJ `d4fa7025` | ImageJ + Calc/Writer | embryos_results.csv, embryos_overlay.png, embryos_summary.json, embryos_review.ods, embryos_report.odt |
-| `impress-diabetes-regression-deck` | scikit-learn/scikit-learn `107d174f` | scikit-learn + Impress | regression_metrics.csv, regression_summary.json, diabetes_plot.png, study_deck.odp |
+| `vs-fixed-budget-benchmark` | beyond-the-score-vs-benchmark (MIT) | 5 targets × 20 VS integration strategies × 3 budgets; 300-row benchmark; Calc/Writer | 1.0 |
+| `qsar-ecfp4-calibration` | beyond-the-score ML-QSAR workflow | AChE ECFP4 + 500-tree calibrated RF + 100× bootstrap CI; Calc/Writer | 1.0 |
+| `qlip-literature-interactions` | pharmai/plip (GPL-2.0) | 1EVE/1H2T/1VSN literature-validated PLIP interactions; PyMOL/Calc/Writer | 1.0 |
+| `plip-halogen-interactions` | pharmai/plip | 3PXF/1P5E/2W0S halogen/water/salt interactions; PyMOL/Calc/Writer | 1.0 |
+| `vina-redock-1eve-plip` | AutoDock Vina + PLIP | donepezil redocking 1EVE, CalcRMS 0.783 Å, PLIP contacts; PyMOL/Calc/Writer | 1.0 |
+| `vina-redock-1p5e-plip` | AutoDock Vina + PLIP | TBS redocking 1P5E, CalcRMS 1.790 Å, PLIP contacts; PyMOL/Calc/Writer | 1.0 |
+| `vina-redock-1acj-plip` | AutoDock Vina + PLIP | tacrine redocking 1ACJ, CalcRMS 3.422 Å, PLIP contacts; PyMOL/Calc/Writer | 1.0 |
+| `mcs-virtual-screening-ppar` | beyond-the-score MCS_analysis.py | PPARγ Butina clustering + MCS scoring + Youden thresholds; Calc/Writer | 1.0 |
+| `mcs-virtual-screening-herg` | beyond-the-score MCS_analysis.py | hERG Butina clustering + MCS scoring + Youden thresholds; Calc/Writer | 1.0 |
+| `qsar-egfr-herg-multitarget` | beyond-the-score ML-QSAR workflow | EGFR + hERG calibrated ECFP4 QSAR selectivity comparison; Calc/Writer | 1.0 |
 
-All tasks use `localhost:5000/lifesci-gui:1.3` (PyMOL 2.5.0, ImageJ 1.54g, IGV 2.17.3,
-GIMP 2.10.36, LibreOffice 24.2, UGENE, plus pinned `numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
-scikit-learn==1.6.1 matplotlib==3.10.3 pillow==11.2.1 wfdb==6.3.0 biopython==1.88
-scikit-image==0.26.0 lifelines==0.30.3`). See `tasks/repo-bio/README.md` for build/run details.
-All 10 real-sandbox oracles pass (`reward=1.0`, 18-82 s each); results in
-`evaluation/results/repo_bio_oracle.json`.
+All use `localhost:5000/lifesci-gui:1.4` (GUI stack + pinned `rdkit==2026.9.3`,
+`plip==3.0.1`, `openbabel`, `autodock-vina 1.2.5`, `scikit-learn==1.6.1`,
+`scikit-image==0.26.0`, `lifelines==0.30.3`, `wfdb==6.3.0`, `biopython==1.88`).
+All 10 real-sandbox oracles pass (reward=1.0, 19-44 s each); results in
+`evaluation/results/paper_bio_oracle.json`.
 
 ## Demo videos
 
@@ -178,7 +177,7 @@ The adapter patch is saved at `evaluation/patches/cua_bench_time_limit.patch` an
 `evaluation/run_cua_agent_time_limited.sh`:
 
 ```bash
-./evaluation/run_cua_agent_time_limited.sh tasks/repo-bio/imagej-cell-colony-count
+./evaluation/run_cua_agent_time_limited.sh tasks/paper-bio/vs-fixed-budget-benchmark
 ```
 
 ## Paper and evaluation

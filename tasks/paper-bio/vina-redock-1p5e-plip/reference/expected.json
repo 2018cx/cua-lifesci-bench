@@ -1,0 +1,28 @@
+{
+  "top_affinity": -6.38,
+  "mode_affinities": [
+    -6.38,
+    -6.377,
+    -6.309,
+    -6.183,
+    -6.167
+  ],
+  "rmsd_to_crystal": 1.79,
+  "heavy_atoms": 13,
+  "box_center": [
+    7.083,
+    45.868,
+    51.605
+  ],
+  "hbond_residues": [
+    12
+  ],
+  "saltbridge_residues": [],
+  "pistacking_residues": [],
+  "pication_residues": [],
+  "hydrophobic_residues": [],
+  "halogen_residues": [
+    10
+  ],
+  "total_plip_interactions": 3
+}

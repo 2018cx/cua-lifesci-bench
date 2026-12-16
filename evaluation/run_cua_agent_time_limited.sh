@@ -2,7 +2,7 @@
 # Run cua-agent with no practical step cap and a wall-clock limit (default 3 hours).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-TASK="${1:-tasks/repo-bio/imagej-cell-colony-count}"
+TASK="${1:-tasks/paper-bio/vs-fixed-budget-benchmark}"
 MODEL="${MODEL:-openai/deepseek-v4-1-flash-1214-261214}"
 LIMIT="${CUA_AGENT_TIME_LIMIT_S:-10800}"
 MAX_STEPS="${MAX_STEPS:-1000000}"

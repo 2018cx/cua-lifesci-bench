@@ -1,41 +1,155 @@
 {
-  "schema_version": 1,
-  "description": "Strictly screened paper-code-grounded complex tasks (migration from tasks/repo-bio in progress).",
+  "schema_version": 2,
+  "description": "10 strictly screened paper-code-grounded complex tasks (multi-method biology/chemistry + GUI/Calc/Writer/Impress/PyMOL deliverables, coding oracles, deterministic checkers).",
   "image": "localhost:5000/lifesci-gui:1.4",
   "tasks": [
     {
       "slug": "vs-fixed-budget-benchmark",
-      "task_path": "tasks/paper-bio/vs-fixed-budget-benchmark",
       "source_repo": "https://github.com/elisabettatomarchio/beyond-the-score-vs-benchmark",
       "commit": "b1ee8ae06880c8de6dae348bdf70aac4f5888e83",
-      "paper": "Tomarchio, Buccheri, Rescifina. Beyond the Score: Fixed-Budget Benchmarking of Virtual Screening Integration Strategies for Decision-Centric Drug Discovery (IJMS).",
       "license": "MIT",
+      "paper": "Tomarchio et al., Beyond the Score, IJMS",
       "data_paths": [
         "database/{AChE,EGFR,hERG,HIV1-P,PPARγ}/{train,test,vs}_metadata.csv",
-        "Beyond_the_Score_VS_results_SI_IJMS.xlsx"
+        "SI VS_<target> score tables"
       ],
-      "expected_origin": "Input score files extracted from SI VS_<target> sheets via repository xlsx_to_inputs.py; expected 300-row strategy table computed by repository align_results.py (aligns with SI STP3M): 5 targets × 20 strategies × 3 budgets, best overall Best-Rank Fusion (QSAR-MCS).",
-      "software": "RDKit + scikit-learn + LibreOffice Calc/Writer",
-      "oracle_reward": 1,
-      "oracle_run_id": "c918b404"
+      "expected_origin": "Repository align_results.py fixed-budget output (5 targets × 20 strategies × 3 budgets, 300 rows; aligns with SI STP3M)",
+      "software": "RDKit + Calc/Writer",
+      "reward": 1,
+      "run_id": "c918b404"
     },
     {
       "slug": "plip-literature-interactions",
-      "task_path": "tasks/paper-bio/plip-literature-interactions",
       "source_repo": "https://github.com/pharmai/plip",
       "commit": "2f4911d307490479ac023b22d6faa8f59b577ca8",
-      "paper": "Schake, Bolz et al. PLIP 2025: introducing protein–protein interactions to the protein–ligand interaction profiler. Nucl. Acids Res. 2025, doi:10.1093/nar/gkaf361.",
       "license": "GPL-2.0",
+      "paper": "Schake, Bolz et al., PLIP 2025, NAR doi:10.1093/nar/gkaf361",
       "data_paths": [
         "plip/test/pdb/1eve.pdb",
         "plip/test/pdb/1h2t.pdb",
         "plip/test/pdb/1vsn.pdb",
         "plip/test/test_literature_validated.py"
       ],
-      "expected_origin": "PLIP 3.0.1 interaction counts/residues on 1EVE (E20:A:2001), 1H2T (GDP:Z:1151), 1VSN (NFT:A:283); assertions match repository test_literature_validated.py (1EVE Trp84/Trp279 π-stacking + Phe330 π-cation; 1H2T Tyr20/Tyr43 stacking, Arg112 H-bond, Asp116 salt bridge; 1VSN Gly66 H-bond).",
-      "software": "PLIP + PyMOL + LibreOffice Calc/Writer",
-      "oracle_reward": 1,
-      "oracle_run_id": "a37fadbb"
+      "expected_origin": "PLIP 3.0.1 interactions on E20:A:2001/GDP:Z:1151/NFT:A:283; literature assertions match repo tests",
+      "software": "PLIP + PyMOL + Calc/Writer",
+      "reward": 1,
+      "run_id": "a37fadbb"
+    },
+    {
+      "slug": "qsar-ecfp4-calibration",
+      "source_repo": "https://github.com/elisabettatomarchio/beyond-the-score-vs-benchmark",
+      "commit": "b1ee8ae06880c8de6dae348bdf70aac4f5888e83",
+      "license": "MIT",
+      "paper": "Beyond the Score process_pipeline.ipynb ML-QSAR workflow",
+      "data_paths": [
+        "database/AChE/train_metadata.csv",
+        "database/AChE/test_metadata.csv"
+      ],
+      "expected_origin": "Pinned RDKit 2026.9.3 + sklearn 1.6.1 reference run reproducing notebook config (ECFP4 2048, 500-tree balanced RF, sigmoid cv=5, 100 bootstrap CI)",
+      "software": "RDKit + sklearn + Calc/Writer",
+      "reward": 1,
+      "run_id": "578d4335"
+    },
+    {
+      "slug": "plip-halogen-interactions",
+      "source_repo": "https://github.com/pharmai/plip",
+      "commit": "2f4911d307490479ac023b22d6faa8f59b577ca8",
+      "license": "GPL-2.0",
+      "paper": "PLIP 2025",
+      "data_paths": [
+        "plip/test/pdb/3pxf.pdb",
+        "plip/test/pdb/1p5e.pdb",
+        "plip/test/pdb/2w0s.pdb"
+      ],
+      "expected_origin": "PLIP 3.0.1 interactions on 2AN:A:305 & 2AN:A:304 / TBS:A:301 / BVP:B:1207; matches literature test assertions (halogen bonds, water bridges, salt bridges)",
+      "software": "PLIP + PyMOL + Calc/Writer",
+      "reward": 1,
+      "run_id": "0ddc545d"
+    },
+    {
+      "slug": "vina-redock-1eve-plip",
+      "source_repo": "https://github.com/pharmai/plip (1EVE PDB) + AutoDock Vina 1.2.5",
+      "commit": "2f4911d307490479ac023b22d6faa8f59b577ca8",
+      "license": "GPL-2.0 / Apache-2.0",
+      "paper": "AutoDock Vina (J Comput Chem 2010; 2021)",
+      "data_paths": [
+        "plip/test/pdb/1eve.pdb"
+      ],
+      "expected_origin": "Pinned Vina seed=42/reference run: modes [-11.03,-10.74,-10.49,-10.38,-10.36], in-place CalcRMS 0.783 Å, PLIP residues 84/279/330/288",
+      "software": "AutoDock Vina + RDKit + PLIP + PyMOL + Calc/Writer",
+      "reward": 1,
+      "run_id": "b253a6c5"
+    },
+    {
+      "slug": "vina-redock-1p5e-plip",
+      "source_repo": "https://github.com/pharmai/plip (1P5E PDB) + AutoDock Vina 1.2.5",
+      "commit": "2f4911d307490479ac023b22d6faa8f59b577ca8",
+      "license": "GPL-2.0 / Apache-2.0",
+      "paper": "AutoDock Vina + PLIP",
+      "data_paths": [
+        "plip/test/pdb/1p5e.pdb"
+      ],
+      "expected_origin": "Pinned Vina seed=42 on TBS:A:301: modes [-6.38,-6.377,-6.309,-6.183,-6.167], CalcRMS 1.790 Å, docked PLIP hbond residue 12 + halogen residue 10",
+      "software": "AutoDock Vina + RDKit + PLIP + PyMOL + Calc/Writer",
+      "reward": 1,
+      "run_id": "07302749"
+    },
+    {
+      "slug": "mcs-virtual-screening-ppar",
+      "source_repo": "https://github.com/elisabettatomarchio/beyond-the-score-vs-benchmark",
+      "commit": "b1ee8ae06880c8de6dae348bdf70aac4f5888e83",
+      "license": "MIT",
+      "paper": "Beyond the Score MCS_analysis.py",
+      "data_paths": [
+        "database/PPARγ/{train,test,vs}_metadata.csv"
+      ],
+      "expected_origin": "Pinned RDKit 2026.9.3 reference run: 5 Butina query clusters, Youden thresholds, test AUC/BEDROC/EF/precision/recall; VS subset first 200 rows",
+      "software": "RDKit + Calc/Writer",
+      "reward": 1,
+      "run_id": "5ff2a428"
+    },
+    {
+      "slug": "qsar-egfr-herg-multitarget",
+      "source_repo": "https://github.com/elisabettatomarchio/beyond-the-score-vs-benchmark",
+      "commit": "b1ee8ae06880c8de6dae348bdf70aac4f5888e83",
+      "license": "MIT",
+      "paper": "Beyond the Score ML-QSAR workflow",
+      "data_paths": [
+        "database/EGFR/{train,test}_metadata.csv",
+        "database/hERG/{train,test}_metadata.csv"
+      ],
+      "expected_origin": "Pinned RDKit + sklearn reference run on both targets (EGFR ROC-AUC 0.8737 best; hERG ROC-AUC 0.8001; full 13-metric tables)",
+      "software": "RDKit + sklearn + Calc/Writer",
+      "reward": 1,
+      "run_id": "e1039f08"
+    },
+    {
+      "slug": "vina-redock-1acj-plip",
+      "source_repo": "https://github.com/pharmai/plip (1ACJ PDB) + AutoDock Vina 1.2.5",
+      "commit": "2f4911d307490479ac023b22d6faa8f59b577ca8",
+      "license": "GPL-2.0 / Apache-2.0",
+      "paper": "AutoDock Vina + PLIP",
+      "data_paths": [
+        "plip/test/pdb/1acj.pdb"
+      ],
+      "expected_origin": "Pinned Vina seed=42 on THA tacrine: modes [-9.489,-9.225,-9.182,-9.01,-8.932], CalcRMS 3.422 Å, PLIP docked residues pi-stacking 84/330, hbond 72",
+      "software": "AutoDock Vina + RDKit + PLIP + PyMOL + Calc/Writer",
+      "reward": 1,
+      "run_id": "b2bc36f1"
+    },
+    {
+      "slug": "mcs-virtual-screening-herg",
+      "source_repo": "https://github.com/elisabettatomarchio/beyond-the-score-vs-benchmark",
+      "commit": "b1ee8ae06880c8de6dae348bdf70aac4f5888e83",
+      "license": "MIT",
+      "paper": "Beyond the Score MCS_analysis.py",
+      "data_paths": [
+        "database/hERG/{train,test,vs}_metadata.csv"
+      ],
+      "expected_origin": "Pinned RDKit 2026.9.3 reference run: 5 query clusters, Youden thresholds, test AUC/BEDROC/EF/precision/recall; VS subset first 200 rows",
+      "software": "RDKit + Calc/Writer",
+      "reward": 1,
+      "run_id": "e42a7f6b"
     }
   ]
 }

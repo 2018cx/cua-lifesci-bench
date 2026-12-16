@@ -1,0 +1,116 @@
+{
+  "3pxf_305": {
+    "binding_site": "2AN:A:305",
+    "n_hbonds": 2,
+    "hbond_residues": [
+      145,
+      146
+    ],
+    "n_saltbridges": 1,
+    "saltbridge_residues": [
+      33
+    ],
+    "n_pistacking": 1,
+    "pistacking_residues": [
+      80
+    ],
+    "n_halogen": 0,
+    "halogen_residues": [],
+    "n_waterbridges": 4,
+    "waterbridge_residues": [
+      15,
+      33,
+      145,
+      146
+    ],
+    "n_hydrophobic": 9,
+    "hydrophobic_residues": [
+      15,
+      35,
+      55,
+      56,
+      64,
+      66,
+      78
+    ],
+    "total_interactions": 17
+  },
+  "3pxf_304": {
+    "binding_site": "2AN:A:304",
+    "n_hbonds": 0,
+    "hbond_residues": [],
+    "n_saltbridges": 2,
+    "saltbridge_residues": [
+      56,
+      71
+    ],
+    "n_pistacking": 1,
+    "pistacking_residues": [
+      71
+    ],
+    "n_halogen": 0,
+    "halogen_residues": [],
+    "n_waterbridges": 0,
+    "waterbridge_residues": [],
+    "n_hydrophobic": 6,
+    "hydrophobic_residues": [
+      37,
+      52,
+      76,
+      78,
+      154
+    ],
+    "total_interactions": 9
+  },
+  "1p5e": {
+    "binding_site": "TBS:A:301",
+    "n_hbonds": 0,
+    "hbond_residues": [],
+    "n_saltbridges": 0,
+    "saltbridge_residues": [],
+    "n_pistacking": 0,
+    "pistacking_residues": [],
+    "n_halogen": 2,
+    "halogen_residues": [
+      10,
+      83
+    ],
+    "n_waterbridges": 2,
+    "waterbridge_residues": [
+      145
+    ],
+    "n_hydrophobic": 0,
+    "hydrophobic_residues": [],
+    "total_interactions": 4
+  },
+  "2w0s": {
+    "binding_site": "BVP:B:1207",
+    "n_hbonds": 4,
+    "hbond_residues": [
+      72,
+      101
+    ],
+    "n_saltbridges": 3,
+    "saltbridge_residues": [
+      17,
+      41,
+      93
+    ],
+    "n_pistacking": 1,
+    "pistacking_residues": [
+      68
+    ],
+    "n_halogen": 1,
+    "halogen_residues": [
+      65
+    ],
+    "n_waterbridges": 0,
+    "waterbridge_residues": [],
+    "n_hydrophobic": 3,
+    "hydrophobic_residues": [
+      68,
+      101
+    ],
+    "total_interactions": 12
+  }
+}

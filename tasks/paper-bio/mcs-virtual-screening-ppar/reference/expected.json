@@ -1,0 +1,92 @@
+{
+  "n_train_actives": 326,
+  "n_clusters_total": 80,
+  "n_valid_clusters": 42,
+  "n_queries": 5,
+  "n_test": 131,
+  "n_vs": 200,
+  "best_query_index": 4,
+  "consensus_threshold": 0.4947,
+  "consensus_metrics": {
+    "auc": 0.5613,
+    "bedroc": 0.8282,
+    "ef1": 1.7945,
+    "ef5": 1.4954,
+    "ef10": 1.5184,
+    "precision": 0.8421,
+    "recall": 0.2192,
+    "predicted_actives": 16,
+    "total_actives": 73
+  },
+  "query_metrics": [
+    {
+      "auc": 0.4666,
+      "bedroc": 0.6435,
+      "ef1": 1.7945,
+      "ef5": 1.1963,
+      "ef10": 1.1043,
+      "precision": 0.6341,
+      "recall": 0.3562,
+      "predicted_actives": 26,
+      "total_actives": 73
+    },
+    {
+      "auc": 0.4968,
+      "bedroc": 0.6137,
+      "ef1": 1.7945,
+      "ef5": 1.4954,
+      "ef10": 0.8282,
+      "precision": 0.5943,
+      "recall": 0.863,
+      "predicted_actives": 63,
+      "total_actives": 73
+    },
+    {
+      "auc": 0.368,
+      "bedroc": 0.5978,
+      "ef1": 1.7945,
+      "ef5": 1.1963,
+      "ef10": 0.9663,
+      "precision": 0.7143,
+      "recall": 0.0685,
+      "predicted_actives": 5,
+      "total_actives": 73
+    },
+    {
+      "auc": 0.5311,
+      "bedroc": 0.5849,
+      "ef1": 1.7945,
+      "ef5": 0.5982,
+      "ef10": 1.1043,
+      "precision": 0.6444,
+      "recall": 0.3973,
+      "predicted_actives": 29,
+      "total_actives": 73
+    },
+    {
+      "auc": 0.4577,
+      "bedroc": 0.8237,
+      "ef1": 1.7945,
+      "ef5": 1.4954,
+      "ef10": 1.3804,
+      "precision": 0.8333,
+      "recall": 0.2055,
+      "predicted_actives": 15,
+      "total_actives": 73
+    }
+  ],
+  "query_thresholds": [
+    0.1617,
+    0.1496,
+    0.335,
+    0.2023,
+    0.3155
+  ],
+  "query_smiles": [
+    "Cc1ccc(CNC(=O)c2ccc3c(c2)c(C)c(C)n3Cc2ccc(-c3ccccc3C(=O)O)cc2)cc1",
+    "CCc1ccc(O[C@H](C)CCOc2ccc(CCC(=O)O)c(C)c2)c(Oc2ccccc2)c1",
+    "O=C(NS(=O)(=O)c1cccc(C(F)(F)F)c1)c1cc2ccccc2n1Cc1ccccc1",
+    "CCOC(Cc1ccc2c(ccn2Cc2nc(-c3ccc(CC)cc3)oc2C)c1)C(=O)O",
+    "Cc1oc(-c2ccccc2)nc1CCOc1cccc(CN(CC(=O)O)Cc2ccccc2)c1"
+  ]
+}
