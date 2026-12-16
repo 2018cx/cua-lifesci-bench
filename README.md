@@ -160,6 +160,8 @@ the action, model, task and reward):
 - `evaluation/videos/clinical_allergy_guard.mp4` — 14 frames / 14 s, cua-agent selects Azithromycin and submits
 - `evaluation/videos/hello_v0.mp4` — 8 frames / 8 s, terminal via Ctrl+Alt+T + typed command
 - `evaluation/videos/hello_v1.mp4` — 12 frames / 12 s, desktop clicks then typed command
+- **`evaluation/videos/bioinfo_rna_de_enrichment.mp4`** — 64 frames / 64 s: cua-agent + deepseek-v4-1-flash-1214-261214 solves the bioinformatics task `rna-de-enrichment` end-to-end (writes `/home/cua/analysis.py`, runs it, checker reward=1.0; 32 action steps, 198 s). Harness status is `failed` only because a trailing `ctrl+c` keypress used a key name the sandbox transport rejects; outputs were already scored `[1.0]`.
+
 
 ## Paper and evaluation
 
