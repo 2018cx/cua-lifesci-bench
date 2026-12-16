@@ -7,13 +7,14 @@ import cua_bench as cb
 BENCH_ROOT = Path(__file__).resolve().parents[3]
 if str(BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(BENCH_ROOT))
+from runners.desktop_image import desktop_image  # noqa: E402
 from runners.bioinfo_lib import parse_csv  # noqa: E402
 from runners.gui_viz_lib import build_ods, build_odt, ods_has_chart, zip_text, has_number_close  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.4'
+IMAGE = desktop_image()
 
 DESCRIPTION = (
     "你是一名计算药物发现研究员。请按论文代码（Tomarchio et al., Beyond the Score 的 process_pipeline.ipynb）实现 AChE 的 ECFP4 + RandomForest 校准 QSAR 流程，并用 **LibreOffice Calc/Writer** 产出图表和报告。\n"
