@@ -1,0 +1,88 @@
+{
+  "1eve": {
+    "binding_site": "E20:A:2001",
+    "n_hbonds": 1,
+    "hbond_residues": [
+      288
+    ],
+    "n_saltbridges": 0,
+    "saltbridge_residues": [],
+    "n_pication": 1,
+    "pication_residues": [
+      330
+    ],
+    "n_pistacking": 2,
+    "pistacking_residues": [
+      84,
+      279
+    ],
+    "n_hydrophobic": 5,
+    "hydrophobic_residues": [
+      84,
+      330,
+      331,
+      334
+    ],
+    "total_interactions": 9
+  },
+  "1h2t": {
+    "binding_site": "GDP:Z:1151",
+    "n_hbonds": 13,
+    "hbond_residues": [
+      20,
+      22,
+      112,
+      114,
+      115,
+      123,
+      127,
+      128,
+      133,
+      134,
+      138
+    ],
+    "n_saltbridges": 3,
+    "saltbridge_residues": [
+      114,
+      116,
+      127
+    ],
+    "n_pication": 1,
+    "pication_residues": [
+      138
+    ],
+    "n_pistacking": 6,
+    "pistacking_residues": [
+      20,
+      43,
+      138
+    ],
+    "n_hydrophobic": 0,
+    "hydrophobic_residues": [],
+    "total_interactions": 23
+  },
+  "1vsn": {
+    "binding_site": "NFT:A:283",
+    "n_hbonds": 7,
+    "hbond_residues": [
+      19,
+      25,
+      61,
+      66,
+      158
+    ],
+    "n_saltbridges": 0,
+    "saltbridge_residues": [],
+    "n_pication": 0,
+    "pication_residues": [],
+    "n_pistacking": 0,
+    "pistacking_residues": [],
+    "n_hydrophobic": 4,
+    "hydrophobic_residues": [
+      61,
+      67,
+      133
+    ],
+    "total_interactions": 11
+  }
+}

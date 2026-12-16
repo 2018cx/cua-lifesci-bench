@@ -1,0 +1,3376 @@
+{
+  "rows": [
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 10,
+      "Recall": 20.0,
+      "Precision": 41.666667
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 79.166667
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 13,
+      "Recall": 26.0,
+      "Precision": 54.166667
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 21,
+      "Recall": 42.0,
+      "Precision": 87.5
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 15,
+      "Recall": 30.0,
+      "Precision": 62.5
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 91.666667
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 16,
+      "Recall": 32.0,
+      "Precision": 66.666667
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 15,
+      "Recall": 30.0,
+      "Precision": 62.5
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 33.870968
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 45,
+      "Recall": 90.0,
+      "Precision": 36.290323
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 25,
+      "Recall": 50.0,
+      "Precision": 20.16129
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 45,
+      "Recall": 90.0,
+      "Precision": 36.290323
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 35.483871
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 35.483871
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 34,
+      "Recall": 68.0,
+      "Precision": 27.419355
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 40,
+      "Recall": 80.0,
+      "Precision": 32.258065
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 35.483871
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 43,
+      "Recall": 86.0,
+      "Precision": 34.677419
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 38,
+      "Recall": 76.0,
+      "Precision": 30.645161
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 28,
+      "Recall": 56.0,
+      "Precision": 22.580645
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 32,
+      "Recall": 64.0,
+      "Precision": 25.806452
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 28,
+      "Recall": 56.0,
+      "Precision": 22.580645
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 37,
+      "Recall": 74.0,
+      "Precision": 29.83871
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 41,
+      "Recall": 82.0,
+      "Precision": 33.064516
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 26.612903
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 37,
+      "Recall": 74.0,
+      "Precision": 29.83871
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 31,
+      "Recall": 62.0,
+      "Precision": 25.0
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 32,
+      "Recall": 64.0,
+      "Precision": 25.806452
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 17.670683
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 45,
+      "Recall": 90.0,
+      "Precision": 18.072289
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 29,
+      "Recall": 58.0,
+      "Precision": 11.646586
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 46,
+      "Recall": 92.0,
+      "Precision": 18.473896
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 46,
+      "Recall": 92.0,
+      "Precision": 18.473896
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 17.670683
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 38,
+      "Recall": 76.0,
+      "Precision": 15.261044
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 16.86747
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 17.670683
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 43,
+      "Recall": 86.0,
+      "Precision": 17.269076
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 39,
+      "Recall": 78.0,
+      "Precision": 15.662651
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 32,
+      "Recall": 64.0,
+      "Precision": 12.851406
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 34,
+      "Recall": 68.0,
+      "Precision": 13.654618
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 32,
+      "Recall": 64.0,
+      "Precision": 12.851406
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 37,
+      "Recall": 74.0,
+      "Precision": 14.859438
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 16.86747
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 34,
+      "Recall": 68.0,
+      "Precision": 13.654618
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 38,
+      "Recall": 76.0,
+      "Precision": 15.261044
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 13.253012
+    },
+    {
+      "Target": "EGFR",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 249,
+      "Selected_N": 249,
+      "TP": 34,
+      "Recall": 68.0,
+      "Precision": 13.654618
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 0,
+      "Recall": 0.0,
+      "Precision": 0.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 15,
+      "Recall": 30.0,
+      "Precision": 62.5
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 83.333333
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 95.833333
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 4,
+      "Recall": 8.0,
+      "Precision": 16.666667
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 4,
+      "Recall": 8.0,
+      "Precision": 16.666667
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 95.833333
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 6,
+      "Recall": 12.0,
+      "Precision": 25.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 6,
+      "Recall": 12.0,
+      "Precision": 25.0
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 38.211382
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 35.772358
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 13,
+      "Recall": 26.0,
+      "Precision": 10.569106
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 38.211382
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 38.211382
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 38.211382
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 30,
+      "Recall": 60.0,
+      "Precision": 24.390244
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 45,
+      "Recall": 90.0,
+      "Precision": 36.585366
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 38.211382
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 38.211382
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 41,
+      "Recall": 82.0,
+      "Precision": 33.333333
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 16,
+      "Recall": 32.0,
+      "Precision": 13.00813
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 38,
+      "Recall": 76.0,
+      "Precision": 30.894309
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 16,
+      "Recall": 32.0,
+      "Precision": 13.00813
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 39,
+      "Recall": 78.0,
+      "Precision": 31.707317
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 38.211382
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 37,
+      "Recall": 74.0,
+      "Precision": 30.081301
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 45,
+      "Recall": 90.0,
+      "Precision": 36.585366
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 17.886179
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 123,
+      "Selected_N": 123,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 17.886179
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 48,
+      "Recall": 96.0,
+      "Precision": 19.512195
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 19.105691
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 17,
+      "Recall": 34.0,
+      "Precision": 6.910569
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 19.105691
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 48,
+      "Recall": 96.0,
+      "Precision": 19.512195
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 19.105691
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 39,
+      "Recall": 78.0,
+      "Precision": 15.853659
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 19.105691
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 19.105691
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 19.105691
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 43,
+      "Recall": 86.0,
+      "Precision": 17.479675
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 26,
+      "Recall": 52.0,
+      "Precision": 10.569106
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 40,
+      "Recall": 80.0,
+      "Precision": 16.260163
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 26,
+      "Recall": 52.0,
+      "Precision": 10.569106
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 39,
+      "Recall": 78.0,
+      "Precision": 15.853659
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 47,
+      "Recall": 94.0,
+      "Precision": 19.105691
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 39,
+      "Recall": 78.0,
+      "Precision": 15.853659
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 45,
+      "Recall": 90.0,
+      "Precision": 18.292683
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 30,
+      "Recall": 60.0,
+      "Precision": 12.195122
+    },
+    {
+      "Target": "HIV1-P",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 246,
+      "Selected_N": 246,
+      "TP": 30,
+      "Recall": 60.0,
+      "Precision": 12.195122
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 96.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 72.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 8,
+      "Recall": 16.0,
+      "Precision": 32.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 92.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 15,
+      "Recall": 30.0,
+      "Precision": 60.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 72.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 17,
+      "Recall": 34.0,
+      "Precision": 68.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 72.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 80.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 72.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 80.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 9,
+      "Recall": 18.0,
+      "Precision": 36.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 16,
+      "Recall": 32.0,
+      "Precision": 64.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 9,
+      "Recall": 18.0,
+      "Precision": 36.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 76.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 76.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 15,
+      "Recall": 30.0,
+      "Precision": 60.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 17,
+      "Recall": 34.0,
+      "Precision": 68.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 10,
+      "Recall": 20.0,
+      "Precision": 40.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 25,
+      "Selected_N": 25,
+      "TP": 11,
+      "Recall": 22.0,
+      "Precision": 44.0
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 35,
+      "Recall": 70.0,
+      "Precision": 27.559055
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 14.96063
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 17,
+      "Recall": 34.0,
+      "Precision": 13.385827
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 34,
+      "Recall": 68.0,
+      "Precision": 26.771654
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 25.984252
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 18.897638
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 18.110236
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 25,
+      "Recall": 50.0,
+      "Precision": 19.685039
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 28,
+      "Recall": 56.0,
+      "Precision": 22.047244
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 15.748031
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 28,
+      "Recall": 56.0,
+      "Precision": 22.047244
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 15.748031
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 15.748031
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 14.173228
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 27,
+      "Recall": 54.0,
+      "Precision": 21.259843
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 27,
+      "Recall": 54.0,
+      "Precision": 21.259843
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 17.322835
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 17.322835
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 14.96063
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 127,
+      "Selected_N": 127,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 17.322835
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 35,
+      "Recall": 70.0,
+      "Precision": 13.779528
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 8.661417
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 8.661417
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 36,
+      "Recall": 72.0,
+      "Precision": 14.173228
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 37,
+      "Recall": 74.0,
+      "Precision": 14.566929
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 28,
+      "Recall": 56.0,
+      "Precision": 11.023622
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 25,
+      "Recall": 50.0,
+      "Precision": 9.84252
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 12.992126
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 30,
+      "Recall": 60.0,
+      "Precision": 11.811024
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 25,
+      "Recall": 50.0,
+      "Precision": 9.84252
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 31,
+      "Recall": 62.0,
+      "Precision": 12.204724
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 25,
+      "Recall": 50.0,
+      "Precision": 9.84252
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 27,
+      "Recall": 54.0,
+      "Precision": 10.629921
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 8.661417
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 30,
+      "Recall": 60.0,
+      "Precision": 11.811024
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 28,
+      "Recall": 56.0,
+      "Precision": 11.023622
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 26,
+      "Recall": 52.0,
+      "Precision": 10.23622
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 27,
+      "Recall": 54.0,
+      "Precision": 10.629921
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 26,
+      "Recall": 52.0,
+      "Precision": 10.23622
+    },
+    {
+      "Target": "hERG",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 254,
+      "Selected_N": 254,
+      "TP": 30,
+      "Recall": 60.0,
+      "Precision": 11.811024
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 1,
+      "Recall": 2.0,
+      "Precision": 4.347826
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 15,
+      "Recall": 30.0,
+      "Precision": 65.217391
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 78.26087
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 86.956522
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 95.652174
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 4,
+      "Recall": 8.0,
+      "Precision": 17.391304
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 95.652174
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 4,
+      "Recall": 8.0,
+      "Precision": 17.391304
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 95.652174
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 86.956522
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 7,
+      "Recall": 14.0,
+      "Precision": 30.434783
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 23,
+      "Selected_N": 23,
+      "TP": 7,
+      "Recall": 14.0,
+      "Precision": 30.434783
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 35.897436
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 38,
+      "Recall": 76.0,
+      "Precision": 32.478632
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 9,
+      "Recall": 18.0,
+      "Precision": 7.692308
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 35.897436
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 35.897436
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 40,
+      "Recall": 80.0,
+      "Precision": 34.188034
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 28.205128
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 39,
+      "Recall": 78.0,
+      "Precision": 33.333333
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 37.606838
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 40,
+      "Recall": 80.0,
+      "Precision": 34.188034
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 34,
+      "Recall": 68.0,
+      "Precision": 29.059829
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 15.384615
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 32,
+      "Recall": 64.0,
+      "Precision": 27.350427
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 16.239316
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 34,
+      "Recall": 68.0,
+      "Precision": 29.059829
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 40,
+      "Recall": 80.0,
+      "Precision": 34.188034
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 28.205128
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 37,
+      "Recall": 74.0,
+      "Precision": 31.623932
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 18.803419
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 117,
+      "Selected_N": 117,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 18.803419
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 18.803419
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 40,
+      "Recall": 80.0,
+      "Precision": 17.094017
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 8.119658
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 44,
+      "Recall": 88.0,
+      "Precision": 18.803419
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 17.948718
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 17.948718
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 35,
+      "Recall": 70.0,
+      "Precision": 14.957265
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 43,
+      "Recall": 86.0,
+      "Precision": 18.376068
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 45,
+      "Recall": 90.0,
+      "Precision": 19.230769
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 41,
+      "Recall": 82.0,
+      "Precision": 17.521368
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 36,
+      "Recall": 72.0,
+      "Precision": 15.384615
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 27,
+      "Recall": 54.0,
+      "Precision": 11.538462
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 34,
+      "Recall": 68.0,
+      "Precision": 14.529915
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 29,
+      "Recall": 58.0,
+      "Precision": 12.393162
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 36,
+      "Recall": 72.0,
+      "Precision": 15.384615
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 41,
+      "Recall": 82.0,
+      "Precision": 17.521368
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 36,
+      "Recall": 72.0,
+      "Precision": 15.384615
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 41,
+      "Recall": 82.0,
+      "Precision": 17.521368
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 31,
+      "Recall": 62.0,
+      "Precision": 13.247863
+    },
+    {
+      "Target": "PPAR\u03b3",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 234,
+      "Selected_N": 234,
+      "TP": 31,
+      "Recall": 62.0,
+      "Precision": 13.247863
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 24,
+      "Recall": 48.0,
+      "Precision": 100.0
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 8,
+      "Recall": 16.0,
+      "Precision": 33.333333
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 2,
+      "Recall": 4.0,
+      "Precision": 8.333333
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 75.0
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 75.0
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 83.333333
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 8,
+      "Recall": 16.0,
+      "Precision": 33.333333
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 11,
+      "Recall": 22.0,
+      "Precision": 45.833333
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 91.666667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 14,
+      "Recall": 28.0,
+      "Precision": 58.333333
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 79.166667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 5,
+      "Recall": 10.0,
+      "Precision": 20.833333
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 10,
+      "Recall": 20.0,
+      "Precision": 41.666667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 4,
+      "Recall": 8.0,
+      "Precision": 16.666667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 16,
+      "Recall": 32.0,
+      "Precision": 66.666667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 79.166667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 10,
+      "Recall": 20.0,
+      "Precision": 41.666667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 11,
+      "Recall": 22.0,
+      "Precision": 45.833333
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 4,
+      "Recall": 8.0,
+      "Precision": 16.666667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "1.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 24,
+      "Selected_N": 24,
+      "TP": 4,
+      "Recall": 8.0,
+      "Precision": 16.666667
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 38,
+      "Recall": 76.0,
+      "Precision": 30.645161
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 17.741935
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 6,
+      "Recall": 12.0,
+      "Precision": 4.83871
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 40,
+      "Recall": 80.0,
+      "Precision": 32.258065
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 39,
+      "Recall": 78.0,
+      "Precision": 31.451613
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 26.612903
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 14.516129
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 25,
+      "Recall": 50.0,
+      "Precision": 20.16129
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 32,
+      "Recall": 64.0,
+      "Precision": 25.806452
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 25,
+      "Recall": 50.0,
+      "Precision": 20.16129
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 16.129032
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 8,
+      "Recall": 16.0,
+      "Precision": 6.451613
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 16,
+      "Recall": 32.0,
+      "Precision": 12.903226
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 7,
+      "Recall": 14.0,
+      "Precision": 5.645161
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 20,
+      "Recall": 40.0,
+      "Precision": 16.129032
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 26,
+      "Recall": 52.0,
+      "Precision": 20.967742
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 16,
+      "Recall": 32.0,
+      "Precision": 12.903226
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 17.741935
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 9,
+      "Recall": 18.0,
+      "Precision": 7.258065
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "5.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 124,
+      "Selected_N": 124,
+      "TP": 9,
+      "Recall": 18.0,
+      "Precision": 7.258065
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Single QSAR",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 40,
+      "Recall": 80.0,
+      "Precision": 16.129032
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Single MCS",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 28,
+      "Recall": 56.0,
+      "Precision": 11.290323
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Single Docking",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 8,
+      "Recall": 16.0,
+      "Precision": 3.225806
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 43,
+      "Recall": 86.0,
+      "Precision": 17.33871
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Best-Rank Fusion (3-Method)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 42,
+      "Recall": 84.0,
+      "Precision": 16.935484
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (QSAR-MCS)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 13.306452
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Worst-Rank Fusion (3-Method)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 8.870968
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Consensus (Mean Rank 3M)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 31,
+      "Recall": 62.0,
+      "Precision": 12.5
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> MCS)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 36,
+      "Recall": 72.0,
+      "Precision": 14.516129
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> QSAR)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 33,
+      "Recall": 66.0,
+      "Precision": 13.306452
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (QSAR -> Docking)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 22,
+      "Recall": 44.0,
+      "Precision": 8.870968
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> QSAR)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 12,
+      "Recall": 24.0,
+      "Precision": 4.83871
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (MCS -> Docking)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 23,
+      "Recall": 46.0,
+      "Precision": 9.274194
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (Docking -> MCS)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 11,
+      "Recall": 22.0,
+      "Precision": 4.435484
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 21,
+      "Recall": 42.0,
+      "Precision": 8.467742
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 28,
+      "Recall": 56.0,
+      "Precision": 11.290323
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 21,
+      "Recall": 42.0,
+      "Precision": 8.467742
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 27,
+      "Recall": 54.0,
+      "Precision": 10.887097
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 18,
+      "Recall": 36.0,
+      "Precision": 7.258065
+    },
+    {
+      "Target": "AChE",
+      "Cutoff": "10.0%",
+      "Strategy": "Sequential (3-Stage: Docking -> MCS -> QSAR)",
+      "Budget_B": 248,
+      "Selected_N": 248,
+      "TP": 19,
+      "Recall": 38.0,
+      "Precision": 7.66129
+    }
+  ],
+  "summary": {
+    "n_rows": 300,
+    "targets": [
+      "AChE",
+      "EGFR",
+      "HIV1-P",
+      "PPAR\u03b3",
+      "hERG"
+    ],
+    "cutoffs": [
+      "1.0%",
+      "5.0%",
+      "10.0%"
+    ],
+    "n_strategies": 20,
+    "strategies": [
+      "Single QSAR",
+      "Single MCS",
+      "Single Docking",
+      "Best-Rank Fusion (QSAR-MCS)",
+      "Best-Rank Fusion (3-Method)",
+      "Worst-Rank Fusion (QSAR-MCS)",
+      "Worst-Rank Fusion (3-Method)",
+      "Consensus (Mean Rank 3M)",
+      "Sequential (QSAR -> MCS)",
+      "Sequential (MCS -> QSAR)",
+      "Sequential (QSAR -> Docking)",
+      "Sequential (Docking -> QSAR)",
+      "Sequential (MCS -> Docking)",
+      "Sequential (Docking -> MCS)",
+      "Sequential (3-Stage: QSAR -> MCS -> Docking)",
+      "Sequential (3-Stage: QSAR -> Docking -> MCS)",
+      "Sequential (3-Stage: MCS -> QSAR -> Docking)",
+      "Sequential (3-Stage: MCS -> Docking -> QSAR)",
+      "Sequential (3-Stage: Docking -> QSAR -> MCS)",
+      "Sequential (3-Stage: Docking -> MCS -> QSAR)"
+    ],
+    "best_strategy_by_cutoff": {
+      "1.0%": {
+        "strategy": "Single QSAR",
+        "mean_recall": 47.6,
+        "mean_precision": 99.2,
+        "mean_tp": 23.8
+      },
+      "5.0%": {
+        "strategy": "Best-Rank Fusion (QSAR-MCS)",
+        "mean_recall": 83.2,
+        "mean_precision": 33.8858,
+        "mean_tp": 41.6
+      },
+      "10.0%": {
+        "strategy": "Best-Rank Fusion (QSAR-MCS)",
+        "mean_recall": 86.4,
+        "mean_precision": 17.579,
+        "mean_tp": 43.2
+      }
+    },
+    "best_overall_strategy": {
+      "strategy": "Best-Rank Fusion (QSAR-MCS)",
+      "mean_recall": 71.4667,
+      "mean_precision": 48.2883,
+      "mean_tp": 35.7333
+    }
+  },
+  "aggregates_by_cutoff": {
+    "1.0%": {
+      "Single QSAR": {
+        "mean_recall": 47.6,
+        "mean_precision": 99.2,
+        "mean_tp": 23.8
+      },
+      "Single MCS": {
+        "mean_recall": 38.8,
+        "mean_precision": 81.0667,
+        "mean_tp": 19.4
+      },
+      "Single Docking": {
+        "mean_recall": 8.4,
+        "mean_precision": 17.2696,
+        "mean_tp": 4.2
+      },
+      "Best-Rank Fusion (QSAR-MCS)": {
+        "mean_recall": 44.8,
+        "mean_precision": 93.4,
+        "mean_tp": 22.4
+      },
+      "Best-Rank Fusion (3-Method)": {
+        "mean_recall": 32.8,
+        "mean_precision": 68.3768,
+        "mean_tp": 16.4
+      },
+      "Worst-Rank Fusion (QSAR-MCS)": {
+        "mean_recall": 43.6,
+        "mean_precision": 91.0667,
+        "mean_tp": 21.8
+      },
+      "Worst-Rank Fusion (3-Method)": {
+        "mean_recall": 34.8,
+        "mean_precision": 72.5855,
+        "mean_tp": 17.4
+      },
+      "Consensus (Mean Rank 3M)": {
+        "mean_recall": 38.8,
+        "mean_precision": 80.958,
+        "mean_tp": 19.4
+      },
+      "Sequential (QSAR -> MCS)": {
+        "mean_recall": 45.2,
+        "mean_precision": 94.3333,
+        "mean_tp": 22.6
+      },
+      "Sequential (MCS -> QSAR)": {
+        "mean_recall": 41.2,
+        "mean_precision": 86.0667,
+        "mean_tp": 20.6
+      },
+      "Sequential (QSAR -> Docking)": {
+        "mean_recall": 43.2,
+        "mean_precision": 90.1304,
+        "mean_tp": 21.6
+      },
+      "Sequential (Docking -> QSAR)": {
+        "mean_recall": 14.0,
+        "mean_precision": 29.0116,
+        "mean_tp": 7.0
+      },
+      "Sequential (MCS -> Docking)": {
+        "mean_recall": 37.2,
+        "mean_precision": 77.7638,
+        "mean_tp": 18.6
+      },
+      "Sequential (Docking -> MCS)": {
+        "mean_recall": 14.4,
+        "mean_precision": 29.8449,
+        "mean_tp": 7.2
+      },
+      "Sequential (3-Stage: QSAR -> MCS -> Docking)": {
+        "mean_recall": 42.0,
+        "mean_precision": 87.6638,
+        "mean_tp": 21.0
+      },
+      "Sequential (3-Stage: QSAR -> Docking -> MCS)": {
+        "mean_recall": 43.6,
+        "mean_precision": 91.0333,
+        "mean_tp": 21.8
+      },
+      "Sequential (3-Stage: MCS -> QSAR -> Docking)": {
+        "mean_recall": 36.0,
+        "mean_precision": 75.2246,
+        "mean_tp": 18.0
+      },
+      "Sequential (3-Stage: MCS -> Docking -> QSAR)": {
+        "mean_recall": 39.6,
+        "mean_precision": 82.7667,
+        "mean_tp": 19.8
+      },
+      "Sequential (3-Stage: Docking -> QSAR -> MCS)": {
+        "mean_recall": 17.2,
+        "mean_precision": 35.7536,
+        "mean_tp": 8.6
+      },
+      "Sequential (3-Stage: Docking -> MCS -> QSAR)": {
+        "mean_recall": 17.2,
+        "mean_precision": 35.7203,
+        "mean_tp": 8.6
+      }
+    },
+    "5.0%": {
+      "Single QSAR": {
+        "mean_recall": 81.6,
+        "mean_precision": 33.2368,
+        "mean_tp": 40.8
+      },
+      "Single MCS": {
+        "mean_recall": 67.2,
+        "mean_precision": 27.4488,
+        "mean_tp": 33.6
+      },
+      "Single Docking": {
+        "mean_recall": 28.0,
+        "mean_precision": 11.3294,
+        "mean_tp": 14.0
+      },
+      "Best-Rank Fusion (QSAR-MCS)": {
+        "mean_recall": 83.2,
+        "mean_precision": 33.8858,
+        "mean_tp": 41.6
+      },
+      "Best-Rank Fusion (3-Method)": {
+        "mean_recall": 82.0,
+        "mean_precision": 33.4057,
+        "mean_tp": 41.0
+      },
+      "Worst-Rank Fusion (QSAR-MCS)": {
+        "mean_recall": 75.2,
+        "mean_precision": 30.6788,
+        "mean_tp": 37.6
+      },
+      "Worst-Rank Fusion (3-Method)": {
+        "mean_recall": 55.2,
+        "mean_precision": 22.5282,
+        "mean_tp": 27.6
+      },
+      "Consensus (Mean Rank 3M)": {
+        "mean_recall": 69.6,
+        "mean_precision": 28.4046,
+        "mean_tp": 34.8
+      },
+      "Sequential (QSAR -> MCS)": {
+        "mean_recall": 78.0,
+        "mean_precision": 31.8312,
+        "mean_tp": 39.0
+      },
+      "Sequential (MCS -> QSAR)": {
+        "mean_recall": 70.0,
+        "mean_precision": 28.5972,
+        "mean_tp": 35.0
+      },
+      "Sequential (QSAR -> Docking)": {
+        "mean_recall": 64.4,
+        "mean_precision": 26.2429,
+        "mean_tp": 32.2
+      },
+      "Sequential (Docking -> QSAR)": {
+        "mean_recall": 36.0,
+        "mean_precision": 14.6346,
+        "mean_tp": 18.0
+      },
+      "Sequential (MCS -> Docking)": {
+        "mean_recall": 55.2,
+        "mean_precision": 22.5405,
+        "mean_tp": 27.6
+      },
+      "Sequential (Docking -> MCS)": {
+        "mean_recall": 35.2,
+        "mean_precision": 14.3293,
+        "mean_tp": 17.6
+      },
+      "Sequential (3-Stage: QSAR -> MCS -> Docking)": {
+        "mean_recall": 62.8,
+        "mean_precision": 25.5989,
+        "mean_tp": 31.4
+      },
+      "Sequential (3-Stage: QSAR -> Docking -> MCS)": {
+        "mean_recall": 72.4,
+        "mean_precision": 29.5383,
+        "mean_tp": 36.2
+      },
+      "Sequential (3-Stage: MCS -> QSAR -> Docking)": {
+        "mean_recall": 56.4,
+        "mean_precision": 23.0251,
+        "mean_tp": 28.2
+      },
+      "Sequential (3-Stage: MCS -> Docking -> QSAR)": {
+        "mean_recall": 65.2,
+        "mean_precision": 26.6226,
+        "mean_tp": 32.6
+      },
+      "Sequential (3-Stage: Docking -> QSAR -> MCS)": {
+        "mean_recall": 41.2,
+        "mean_precision": 16.7817,
+        "mean_tp": 20.6
+      },
+      "Sequential (3-Stage: Docking -> MCS -> QSAR)": {
+        "mean_recall": 42.8,
+        "mean_precision": 17.4154,
+        "mean_tp": 21.4
+      }
+    },
+    "10.0%": {
+      "Single QSAR": {
+        "mean_recall": 84.4,
+        "mean_precision": 17.179,
+        "mean_tp": 42.2
+      },
+      "Single MCS": {
+        "mean_recall": 72.8,
+        "mean_precision": 14.8447,
+        "mean_tp": 36.4
+      },
+      "Single Docking": {
+        "mean_recall": 38.0,
+        "mean_precision": 7.7128,
+        "mean_tp": 19.0
+      },
+      "Best-Rank Fusion (QSAR-MCS)": {
+        "mean_recall": 86.4,
+        "mean_precision": 17.579,
+        "mean_tp": 43.2
+      },
+      "Best-Rank Fusion (3-Method)": {
+        "mean_recall": 86.0,
+        "mean_precision": 17.4874,
+        "mean_tp": 43.0
+      },
+      "Worst-Rank Fusion (QSAR-MCS)": {
+        "mean_recall": 77.6,
+        "mean_precision": 15.811,
+        "mean_tp": 38.8
+      },
+      "Worst-Rank Fusion (3-Method)": {
+        "mean_recall": 63.6,
+        "mean_precision": 12.9571,
+        "mean_tp": 31.8
+      },
+      "Consensus (Mean Rank 3M)": {
+        "mean_recall": 78.4,
+        "mean_precision": 15.9683,
+        "mean_tp": 39.2
+      },
+      "Sequential (QSAR -> MCS)": {
+        "mean_recall": 80.8,
+        "mean_precision": 16.4669,
+        "mean_tp": 40.4
+      },
+      "Sequential (MCS -> QSAR)": {
+        "mean_recall": 75.6,
+        "mean_precision": 15.409,
+        "mean_tp": 37.8
+      },
+      "Sequential (QSAR -> Docking)": {
+        "mean_recall": 68.4,
+        "mean_precision": 13.9205,
+        "mean_tp": 34.2
+      },
+      "Sequential (Docking -> QSAR)": {
+        "mean_recall": 48.8,
+        "mean_precision": 9.928,
+        "mean_tp": 24.4
+      },
+      "Sequential (MCS -> Docking)": {
+        "mean_recall": 63.2,
+        "mean_precision": 12.8698,
+        "mean_tp": 31.6
+      },
+      "Sequential (Docking -> MCS)": {
+        "mean_recall": 48.0,
+        "mean_precision": 9.7821,
+        "mean_tp": 24.0
+      },
+      "Sequential (3-Stage: QSAR -> MCS -> Docking)": {
+        "mean_recall": 65.2,
+        "mean_precision": 13.2753,
+        "mean_tp": 32.6
+      },
+      "Sequential (3-Stage: QSAR -> Docking -> MCS)": {
+        "mean_recall": 74.4,
+        "mean_precision": 15.1617,
+        "mean_tp": 37.2
+      },
+      "Sequential (3-Stage: MCS -> QSAR -> Docking)": {
+        "mean_recall": 62.4,
+        "mean_precision": 12.7194,
+        "mean_tp": 31.2
+      },
+      "Sequential (3-Stage: MCS -> Docking -> QSAR)": {
+        "mean_recall": 71.2,
+        "mean_precision": 14.5184,
+        "mean_tp": 35.6
+      },
+      "Sequential (3-Stage: Docking -> QSAR -> MCS)": {
+        "mean_recall": 55.2,
+        "mean_precision": 11.2381,
+        "mean_tp": 27.6
+      },
+      "Sequential (3-Stage: Docking -> MCS -> QSAR)": {
+        "mean_recall": 57.6,
+        "mean_precision": 11.714,
+        "mean_tp": 28.8
+      }
+    }
+  }
+}

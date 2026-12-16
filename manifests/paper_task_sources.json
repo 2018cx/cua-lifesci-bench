@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "description": "Strictly screened paper-code-grounded complex tasks (migration from tasks/repo-bio in progress).",
+  "image": "localhost:5000/lifesci-gui:1.4",
+  "tasks": [
+    {
+      "slug": "vs-fixed-budget-benchmark",
+      "task_path": "tasks/paper-bio/vs-fixed-budget-benchmark",
+      "source_repo": "https://github.com/elisabettatomarchio/beyond-the-score-vs-benchmark",
+      "commit": "b1ee8ae06880c8de6dae348bdf70aac4f5888e83",
+      "paper": "Tomarchio, Buccheri, Rescifina. Beyond the Score: Fixed-Budget Benchmarking of Virtual Screening Integration Strategies for Decision-Centric Drug Discovery (IJMS).",
+      "license": "MIT",
+      "data_paths": [
+        "database/{AChE,EGFR,hERG,HIV1-P,PPARγ}/{train,test,vs}_metadata.csv",
+        "Beyond_the_Score_VS_results_SI_IJMS.xlsx"
+      ],
+      "expected_origin": "Input score files extracted from SI VS_<target> sheets via repository xlsx_to_inputs.py; expected 300-row strategy table computed by repository align_results.py (aligns with SI STP3M): 5 targets × 20 strategies × 3 budgets, best overall Best-Rank Fusion (QSAR-MCS).",
+      "software": "RDKit + scikit-learn + LibreOffice Calc/Writer",
+      "oracle_reward": 1,
+      "oracle_run_id": "c918b404"
+    },
+    {
+      "slug": "plip-literature-interactions",
+      "task_path": "tasks/paper-bio/plip-literature-interactions",
+      "source_repo": "https://github.com/pharmai/plip",
+      "commit": "2f4911d307490479ac023b22d6faa8f59b577ca8",
+      "paper": "Schake, Bolz et al. PLIP 2025: introducing protein–protein interactions to the protein–ligand interaction profiler. Nucl. Acids Res. 2025, doi:10.1093/nar/gkaf361.",
+      "license": "GPL-2.0",
+      "data_paths": [
+        "plip/test/pdb/1eve.pdb",
+        "plip/test/pdb/1h2t.pdb",
+        "plip/test/pdb/1vsn.pdb",
+        "plip/test/test_literature_validated.py"
+      ],
+      "expected_origin": "PLIP 3.0.1 interaction counts/residues on 1EVE (E20:A:2001), 1H2T (GDP:Z:1151), 1VSN (NFT:A:283); assertions match repository test_literature_validated.py (1EVE Trp84/Trp279 π-stacking + Phe330 π-cation; 1H2T Tyr20/Tyr43 stacking, Arg112 H-bond, Asp116 salt bridge; 1VSN Gly66 H-bond).",
+      "software": "PLIP + PyMOL + LibreOffice Calc/Writer",
+      "oracle_reward": 1,
+      "oracle_run_id": "a37fadbb"
+    }
+  ]
+}

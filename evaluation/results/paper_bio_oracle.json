@@ -1,0 +1,21 @@
+{
+  "image": "localhost:5000/lifesci-gui:1.4",
+  "runtime": "local-runc",
+  "note": "Strict paper-code complex task migration: 2 of 10 new tasks completed and verified; old tasks/repo-bio retained until all 10 replacements pass oracle.",
+  "runs": [
+    {
+      "task": "vs-fixed-budget-benchmark",
+      "repo": "elisabettatomarchio/beyond-the-score-vs-benchmark",
+      "run_id": "c918b404",
+      "reward": 1,
+      "duration_s": 19
+    },
+    {
+      "task": "plip-literature-interactions",
+      "repo": "pharmai/plip",
+      "run_id": "a37fadbb",
+      "reward": 1,
+      "duration_s": 26
+    }
+  ]
+}

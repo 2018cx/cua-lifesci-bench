@@ -158,3 +158,9 @@ PyMOL 打 `patch_pymol.py` 兼容 Python 3.12 无 `imp` 模块问题），推送
 
 - 用 `CUA_AGENT_TIME_LIMIT_S=10800`、`--max-steps 1000000` 重跑 `imagej-cell-colony-count`（run `c9e452b8`）：cua-agent（openai/deepseek-v4-1-flash-1214-261214）1125 步、2868 秒（约 48 分钟）完成全部 ImageJ 交付物，真实沙箱评测 reward=1.0。
 - 成功轨迹时间压缩视频：`evaluation/videos/repo_imagej_colony_cua_agent_3h.mp4`（75 秒，2250 帧，1280x870）；记录 `evaluation/results/cua_agent_repo_imagej.json`。
+
+## 14. 严格论文代码复杂任务迁移（2026-12-16）
+
+- 用户要求按严格清单替换为复杂多方法任务；已核验并新增 `tasks/paper-bio/vs-fixed-budget-benchmark`（论文 beyond-the-score，5 靶点×20 策略×3 预算，300 行基准，RDKit+Calc/Writer，oracle 1.0 run c918b404）与 `tasks/paper-bio/plip-literature-interactions`（PLIP 文献验证 1EVE/1H2T/1VSN 相互作用指纹 + PyMOL/Calc/Writer，oracle 1.0 run a37fadbb）。
+- 镜像 `localhost:5000/lifesci-gui:1.4` 增加固定版本 rdkit==2026.9.3、plip==3.0.1、openbabel 与 autodock-vina 1.2.5。
+- 其余 8 个复杂任务继续按严格门槛构建；旧 tasks/repo-bio 暂留作原子替换，新 10 个全部通过后再删除。

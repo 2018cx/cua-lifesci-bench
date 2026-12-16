@@ -9,7 +9,7 @@ RUN rm -f /etc/apt/sources.list.d/docker.list /etc/apt/sources.list.d/mozilla.li
  && apt-get install -y --no-install-recommends \
       pymol imagej igv libreoffice-calc libreoffice-writer ugene gimp \
       file fonts-dejavu-core mesa-utils libgl1-mesa-dri libglx-mesa0 \
-      python3-pip \
+      python3-pip openbabel python3-openbabel autodock-vina \
  && rm -rf /var/lib/apt/lists/*
 
 COPY patch_pymol.py /tmp/patch_pymol.py
@@ -20,5 +20,5 @@ RUN python3 -m pip install --no-cache-dir --break-system-packages --ignore-insta
       -i https://pypi.tuna.tsinghua.edu.cn/simple \
       numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 scikit-learn==1.6.1 \
       matplotlib==3.10.3 pillow==11.2.1 wfdb==6.3.0 biopython==1.88 \
-      scikit-image==0.26.0 lifelines==0.30.3 \
- && python3 -c "import numpy, pandas, scipy, sklearn, matplotlib, PIL, wfdb, Bio, skimage, lifelines; print('sci-stack-ok', wfdb.__version__, Bio.__version__, skimage.__version__, lifelines.__version__)"
+      scikit-image==0.26.0 lifelines==0.30.3 rdkit==2026.9.3 plip==3.0.1 \
+ && python3 -c "import numpy, pandas, scipy, sklearn, matplotlib, PIL, wfdb, Bio, skimage, lifelines, rdkit, plip; print('sci-stack-ok', wfdb.__version__, Bio.__version__, skimage.__version__, lifelines.__version__, rdkit.__version__)"
