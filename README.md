@@ -139,7 +139,7 @@ in `manifests/paper_task_sources.json`; details in `tasks/paper-bio/README.md`.
 |---|---|---|---|
 | `vs-fixed-budget-benchmark` | beyond-the-score-vs-benchmark (MIT) | 5 targets × 20 VS integration strategies × 3 budgets; 300-row benchmark; Calc/Writer | 1.0 |
 | `qsar-ecfp4-calibration` | beyond-the-score ML-QSAR workflow | AChE ECFP4 + 500-tree calibrated RF + 100× bootstrap CI; Calc/Writer | 1.0 |
-| `qlip-literature-interactions` | pharmai/plip (GPL-2.0) | 1EVE/1H2T/1VSN literature-validated PLIP interactions; PyMOL/Calc/Writer | 1.0 |
+| `plip-literature-interactions` | pharmai/plip (GPL-2.0) | 1EVE/1H2T/1VSN literature-validated PLIP interactions; PyMOL/Calc/Writer | 1.0 |
 | `plip-halogen-interactions` | pharmai/plip | 3PXF/1P5E/2W0S halogen/water/salt interactions; PyMOL/Calc/Writer | 1.0 |
 | `vina-redock-1eve-plip` | AutoDock Vina + PLIP | donepezil redocking 1EVE, CalcRMS 0.783 Å, PLIP contacts; PyMOL/Calc/Writer | 1.0 |
 | `vina-redock-1p5e-plip` | AutoDock Vina + PLIP | TBS redocking 1P5E, CalcRMS 1.790 Å, PLIP contacts; PyMOL/Calc/Writer | 1.0 |
