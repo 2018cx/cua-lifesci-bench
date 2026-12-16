@@ -188,6 +188,19 @@ the action, model, task and reward):
 - `evaluation/videos/repo_imagej_colony_cua_agent.mp4` — 60 frames / 48 s: cua-agent (deepseek-v4-1-flash-1214-261214) GUI attempt on the repo-grounded task `imagej-cell-colony-count` (opens ImageJ, loads Cell_Colony.jpg, converts 8-bit, sets Gaussian Blur sigma=1.5). The 60-step cap was reached before deliverables were saved (reward=0.0; a 140-step retry also hit MAX_STEPS_EXCEEDED). Recorded in `evaluation/results/cua_agent_repo_imagej.json`.
 
 
+### Time-limited agent runs (3 hours, no practical step cap)
+
+By default `cua-agent` in cua-bench 0.4.16 stops at `--max-steps` (default 100). For long
+GUI workflows we added a wall-clock budget to the local cua-bench adapter
+(`CUA_AGENT_TIME_LIMIT_S=10800` = 3 hours; `--max-steps 1000000` acts as unlimited). On timeout
+the agent stops gracefully with `FailureMode.TIME_LIMIT_EXCEEDED` and evaluation still runs.
+The adapter patch is saved at `evaluation/patches/cua_bench_time_limit.patch` and the launcher is
+`evaluation/run_cua_agent_time_limited.sh`:
+
+```bash
+./evaluation/run_cua_agent_time_limited.sh tasks/repo-bio/imagej-cell-colony-count
+```
+
 ## Paper and evaluation
 
 - **Public repository:** https://github.com/scalingx666-ai/cua-lifesci-bench

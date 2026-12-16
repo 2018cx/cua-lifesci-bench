@@ -139,3 +139,9 @@ PyMOL 打 `patch_pymol.py` 兼容 Python 3.12 无 `imp` 模块问题），推送
 
 镜像升级为 `localhost:5000/lifesci-gui:1.2`（在 1.1 基础上 pip 固定版本安装 numpy/pandas/scipy/sklearn/matplotlib/pillow/wfdb/biopython），已推送本地 registry。
 3 个真实沙箱 oracle 均 reward=1.0，结果 `evaluation/results/repo_bio_oracle.json`。
+
+## 11. Agent 时长限制改为 3 小时墙钟（2026-12-16）
+
+- 用户指出 cua-agent 不应限制步数而应限制 3 小时；给本地 cua-bench 的 CuaAgent 适配器增加墙钟预算：`CUA_AGENT_TIME_LIMIT_S=10800`（3 小时），`--max-steps 1000000` 视为不限制步数；超时打印 `TIME_LIMIT_EXCEEDED`，保留最终评测与 trajectory。
+- 补丁：`evaluation/patches/cua_bench_time_limit.patch`；启动脚本：`evaluation/run_cua_agent_time_limited.sh`（读取 doubao-seed-evolving 的 apiKey 注入环境变量，不落盘）。
+- 8 秒超时 smoke 测试 run `5d31f458` 验证超时后仍执行 evaluate 并保存结果；随后以后台任务重跑 `imagej-cell-colony-count`（3h 上限，无实际步数限制）。
