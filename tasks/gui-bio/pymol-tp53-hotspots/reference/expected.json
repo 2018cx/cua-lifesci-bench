@@ -1,0 +1,68 @@
+{
+  "pdb_id": "1TSR",
+  "chain": "A",
+  "n_hotspots": 6,
+  "hotspots": [
+    {
+      "site": "R175",
+      "chain": "A",
+      "resnum": 175,
+      "resname": "ARG",
+      "ca_x": 62.267,
+      "ca_y": 20.394,
+      "ca_z": 58.896,
+      "dna_min_dist": 17.74
+    },
+    {
+      "site": "G245",
+      "chain": "A",
+      "resnum": 245,
+      "resname": "GLY",
+      "ca_x": 59.517,
+      "ca_y": 22.83,
+      "ca_z": 63.133,
+      "dna_min_dist": 12.69
+    },
+    {
+      "site": "R248",
+      "chain": "A",
+      "resnum": 248,
+      "resname": "ARG",
+      "ca_x": 58.798,
+      "ca_y": 31.061,
+      "ca_z": 65.193,
+      "dna_min_dist": 8.04
+    },
+    {
+      "site": "R249",
+      "chain": "A",
+      "resnum": 249,
+      "resname": "ARG",
+      "ca_x": 62.088,
+      "ca_y": 30.505,
+      "ca_z": 66.965,
+      "dna_min_dist": 6.67
+    },
+    {
+      "site": "R273",
+      "chain": "A",
+      "resnum": 273,
+      "resname": "ARG",
+      "ca_x": 64.315,
+      "ca_y": 33.979,
+      "ca_z": 59.008,
+      "dna_min_dist": 13.73
+    },
+    {
+      "site": "R282",
+      "chain": "A",
+      "resnum": 282,
+      "resname": "ARG",
+      "ca_x": 63.238,
+      "ca_y": 42.973,
+      "ca_z": 57.241,
+      "dna_min_dist": 14.28
+    }
+  ],
+  "closest_hotspot_to_dna": "R249"
+}

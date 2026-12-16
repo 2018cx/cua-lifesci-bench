@@ -1,0 +1,148 @@
+{
+  "profile": [
+    {
+      "drug_id": "D001",
+      "drug_name": "atorvastatin",
+      "primary_target": "HMGCR",
+      "best_affinity_nm": 0.5,
+      "pchembl": 9.301,
+      "selectivity_fold": 1600.0,
+      "druglike": "false"
+    },
+    {
+      "drug_id": "D002",
+      "drug_name": "rosuvastatin",
+      "primary_target": "HMGCR",
+      "best_affinity_nm": 0.3,
+      "pchembl": 9.5229,
+      "selectivity_fold": 1666.6667,
+      "druglike": "true"
+    },
+    {
+      "drug_id": "D003",
+      "drug_name": "simvastatin",
+      "primary_target": "HMGCR",
+      "best_affinity_nm": 1.2,
+      "pchembl": 8.9208,
+      "selectivity_fold": 500.0,
+      "druglike": "true"
+    },
+    {
+      "drug_id": "D004",
+      "drug_name": "empagliflozin",
+      "primary_target": "SLC5A2",
+      "best_affinity_nm": 2.0,
+      "pchembl": 8.699,
+      "selectivity_fold": 450.0,
+      "druglike": "true"
+    },
+    {
+      "drug_id": "D005",
+      "drug_name": "dapagliflozin",
+      "primary_target": "SLC5A2",
+      "best_affinity_nm": 1.5,
+      "pchembl": 8.8239,
+      "selectivity_fold": 800.0,
+      "druglike": "true"
+    },
+    {
+      "drug_id": "D006",
+      "drug_name": "pioglitazone",
+      "primary_target": "PPARG",
+      "best_affinity_nm": 5.0,
+      "pchembl": 8.301,
+      "selectivity_fold": 300.0,
+      "druglike": "true"
+    },
+    {
+      "drug_id": "D007",
+      "drug_name": "metformin",
+      "primary_target": "DPP4",
+      "best_affinity_nm": 3000.0,
+      "pchembl": 5.5229,
+      "selectivity_fold": 3.0,
+      "druglike": "true"
+    },
+    {
+      "drug_id": "D008",
+      "drug_name": "lisinopril",
+      "primary_target": "ACE",
+      "best_affinity_nm": 1.0,
+      "pchembl": 9.0,
+      "selectivity_fold": 2000.0,
+      "druglike": "true"
+    }
+  ],
+  "candidates": [
+    {
+      "target": "HMGCR",
+      "drug_id": "D002",
+      "drug_name": "rosuvastatin",
+      "pchembl": 9.5229,
+      "disease_assoc": 0.95,
+      "score": 9.0467,
+      "rank": 1
+    },
+    {
+      "target": "SLC5A2",
+      "drug_id": "D005",
+      "drug_name": "dapagliflozin",
+      "pchembl": 8.8239,
+      "disease_assoc": 0.85,
+      "score": 7.5003,
+      "rank": 2
+    },
+    {
+      "target": "PPARG",
+      "drug_id": "D006",
+      "drug_name": "pioglitazone",
+      "pchembl": 8.301,
+      "disease_assoc": 0.8,
+      "score": 6.6408,
+      "rank": 3
+    },
+    {
+      "target": "ACE",
+      "drug_id": "D008",
+      "drug_name": "lisinopril",
+      "pchembl": 9.0,
+      "disease_assoc": 0.7,
+      "score": 6.3,
+      "rank": 4
+    },
+    {
+      "target": "PTGS2",
+      "drug_id": "D006",
+      "drug_name": "pioglitazone",
+      "pchembl": 5.8239,
+      "disease_assoc": 0.75,
+      "score": 4.3679,
+      "rank": 5
+    },
+    {
+      "target": "DPP4",
+      "drug_id": "D004",
+      "drug_name": "empagliflozin",
+      "pchembl": 6.0458,
+      "disease_assoc": 0.65,
+      "score": 3.9297,
+      "rank": 6
+    },
+    {
+      "target": "AGTR1",
+      "drug_id": "D008",
+      "drug_name": "lisinopril",
+      "pchembl": 5.3979,
+      "disease_assoc": 0.6,
+      "score": 3.2388,
+      "rank": 7
+    }
+  ],
+  "summary": {
+    "n_drugs": 8,
+    "n_druglike": 7,
+    "top_target": "HMGCR",
+    "top_drug": "D002",
+    "top_score": 9.0467
+  }
+}

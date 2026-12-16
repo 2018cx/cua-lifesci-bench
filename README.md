@@ -127,29 +127,36 @@ Notes:
   lacks `bench_ui` and browser downloads land in the default Downloads directory.
 - Results JSON: `evaluation/results/cua_agent_deepseek.json`.
 
-## Bioinformatics workflow tasks (10 end-to-end)
+## GUI-first bioinformatics tasks (10 end-to-end, `tasks/gui-bio/`)
 
-Ten research-grade bioinformatics tasks live under `tasks/bioinformatics/` (see its README for
-inputs/outputs/formulas and workflow mapping D3/D4/D2/D7/T1/T2/T4/T6/P1/P9):
+Ten research-grade bioinformatics tasks were rebuilt so that the **main workflow runs inside
+scientific desktop GUI software** (ImageJ, PyMOL, IGV, GIMP, LibreOffice Calc/Writer/Impress),
+with coding only as a supporting part. Each task has deterministic assets, an oracle, a
+partial-credit checker and 5 offline contract tests (50 tests total).
 
-| Slug | Workflow | Deliverables |
+| Slug | GUI software | Deliverables |
 |---|---|---|
-| rna-de-enrichment | D3 | deg.csv, enrichment.csv, summary.json |
-| scrna-marker-annotation | D4 | cluster_markers.csv, cluster_annotations.csv, summary.json |
-| gwas-risk-stratification | D2/D8 | risk_loci.csv, prs.csv, summary.json |
-| ppi-disease-module | D7 | disease_module.csv, hub_genes.csv, pathway_enrichment.csv, summary.json |
-| target-prioritization | T1/T8 | target_ranking.csv, shortlist.json, summary.json |
-| target-constraint-specificity | T2/T3 | target_specificity.csv, candidates.json, summary.json |
-| variant-effect-annotation | T4/T5 | variant_annotations.csv, prioritized.json, summary.json |
-| pocket-druggability-6lu7 | T6 | pocket_residues.csv, pocket_summary.json |
-| drug-target-selectivity | P1/P3 | drug_profile.csv, repurposing_candidates.csv, summary.json |
-| clinical-cohort-survival | P9/P11 | km_curve.csv, km_summary.json, subgroup_response.csv |
+| imagej-nuclei-count | ImageJ | nuclei_results.csv, nuclei_overlay.png, summary.json |
+| imagej-western-blot | ImageJ + LibreOffice Calc | blot_quant.csv, blot_chart.ods, summary.json |
+| pymol-6lu7-pocket | PyMOL | pocket_residues.csv, pocket.png, pocket.pse, summary.json |
+| pymol-tp53-hotspots | PyMOL | hotspots.csv, hotspot_map.png, hotspot_map.pse, summary.json |
+| igv-lead-snp-review | IGV | lead_snp.json, igv_review.png, igv_session.xml |
+| gimp-figure-panel | GIMP | figure_panel.xcf, figure_panel.png, panel_report.json |
+| calc-target-prioritization | LibreOffice Calc | target_ranking.csv, target_dashboard.ods, shortlist.json |
+| calc-clinical-survival-report | LibreOffice Calc + Writer | km_curve.csv, km_summary.json, subgroup_response.csv, clinical_report.ods, clinical_report.odt |
+| calc-drug-admet-dashboard | LibreOffice Calc | drug_profile.csv, repurposing_candidates.csv, admet_dashboard.ods, summary.json |
+| impress-study-deck | LibreOffice Impress | study_deck.odp |
 
-All use only Python 3 standard library (the canonical Linux image has no numpy/pandas/scipy), have
-deterministic assets, an oracle (`solve_task`), partial-credit file checkers and 5 offline contract
-tests each (50 tests total). Run: `cb run tasks/bioinformatics/<slug> --runtime runc`.
-All 10 oracles pass in the real sandbox (local-runc, 23-31 s each, reward=1.0); results in
-`evaluation/results/bioinformatics_oracle.json`.
+These tasks run on a custom image `localhost:5000/lifesci-gui:1.1` (built from
+`images/lifesci-gui/Dockerfile` on top of `ghcr.io/trycua/linux:24.04` with PyMOL 2.5.0,
+ImageJ 1.54g, IGV 2.17.3, GIMP 2.10.36, LibreOffice 24.2, UGENE, XFCE/Xvfb). The image is
+pushed to a local registry (`registry:2` on port 5000) because the sandbox has no network.
+See `tasks/gui-bio/README.md` for the build commands, per-task deliverables and formulas.
+
+Run: `.venv/bin/cb run tasks/gui-bio/<slug> --runtime runc`. All 10 oracles pass in the real
+sandbox (`local-runc`, 17-80 s each, reward=1.0); results in
+`evaluation/results/gui_bio_oracle.json`.
+
 
 ## Demo videos
 
@@ -160,7 +167,6 @@ the action, model, task and reward):
 - `evaluation/videos/clinical_allergy_guard.mp4` — 14 frames / 14 s, cua-agent selects Azithromycin and submits
 - `evaluation/videos/hello_v0.mp4` — 8 frames / 8 s, terminal via Ctrl+Alt+T + typed command
 - `evaluation/videos/hello_v1.mp4` — 12 frames / 12 s, desktop clicks then typed command
-- **`evaluation/videos/bioinfo_rna_de_enrichment.mp4`** — 64 frames / 64 s: cua-agent + deepseek-v4-1-flash-1214-261214 solves the bioinformatics task `rna-de-enrichment` end-to-end (writes `/home/cua/analysis.py`, runs it, checker reward=1.0; 32 action steps, 198 s). Harness status is `failed` only because a trailing `ctrl+c` keypress used a key name the sandbox transport rejects; outputs were already scored `[1.0]`.
 
 
 ## Paper and evaluation

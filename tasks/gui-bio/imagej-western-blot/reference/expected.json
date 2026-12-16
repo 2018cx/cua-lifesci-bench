@@ -1,0 +1,24 @@
+{
+  "lanes": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "ratios": {
+    "L1": 1.0,
+    "L2": 1.8,
+    "L3": 0.55,
+    "L4": 1.3
+  },
+  "top_lane": "L2",
+  "top_ratio": 1.8,
+  "band_rows_y": {
+    "target": 105,
+    "loading": 215
+  },
+  "image_size": [
+    420,
+    320
+  ]
+}

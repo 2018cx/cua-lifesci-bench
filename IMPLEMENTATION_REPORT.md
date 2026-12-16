@@ -102,3 +102,28 @@ WindowsAgentArena 与其余 P1 仓本地 refs 已存在，未重复克隆。awes
 - 真实 cua-bench 沙箱（ghcr.io/trycua/linux:24.04, local-runc）逐个跑 oracle：10/10 reward=1.0，耗时 23.3–31.4s；结果 evaluation/results/bioinformatics_oracle.json。
 - 说明：除 TP53 FASTA 与 6LU7 PDB 为真实公开数据外，其余为确定性合成数据（植入信号）；任务公式/排序/并列规则在每条 instruction 中显式给出。
 
+
+## 9. GUI 化重建（2026-12-16，用户纠正后）
+
+用户明确要求：10 个生信任务必须以**可视化科研软件 GUI 操作为主，coding 只占辅助部分**。
+因此移除原 `tasks/bioinformatics/` 纯终端脚本任务，在 `tasks/gui-bio/` 重建 10 个 GUI-first 任务，
+并构建自定义镜像 `localhost:5000/lifesci-gui:1.1`（基于 `ghcr.io/trycua/linux:24.04`，
+加入 PyMOL 2.5.0、ImageJ 1.54g、IGV 2.17.3、GIMP 2.10.36、LibreOffice 24.2、UGENE、XFCE/Xvfb；
+PyMOL 打 `patch_pymol.py` 兼容 Python 3.12 无 `imp` 模块问题），推送至本地 registry `registry:2`。
+
+10 个任务（每个含确定性资产、oracle、部分分 checker、5 个离线契约测试，共 50 个测试）：
+
+1. `imagej-nuclei-count`（ImageJ）：阈值分割 + Analyze Particles，交付 nuclei_results.csv / overlay.png / summary.json
+2. `imagej-western-blot`（ImageJ + Calc）：条带 IntDen 定量 + 归一化 + ODS 柱状图
+3. `pymol-6lu7-pocket`（PyMOL）：真实 6LU7，chain A 距 chain C 配体 ≤4.5Å 的 25 个口袋残基，PNG + PSE
+4. `pymol-tp53-hotspots`（PyMOL）：真实 1TSR，6 个 p53 热点（175/245/248/249/273/282）CA 坐标、DNA 最近热点、PNG + PSE
+5. `igv-lead-snp-review`（IGV）：自建 60kb 基因组 + VCF/BED，找最小 PVAL lead SNP，保存 IGV 快照与 Session XML
+6. `gimp-figure-panel`（GIMP Script-Fu 批处理验证）：3 张子图合成为 1200x1200 标注面板，保存合法 XCF + PNG + 布局 JSON
+7. `calc-target-prioritization`（Calc）：准入过滤 + min-max + 综合分排名 + ODS 图表 + shortlist JSON
+8. `calc-clinical-survival-report`（Calc + Writer）：KM 曲线、log-rank p、缓解率/不良事件率、ODS 图表 + ODT 报告
+9. `calc-drug-admet-dashboard`（Calc）：pChEMBL、选择性倍数、druglike、重定位排名 + ODS 图表
+10. `impress-study-deck`（Impress）：4 页研究报告 ODP，嵌入汇总图与关键数字
+
+真实 cua-bench 沙箱（`--runtime runc`）逐个跑 oracle：10/10 reward=1.0，耗时 17–80s；
+结果 `evaluation/results/gui_bio_oracle.json`。镜像构建见 `images/lifesci-gui/Dockerfile`，
+任务说明见 `tasks/gui-bio/README.md`。

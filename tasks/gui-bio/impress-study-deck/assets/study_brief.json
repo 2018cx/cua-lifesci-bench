@@ -1,0 +1,26 @@
+{
+  "project_title": "Multi-Omics Target and Clinical Evidence Review",
+  "tools": [
+    "ImageJ",
+    "PyMOL",
+    "IGV",
+    "LibreOffice Calc",
+    "LibreOffice Writer",
+    "LibreOffice Impress"
+  ],
+  "results": {
+    "top_target": "PCSK9",
+    "top_composite": 1.0,
+    "n_eligible_targets": 15,
+    "median_os_treatment_days": 210,
+    "median_os_control_days": 145,
+    "logrank_p": 0.0293,
+    "response_rate_treatment": 0.5333,
+    "response_rate_control": 0.2,
+    "admet_top_target": "HMGCR",
+    "admet_top_drug": "D002",
+    "admet_top_score": 9.0467
+  },
+  "figure": "figure.png",
+  "required_slides": 4
+}

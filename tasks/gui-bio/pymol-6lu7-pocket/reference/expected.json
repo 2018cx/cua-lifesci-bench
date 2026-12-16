@@ -1,0 +1,159 @@
+{
+  "pdb_id": "6LU7",
+  "ligand_chain": "C",
+  "cutoff": 4.5,
+  "n_pocket_residues": 25,
+  "residues": [
+    {
+      "chain": "A",
+      "resnum": 24,
+      "resname": "THR",
+      "min_dist": 3.61
+    },
+    {
+      "chain": "A",
+      "resnum": 25,
+      "resname": "THR",
+      "min_dist": 3.72
+    },
+    {
+      "chain": "A",
+      "resnum": 26,
+      "resname": "THR",
+      "min_dist": 2.89
+    },
+    {
+      "chain": "A",
+      "resnum": 41,
+      "resname": "HIS",
+      "min_dist": 3.6
+    },
+    {
+      "chain": "A",
+      "resnum": 49,
+      "resname": "MET",
+      "min_dist": 3.93
+    },
+    {
+      "chain": "A",
+      "resnum": 54,
+      "resname": "TYR",
+      "min_dist": 4.15
+    },
+    {
+      "chain": "A",
+      "resnum": 140,
+      "resname": "PHE",
+      "min_dist": 3.13
+    },
+    {
+      "chain": "A",
+      "resnum": 141,
+      "resname": "LEU",
+      "min_dist": 3.62
+    },
+    {
+      "chain": "A",
+      "resnum": 142,
+      "resname": "ASN",
+      "min_dist": 3.35
+    },
+    {
+      "chain": "A",
+      "resnum": 143,
+      "resname": "GLY",
+      "min_dist": 2.8
+    },
+    {
+      "chain": "A",
+      "resnum": 144,
+      "resname": "SER",
+      "min_dist": 3.93
+    },
+    {
+      "chain": "A",
+      "resnum": 145,
+      "resname": "CYS",
+      "min_dist": 1.79
+    },
+    {
+      "chain": "A",
+      "resnum": 163,
+      "resname": "HIS",
+      "min_dist": 2.52
+    },
+    {
+      "chain": "A",
+      "resnum": 164,
+      "resname": "HIS",
+      "min_dist": 3.07
+    },
+    {
+      "chain": "A",
+      "resnum": 165,
+      "resname": "MET",
+      "min_dist": 3.22
+    },
+    {
+      "chain": "A",
+      "resnum": 166,
+      "resname": "GLU",
+      "min_dist": 2.83
+    },
+    {
+      "chain": "A",
+      "resnum": 167,
+      "resname": "LEU",
+      "min_dist": 4.28
+    },
+    {
+      "chain": "A",
+      "resnum": 168,
+      "resname": "PRO",
+      "min_dist": 3.5
+    },
+    {
+      "chain": "A",
+      "resnum": 172,
+      "resname": "HIS",
+      "min_dist": 3.32
+    },
+    {
+      "chain": "A",
+      "resnum": 187,
+      "resname": "ASP",
+      "min_dist": 3.99
+    },
+    {
+      "chain": "A",
+      "resnum": 188,
+      "resname": "ARG",
+      "min_dist": 4.03
+    },
+    {
+      "chain": "A",
+      "resnum": 189,
+      "resname": "GLN",
+      "min_dist": 2.93
+    },
+    {
+      "chain": "A",
+      "resnum": 190,
+      "resname": "THR",
+      "min_dist": 2.85
+    },
+    {
+      "chain": "A",
+      "resnum": 191,
+      "resname": "ALA",
+      "min_dist": 3.77
+    },
+    {
+      "chain": "A",
+      "resnum": 192,
+      "resname": "GLN",
+      "min_dist": 3.71
+    }
+  ],
+  "closest_residue": "CYS145"
+}

@@ -1,0 +1,238 @@
+{
+  "ranking": [
+    {
+      "gene": "PCSK9",
+      "composite": 1.0,
+      "genetics_score": 1.0,
+      "dependency_score": 1.0,
+      "specificity_score": 1.0,
+      "tractability_score": 1.0,
+      "safety_penalty": 0.0,
+      "top_evidence": "genetics",
+      "rank": 1
+    },
+    {
+      "gene": "HMGCR",
+      "composite": 0.6834,
+      "genetics_score": 0.6241,
+      "dependency_score": 0.7692,
+      "specificity_score": 0.5714,
+      "tractability_score": 0.9167,
+      "safety_penalty": 0.1667,
+      "top_evidence": "genetics",
+      "rank": 2
+    },
+    {
+      "gene": "LDLR",
+      "composite": 0.6717,
+      "genetics_score": 0.7518,
+      "dependency_score": 0.6154,
+      "specificity_score": 0.8571,
+      "tractability_score": 0.4167,
+      "safety_penalty": 0.0,
+      "top_evidence": "genetics",
+      "rank": 3
+    },
+    {
+      "gene": "ANGPTL3",
+      "composite": 0.5926,
+      "genetics_score": 0.4379,
+      "dependency_score": 0.5385,
+      "specificity_score": 0.8571,
+      "tractability_score": 0.6667,
+      "safety_penalty": 0.0,
+      "top_evidence": "specificity",
+      "rank": 4
+    },
+    {
+      "gene": "APOB",
+      "composite": 0.5313,
+      "genetics_score": 0.4964,
+      "dependency_score": 0.6923,
+      "specificity_score": 0.7143,
+      "tractability_score": 0.3333,
+      "safety_penalty": 0.1667,
+      "top_evidence": "genetics",
+      "rank": 5
+    },
+    {
+      "gene": "HSD17B13",
+      "composite": 0.4717,
+      "genetics_score": 0.335,
+      "dependency_score": 0.3846,
+      "specificity_score": 1.0,
+      "tractability_score": 0.4167,
+      "safety_penalty": 0.1667,
+      "top_evidence": "specificity",
+      "rank": 6
+    },
+    {
+      "gene": "PPARG",
+      "composite": 0.4309,
+      "genetics_score": 0.3234,
+      "dependency_score": 0.4615,
+      "specificity_score": 0.4286,
+      "tractability_score": 0.8333,
+      "safety_penalty": 0.3333,
+      "top_evidence": "tractability",
+      "rank": 7
+    },
+    {
+      "gene": "PNPLA3",
+      "composite": 0.2969,
+      "genetics_score": 0.4285,
+      "dependency_score": 0.2308,
+      "specificity_score": 0.5714,
+      "tractability_score": 0.25,
+      "safety_penalty": 0.5,
+      "top_evidence": "genetics",
+      "rank": 8
+    },
+    {
+      "gene": "SERPINA1",
+      "composite": 0.2765,
+      "genetics_score": 0.0978,
+      "dependency_score": 0.2308,
+      "specificity_score": 0.7143,
+      "tractability_score": 0.3333,
+      "safety_penalty": 0.1667,
+      "top_evidence": "specificity",
+      "rank": 9
+    },
+    {
+      "gene": "MTOR",
+      "composite": 0.2631,
+      "genetics_score": 0.0453,
+      "dependency_score": 0.8462,
+      "specificity_score": 0.4286,
+      "tractability_score": 0.5,
+      "safety_penalty": 1.0,
+      "top_evidence": "dependency",
+      "rank": 10
+    },
+    {
+      "gene": "SORT1",
+      "composite": 0.2162,
+      "genetics_score": 0.2255,
+      "dependency_score": 0.1538,
+      "specificity_score": 0.2857,
+      "tractability_score": 0.3333,
+      "safety_penalty": 0.1667,
+      "top_evidence": "genetics",
+      "rank": 11
+    },
+    {
+      "gene": "TM6SF2",
+      "composite": 0.1491,
+      "genetics_score": 0.2482,
+      "dependency_score": 0.1538,
+      "specificity_score": 0.2857,
+      "tractability_score": 0.0833,
+      "safety_penalty": 0.3333,
+      "top_evidence": "genetics",
+      "rank": 12
+    },
+    {
+      "gene": "GCKR",
+      "composite": 0.1151,
+      "genetics_score": 0.0752,
+      "dependency_score": 0.3077,
+      "specificity_score": 0.1429,
+      "tractability_score": 0.1667,
+      "safety_penalty": 0.3333,
+      "top_evidence": "dependency",
+      "rank": 13
+    },
+    {
+      "gene": "LPL",
+      "composite": 0.0383,
+      "genetics_score": 0.0,
+      "dependency_score": 0.0769,
+      "specificity_score": 0.4286,
+      "tractability_score": 0.1667,
+      "safety_penalty": 0.6667,
+      "top_evidence": "specificity",
+      "rank": 14
+    },
+    {
+      "gene": "HFE",
+      "composite": -0.0224,
+      "genetics_score": 0.1504,
+      "dependency_score": 0.0,
+      "specificity_score": 0.0,
+      "tractability_score": 0.0,
+      "safety_penalty": 0.5,
+      "top_evidence": "genetics",
+      "rank": 15
+    }
+  ],
+  "shortlist": {
+    "n_eligible": 15,
+    "top10": [
+      {
+        "rank": 1,
+        "gene": "PCSK9",
+        "composite": 1.0,
+        "top_evidence": "genetics"
+      },
+      {
+        "rank": 2,
+        "gene": "HMGCR",
+        "composite": 0.6834,
+        "top_evidence": "genetics"
+      },
+      {
+        "rank": 3,
+        "gene": "LDLR",
+        "composite": 0.6717,
+        "top_evidence": "genetics"
+      },
+      {
+        "rank": 4,
+        "gene": "ANGPTL3",
+        "composite": 0.5926,
+        "top_evidence": "specificity"
+      },
+      {
+        "rank": 5,
+        "gene": "APOB",
+        "composite": 0.5313,
+        "top_evidence": "genetics"
+      },
+      {
+        "rank": 6,
+        "gene": "HSD17B13",
+        "composite": 0.4717,
+        "top_evidence": "specificity"
+      },
+      {
+        "rank": 7,
+        "gene": "PPARG",
+        "composite": 0.4309,
+        "top_evidence": "tractability"
+      },
+      {
+        "rank": 8,
+        "gene": "PNPLA3",
+        "composite": 0.2969,
+        "top_evidence": "genetics"
+      },
+      {
+        "rank": 9,
+        "gene": "SERPINA1",
+        "composite": 0.2765,
+        "top_evidence": "specificity"
+      },
+      {
+        "rank": 10,
+        "gene": "MTOR",
+        "composite": 0.2631,
+        "top_evidence": "dependency"
+      }
+    ]
+  },
+  "summary": {
+    "top_gene": "PCSK9",
+    "top_composite": 1.0
+  }
+}
