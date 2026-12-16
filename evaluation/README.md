@@ -1,5 +1,8 @@
 # Artifact-mode evaluation protocol
 
+For native screenshot-agent runs and how they differ from the oracle and
+artifact modes below, see the [GUI pilot protocol](GUI_PILOT.md).
+
 ## What this is (and is not)
 
 This harness runs [codex CLI](https://github.com/openai/codex) with the model
