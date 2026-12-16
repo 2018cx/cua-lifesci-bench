@@ -148,7 +148,7 @@ in `manifests/paper_task_sources.json`; details in `tasks/paper-bio/README.md`.
 | `mcs-virtual-screening-herg` | beyond-the-score MCS_analysis.py | hERG Butina clustering + MCS scoring + Youden thresholds; Calc/Writer | 1.0 |
 | `qsar-egfr-herg-multitarget` | beyond-the-score ML-QSAR workflow | EGFR + hERG calibrated ECFP4 QSAR selectivity comparison; Calc/Writer | 1.0 |
 
-All use `localhost:5000/lifesci-gui:1.4` (GUI stack + pinned `rdkit==2026.9.3`,
+All use the configurable [LifeSci desktop image](tasks/paper-bio/README.md#using-a-registry-you-control) (default: `localhost:5000/lifesci-gui:1.4`) (GUI stack + pinned `rdkit==2026.9.3`,
 `plip==3.0.1`, `openbabel`, `autodock-vina 1.2.5`, `scikit-learn==1.6.1`,
 `scikit-image==0.26.0`, `lifelines==0.30.3`, `wfdb==6.3.0`, `biopython==1.88`).
 All 10 real-sandbox oracles pass (reward=1.0, 19-44 s each); results in
