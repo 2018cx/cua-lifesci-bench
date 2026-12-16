@@ -7,13 +7,14 @@ import cua_bench as cb
 BENCH_ROOT = Path(__file__).resolve().parents[3]
 if str(BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(BENCH_ROOT))
+from runners.desktop_image import desktop_image  # noqa: E402
 from runners.bioinfo_lib import parse_csv  # noqa: E402
 from runners.gui_viz_lib import build_ods, build_odt, ods_has_chart, zip_text, has_number_close  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.4'
+IMAGE = desktop_image()
 
 STRATEGIES = ['Single QSAR','Single MCS','Single Docking','Best-Rank Fusion (QSAR-MCS)','Best-Rank Fusion (3-Method)','Worst-Rank Fusion (QSAR-MCS)','Worst-Rank Fusion (3-Method)','Consensus (Mean Rank 3M)','Sequential (QSAR -> MCS)','Sequential (MCS -> QSAR)','Sequential (QSAR -> Docking)','Sequential (Docking -> QSAR)','Sequential (MCS -> Docking)','Sequential (Docking -> MCS)','Sequential (3-Stage: QSAR -> MCS -> Docking)','Sequential (3-Stage: QSAR -> Docking -> MCS)','Sequential (3-Stage: MCS -> QSAR -> Docking)','Sequential (3-Stage: MCS -> Docking -> QSAR)','Sequential (3-Stage: Docking -> QSAR -> MCS)','Sequential (3-Stage: Docking -> MCS -> QSAR)']
 
