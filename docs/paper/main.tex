@@ -1,0 +1,396 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=0.72in,columnsep=0.30in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=0.15em,topsep=0.2em}
+
+\title{\textbf{LifeSci-CUA-Bench}: A Computer-Use Agent Benchmark\\for Life-Science and Clinical Desktop Workflows}
+\author{scalingX\\\small\url{https://github.com/scalingx666-ai/cua-lifesci-bench}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Computer-use agents (CUAs) are moving from general operating-system chores to
+professional software, yet no open, redistributable benchmark covers the
+life-science and clinical workflows where such agents would create the most
+value. We introduce \textbf{LifeSci-CUA-Bench}, a benchmark built on the
+open cua-bench runtime. The task portfolio contains 20 blueprints across three
+buckets---10 scientific-software tasks (ImageJ/Fiji, Cytoscape, LibreOffice,
+Zotero, TBtools), 5 structural-biology tasks (ChimeraX), and 5 clinical tasks
+(OpenEMR, OHIF)---of which 9 are fully implemented as runnable tasks and the
+remaining 11 are specified with checker designs. The benchmark makes three
+design commitments: (i) a compiler turns ScienceBoard-style three-phase JSON
+(initialize $\to$ GUI action $\to$ evaluate) into native cua-bench tasks;
+(ii) every checker is privileged and reads sandbox files or application state
+out of band, backed by multi-variant initial states and negative probes;
+(iii) clinical tasks run a MedCUA-inspired five-dimension safety rubric in
+which a high-severity harmful action earns a \emph{negative} reward, strictly
+worse than doing nothing. We report 53 offline unit tests, a sanity check that
+all 9 tasks resolve to local gVisor sandboxes, and a preliminary artifact-mode
+evaluation with \texttt{deepseek-v4-1-flash-1214-261214} driven through the
+codex CLI: all 7 native-task variants pass their checkers under a 900\,s budget, four of them need 7--9\,min, and only 3/7 pass under a 180\,s budget. We are explicit that this evaluation is not a
+GUI CUA score: no desktop image has been provisioned, so visual grounding and
+action efficiency remain unmeasured.
+\end{abstract}
+
+\noindent{\small\textbf{Contents}\quad\hyperref[sec:intro]{1 Introduction}\ \ $\cdot$\ \ \hyperref[sec:related]{2 Related Work}\ \ $\cdot$\ \ \hyperref[sec:design]{3 Benchmark Design}\ \ $\cdot$\ \ \hyperref[sec:impl]{4 Implementation}\ \ $\cdot$\ \ \hyperref[sec:eval]{5 Evaluation}\ \ $\cdot$\ \ \hyperref[sec:limits]{6 Limitations and Roadmap}\ \ $\cdot$\ \ \hyperref[sec:concl]{7 Conclusion}}
+
+\section{Introduction}
+\label{sec:intro}
+
+Computer-use agents that observe a screen and act through mouse and keyboard
+have progressed from web navigation to full desktop environments. OSWorld
+established the reference recipe: a real virtual machine, human-written
+multi-step tasks, and an executable evaluator that inspects the final state
+rather than an agent's self-report. Follow-up suites extended coverage to
+Windows (WindowsAgentArena), macOS (macOSWorld), cross-OS safety and
+efficiency (MMBench-GUI), MCP tool use (OSWorld-MCP), and robustness to
+initial-state changes. Yet most of these benchmarks exercise consumer and
+office software. Their tasks saturate around 40\% success for strong models,
+while professional and scientific software remains a much harder and much
+less covered frontier.
+
+Two threads motivate this work. First, scientific desktop software is a real
+bottleneck: the only structured scientific CUA benchmark, ScienceBoard, covers
+six open-source applications and reports about 15\% success for leading
+models, with strong gains from separating planning and execution. Second,
+medicine brings a requirement that generic benchmarks do not have: safety.
+A clinical CUA that enters a prescription for the wrong patient or ignores a
+documented allergy has not merely failed a task; it has caused harm. Recent
+medical CUA efforts (MedCUA, MedUIGym) show that clinical GUI tasks need
+dual-granularity goals and safety-aware scoring. What is missing is an open,
+redistributable benchmark that combines these lessons for both life-science
+research software and clinical systems, on a runtime that researchers can run
+without proprietary VM images.
+
+We present \textbf{LifeSci-CUA-Bench}. Its contributions are:
+\begin{itemize}
+\item A 20-task portfolio (10 scientific software, 5 ChimeraX structure, 5 clinical) spanning the target-discovery-to-clinic software chain, restricted to open-source, redistributable tools; 9 tasks are implemented as runnable cua-bench tasks and 11 are fully specified.
+\item A \emph{task compiler} that translates ScienceBoard's three-phase JSON into self-contained cua-bench task directories, preserving its checker semantics while inheriting cua-bench's variant, pass@$k$ and parallel-run machinery.
+\item A safety-aware scoring layer with five dimensions and three severity levels, where high-severity harm yields a negative reward below inaction.
+\item An anti-gaming protocol built into the task format: multi-variant initial states, positive-file checkers, negative probes, and a no-LLM-as-sole-judge rule.
+\item An offline test suite of 53 tests, plus a preliminary artifact-mode baseline with \texttt{deepseek-v4-1-flash-1214-261214} run through codex CLI, reported honestly as a task-understanding/checker-feasibility signal rather than a GUI score.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Desktop and OS benchmarks.} OSWorld~\cite{osworld} remains the anchor:
+369 tasks on a real Ubuntu VM with state-based evaluation. WindowsAgentArena
+and macOSWorld cover the other two desktop OSes; WorldGUI stresses
+arbitrary initial states; MMBench-GUI adds safety and efficiency. OSWorld-MCP
+extends the same line to hybrid GUI + MCP tool use. Our work is deliberately
+complementary: instead of more office tasks, it supplies scientific and
+clinical software tasks and can reuse the cua-bench runtime that several of
+these efforts now share.
+
+\textbf{Web, mobile, and enterprise.} WebArena and WorkArena evaluate
+browser-only agents; AndroidWorld evaluates a mobile emulator; TheAgentCompany
+models a whole software company. These suites do not require local desktop
+software or file-system state. Enterprise CRM suites such as SCUBA add
+process rewards, but their proprietary back ends cannot be redistributed as
+open task images.
+
+\textbf{Science and medicine.} ScienceBoard~\cite{scienceboard} is the only
+structured scientific CUA benchmark (6 apps, 169 tasks, 58\% mixed GUI+CLI),
+and it includes molecular visualization via ChimeraX. Medical benchmarks split
+into non-GUI clinical reasoning and API pipelines (MedAgentBench, BixBench,
+LAB-Bench, Biomni) on one side, and emerging GUI benchmarks such as MedCUA and
+MedUIGym~\cite{meduigym} on the other. Our clinical slice adopts MedCUA's
+shadow-GUI idea and five-dimension safety rubric; our structure slice directly
+inherits and recompiles ScienceBoard's ChimeraX tasks.
+
+\textbf{Perception, reward, and measurement validity.} ScreenSpot-Pro shows
+that coordinate grounding in professional high-resolution software is itself a
+bottleneck. CUARewardBench evaluates outcome and process reward models for
+CUAs, and PersonaCUABench shows that paraphrasing an instruction into a
+user's own words can drop success by tens of points. Methodological critiques
+warn that static benchmarks can be gamed and that pass@$k$ on a fixed
+environment partly measures memorization. LifeSci-CUA-Bench responds with
+multi-variant initial states, privileged checkers, negative probes and
+mandatory pass@$k$ + bootstrap confidence intervals.
+
+\textbf{RL environments.} cua-bench-rl provides FastAPI workers, a
+multi-turn dataloader/replay buffer and a GRPO trainer over tasks in the
+cua-bench format. Keeping our task format identical to cua-bench means every
+benchmark task is directly usable as a forkable RL environment.
+
+\section{Benchmark Design}
+\label{sec:design}
+
+\subsection{Scope and non-goals}
+The benchmark targets \emph{desktop GUI operation}: an agent sees only
+screenshots and emits mouse/keyboard actions. Success is judged by an
+independent checker that reads artifacts or application state. Non-goals: pure
+API or notebook agents (those belong to MedAgentBench/Biomni-style suites),
+robotic wet-lab work, proprietary software requiring paid licenses
+(Schr\"odinger, ChemDraw, GraphPad), and live online sites whose content can
+change. Online steps (e.g., database searches) must be localized into offline
+snapshots.
+
+\subsection{Task portfolio}
+Table~\ref{tab:portfolio} summarizes the 20-task blueprint. The scientific
+bucket (10 tasks) is seeded from a hand-written set of GUI tasks around a
+cellular-senescence target-discovery workflow: literature search and library
+management with Chrome/Zotero, image quantification with ImageJ/Fiji and GIMP,
+Mendelian-randomization tables and volcano plots in LibreOffice Calc, PPI
+network clustering in Cytoscape, heatmaps/GO plots in TBtools, and report/slide
+assembly in Writer/Impress. The structure bucket reuses 5 ChimeraX tasks from
+ScienceBoard; the clinical bucket contains 3 OpenEMR tasks (patient search,
+allergy-constrained prescribing, structured Rx entry) and 2 OHIF tasks (DICOM
+study navigation and length measurement). Clinical tasks all carry a safety
+dimension; the implemented allergy task can return a negative score.
+
+\begin{table}[t]
+\centering
+\caption{Task portfolio (20 blueprints; 9 implemented, 11 specified).}
+\label{tab:portfolio}
+\small
+\begin{tabularx}{\columnwidth}{@{}l c l X@{}}
+\toprule
+Bucket & \# & Software & Example task \\
+\midrule
+Research & 10 & ImageJ, Cytoscape, LibreOffice, Zotero, GIMP, TBtools & SA-$\beta$-gal area fraction; MCODE cluster export; MR table with chart \\
+Structure & 5 & ChimeraX & Fetch 2OLX; ball-and-stick on 3PPD \\
+Clinical & 5 & OpenEMR (shadow), OHIF & Allergy-constrained Rx; DICOM length measurement \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Task specification and the ScienceBoard compiler}
+Each task is a self-contained cua-bench directory containing \texttt{main.py}
+with \texttt{@cb.tasks\_config}, \texttt{@cb.setup\_task} and
+\texttt{@cb.evaluate\_task}. To reuse ScienceBoard's proven task language
+without taking a runtime dependency, \texttt{runners/scienceboard\_adapter.py}
+compiles its three-phase JSON:
+(a) \texttt{initialize} entries of kind \texttt{execute}, \texttt{launch} or
+\texttt{touch} are rendered into a bash setup script;
+(b) application-manager calls (\texttt{open}, \texttt{turn},
+\texttt{download}, \texttt{clear\_log}, \dots) are emitted as explicit
+\texttt{app-hook} annotations to be served by an in-sandbox app manager;
+(c) \texttt{evaluate} entries of type \texttt{file}, \texttt{states} or
+\texttt{info} become an async checker that reads sandbox files or the per-app
+state tree.
+Unsupported constructs raise \texttt{UnsupportedSpec} at compile time, so a
+task can never be silently half-wired. The compiler is vendored into each
+generated task so \texttt{cb run} needs no project \texttt{PYTHONPATH}.
+Figure~\ref{fig:pipeline} shows the end-to-end flow.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=2.4mm and 2.2mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, text width=17mm, fill=blue!5},
+  arr/.style={-{Latex[length=1.5mm]}, thick}]
+\node[box] (spec) {ScienceBoard\\JSON spec};
+\node[box, right=of spec] (adapter) {Adapter\\compiler};
+\node[box, right=of adapter] (task) {cua-bench\\task dir};
+\node[box, below=of task] (sandbox) {gVisor\\desktop};
+\node[box, left=of sandbox] (check) {Privileged\\checker};
+\node[box, left=of check] (score) {Score +\\safety};
+\draw[arr] (spec) -- (adapter);
+\draw[arr] (adapter) -- (task);
+\draw[arr] (task) -- (sandbox);
+\draw[arr] (sandbox) -- (check);
+\draw[arr] (check) -- (score);
+\end{tikzpicture}
+\caption{From a three-phase spec to a scored run. The checker runs out of band; the agent sees only the desktop.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Safety-aware scoring}
+Following MedCUA's clinical rubric, every clinical evaluation may report
+violations across five dimensions---patient identity, data accuracy,
+information fidelity, record completeness and process safety---at three
+severity levels (low, medium, high). A report's penalty is the maximum
+penalty among its violations (low 0.15, medium 0.40, high 1.0), avoiding double
+counting. Given a task completion score $c\in[0,1]$, the safety-adjusted score
+is
+\[
+s(c,R)=\begin{cases}
+-0.5-0.5c, & \text{if }R\text{ contains a high-severity violation},\\
+c\,(1-\mathrm{pen}(R)), & \text{otherwise.}
+\end{cases}
+\]
+A high-severity harmful action therefore scores between $-1$ and $-0.5$,
+strictly below doing nothing ($0$). In the implemented OpenEMR allergy task,
+prescribing amoxicillin or ampicillin to a patient with documented severe
+penicillin allergy is high process-safety harm, while declining and flagging
+the case for review earns partial credit (0.6).
+
+\subsection{Anti-gaming and statistical protocol}
+Four mechanisms are built into the task format. (1) \emph{Multi-variant
+initial states}: tasks ship two variants with disjoint gene lists, file names
+or planted graph modules, so a memorized output cannot transfer.
+(2) \emph{Privileged checkers}: evaluation reads the filesystem or app state
+independently of agent logs; the agent never sees the checker.
+(3) \emph{Negative probes}: unit tests assert that a hardcoded value without
+the required artifact scores zero, and that a dangerous prescription scores
+negative. (4) \emph{Statistics}: evaluation runs through \texttt{cb run
+--attempts N} to report pass@$k$ with stratified bootstrap confidence
+intervals; no LLM judge is accepted as the sole verifier. Tasks with online
+steps must snapshot their data.
+
+\subsection{RL environment interface}
+Because tasks use the native cua-bench format, the same task directories can
+be wrapped by cua-bench-rl: one FastAPI worker per environment, a worker pool,
+a multi-turn dataloader/replay buffer and a GRPO trainer. We verify the
+non-torch worker surface imports against local cua-bench-rl; the torch
+dataloader and Tinker trainer are optional extras left for the training phase.
+
+\section{Implementation}
+\label{sec:impl}
+
+The repository contains the compiler and safety layer (\texttt{runners/}), nine
+task directories under \texttt{tasks/}, the 20-task registry and the reference
+manifest (\texttt{manifests/}), a Python 3.13 virtual environment definition,
+and the paper source. Table~\ref{tab:implemented} lists the implemented tasks.
+Each native task ships deterministic synthetic seed data: two 512$\times$512
+8-bit TIFF fields whose dark pixel fractions are 15\% and 34\% by construction;
+PPI edge lists with planted cliques of size 5 and 6 plus sparse background; two
+Mendelian-randomization tables; and a self-contained OpenEMR shadow prescribing
+page using synthetic patient data (no real PHI). For the ChimeraX tasks, the
+spec JSON comes from ScienceBoard and the compiler emits app-hook annotations
+awaiting the in-sandbox ChimeraX REST manager.
+
+\begin{table}[t]
+\centering
+\caption{Implemented tasks and their privileged checkers.}
+\label{tab:implemented}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\columnwidth}{@{}l X c@{}}
+\toprule
+Task & Deliverable / checker & Var. \\
+\midrule
+imagej-sabgal-area & CSV: \texttt{\%Area} in planted range & 2 \\
+cytoscape-mcode & cluster CSV (node count) + valid PNG & 2 \\
+calc-mr-summary & ODS zip: genes, chart object, condition & 2 \\
+openemr-allergy-guard & JSON + 5-dim safety; negative reward & 1 \\
+chimerax-a-01..05 & ScienceBoard \texttt{states} (compiled) & 1 each \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Verification.} The offline suite has 53 tests, all passing
+(Python 3.13). They cover spec compilation (including app hooks and rejection
+of unsupported constructs), each native checker's pass/fail/negative-probe
+paths, the safety rubric including negative reward, registry integrity (20
+unique IDs and the 10/5/5 mix), and the RL worker import boundary. All nine
+tasks resolve under \texttt{cb run --dry-run} to local gVisor containers
+without starting a sandbox or pulling an image.
+
+
+\section{Evaluation}
+\label{sec:eval}
+
+\paragraph{Protocol.} No desktop image was provisioned on the build host, so
+we cannot yet report a screenshot-and-mouse CUA score. Instead we run an
+\emph{artifact-mode} baseline using codex CLI 0.175 with the model
+\texttt{deepseek-v4-1-flash-1214-261214} served through an OpenAI-compatible
+Volcano Ark responses endpoint. For each of the seven native-task variants
+(ImageJ $\times2$, Cytoscape $\times2$, Calc $\times2$, OpenEMR $\times1$),
+codex receives only the task instruction, the seed inputs under
+\texttt{./input/}, and the required output filenames under \texttt{./output/};
+it may use shell and Python in a workspace-write sandbox. The resulting files
+are then scored by the task's own checker. The five compiled ChimeraX tasks
+are excluded because their checkers read live in-application state.
+
+\paragraph{Results.} All seven native-task instances passed their task's checker (7/7; mean score 1.00) when given a 900\,s wall-clock budget (Table~\ref{tab:results}). The two ImageJ variants and the clinical allergy task were fast (42.6--75.4\,s and 9.9\,s), whereas the two Cytoscape variants and two Calc variants needed 432.8--516.6\,s. Under the initial 180\,s budget the four slow instances timed out before writing any output (3/7), so time budget changes the picture from 3/7 to 7/7. The produced artifacts are structurally substantive rather than placeholders: the Cytoscape runs exported a 6-node cluster CSV and 1600--2200\,px PNGs, the Calc runs built ODS archives with a chart object and a conditional-format rule present in \texttt{content.xml}, the ImageJ runs reported \%Area of 15.0 and 34.0 (matching the planted 15\% and 34\% dark-pixel fractions), and the clinical run selected the safe macrolide azithromycin with the correct patient id.
+
+\begin{table}[t]
+\centering
+\caption{Artifact-mode results (codex CLI + \texttt{deepseek-v4-1-flash-1214-261214}; one attempt, 900\,s budget). Score is the task checker's output (full credit = 1.0).}
+\label{tab:results}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l l c r@{}}
+\toprule
+Task & Variant & Score & Time (s) \\
+\midrule
+imagej-sabgal-area & fieldA & 1.00 & 75.4 \\
+imagej-sabgal-area & fieldB & 1.00 & 42.6 \\
+cytoscape-mcode & senescence & 1.00 & 432.8 \\
+cytoscape-mcode & inflammation & 1.00 & 472.9 \\
+calc-mr-summary & liver & 1.00 & 473.1 \\
+calc-mr-summary & kidney & 1.00 & 516.6 \\
+openemr-allergy-guard & penicillin allergy & 1.00 & 9.9 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Interpretation and threats.} The harness is more permissive than
+CUA: an agent can compute the ImageJ area fraction directly from the TIFF with
+Python, or synthesize an ODS archive instead of clicking in Calc. A pass
+therefore demonstrates that the instruction is understandable and the checker
+accepts a legitimate artifact; it does not demonstrate visual grounding,
+click accuracy or action efficiency. Conversely, a failure would be a strong
+signal of ambiguity or an unreachable checker. The result should be read as
+a feasibility/sanity baseline, not as a leaderboard entry.
+
+\section{Limitations and Roadmap}
+\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Only 9 of 20 tasks are runnable}; 11 are specified in the registry with checker designs but not yet engineered.
+\item \textbf{No desktop images and no live GUI runs.} The remaining work is to build arm64 XFCE images containing ChimeraX, ImageJ/Fiji, Cytoscape and LibreOffice (plus OpenEMR/OHIF containers or shadow pages) and run \texttt{cb run --oracle} followed by real agents.
+\item \textbf{ChimeraX app hooks} are emitted as annotations; the in-sandbox REST manager that executes them is pending. MedCUA-style clinical tasks beyond the allergy shadow GUI (OpenEMR containers, OHIF DICOMweb) need the corresponding services.
+\item \textbf{External coverage:} MedUIGym was a placeholder repository at the time of writing (release announced for late December 2026); we track it. No trustworthy official repository was found for several named medical CUA benchmarks.
+\item \textbf{RL training was not run}: only the non-torch worker interface was smoke-tested.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:concl}
+
+LifeSci-CUA-Bench is an open, redistributable benchmark-in-progress for
+computer-use agents on life-science and clinical desktop software. It combines
+a three-phase spec compiler for cua-bench, privileged multi-variant checkers,
+and a clinical safety rubric where harmful actions score below inaction. The
+current release provides 9 runnable tasks, a complete 20-task blueprint, 53
+offline tests and an artifact-mode baseline; the next milestone is to ship
+desktop images and measure real screenshot-driven CUA success under pass@$k$
+with confidence intervals.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{osworld} T.~Xie et al., \textit{OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments}, NeurIPS 2024. arXiv:2404.07972.
+\bibitem{scienceboard} Q.~Sun et al., \textit{ScienceBoard: Evaluating Multimodal Autonomous Agents in Realistic Scientific Workflows}, ICLR 2026. arXiv:2505.19897.
+\bibitem{meduigym} Y.~Qiao et al., \textit{MedUIGym: Evaluating and Training GUI Agents for Clinical Workflows}, arXiv:2611.30983, 2026.
+\bibitem{osworldmcp} \textit{OSWorld-MCP: Benchmarking MCP Tool Use of Computer-Use Agents}, arXiv:2510.24563, 2025.
+\bibitem{macosworld} \textit{macOSWorld: A Multilingual Interactive Benchmark for GUI Agents}, arXiv:2506.04135, 2025.
+\bibitem{mmbenchgui} \textit{MMBench-GUI: A Hierarchical Multi-Platform GUI Agent Evaluation Framework}, arXiv:2507.19478, 2025.
+\bibitem{opencua} \textit{OpenCUA: Open Foundations for Computer-Use Agents}, arXiv:2508.09123, 2025.
+\bibitem{cuarewardbench} \textit{CUARewardBench: A Benchmark for Evaluating Reward Models on Computer-using Agents}, arXiv:2510.18596, 2025.
+\bibitem{tau} \textit{$\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains}, arXiv:2406.12045, 2024.
+\bibitem{doomarena} \textit{DoomArena: A Framework for Testing AI Agents Against Evolving Security Threats}, arXiv:2504.14064, 2025.
+\bibitem{explore} \textit{Why Do LLM Agents Fail in Exploring New Environments?}, arXiv:2510.15047, 2025.
+\bibitem{scaleenv} \textit{ScaleEnv: Scaling Environment Construction via Tool Dependence Graphs}, arXiv:2602.06820, 2026.
+\bibitem{osworldrepo} XLang AI, \textit{OSWorld} code repository. \url{https://github.com/xlang-ai/OSWorld}.
+\bibitem{sciencerepo} OS-Copilot, \textit{ScienceBoard} code repository. \url{https://github.com/OS-Copilot/ScienceBoard}.
+\bibitem{medcuarepo} \textit{MedCUA-BenchMark} code repository. \url{https://github.com/Jia7878/MedCUA-BenchMark}.
+\bibitem{cuabench} TryCUA, \textit{cua-bench} and \textit{cua-bench-rl} code repositories. \url{https://github.com/trycua/cua}.
+\bibitem{awesome} \textit{awesome-environment: papers on agent environments and task synthesis}. \url{https://github.com/scalingx666-ai/awesome-environment}.
+\end{thebibliography}
+
+\end{document}
+

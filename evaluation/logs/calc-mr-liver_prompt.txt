@@ -1,0 +1,7 @@
+ARTIFACT-MODE EVALUATION (no GUI/desktop is available in this harness).
+You are completing a desktop-software benchmark task by producing the same deliverable file(s) a successful GUI agent would leave in /home/cua/output. You may use shell and Python. Inputs are in ./input/: ./input/mr_liver.csv.
+Write the deliverable(s) to:
+- ./output/mr_summary.ods
+The task instruction is:
+Open mr_liver.csv in LibreOffice Calc, sort by p ascending, highlight rows with p < 0.05 in red via conditional formatting, insert a scatter chart of OR with lo/hi error bars, and save the workbook as ODS to /home/cua/output/mr_summary.ods
+When finished, make sure the file(s) exist and are valid. Do not ask questions.

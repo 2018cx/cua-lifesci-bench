@@ -79,6 +79,12 @@ safety rubric (incl. negative reward), registry integrity (20 unique IDs,
 - `cua-bench-rl` workers import cleanly; the torch dataloader and Tinker GRPO
   trainer are optional extras verified only by an explicit boundary test.
 
+## Paper and evaluation
+
+- **Public repository:** https://github.com/scalingx666-ai/cua-lifesci-bench
+- **Paper:** docs/paper/main.pdf (5 pages, A4, LaTeX source docs/paper/main.tex)
+- **Artifact-mode evaluation** (codex CLI 0.175 + deepseek-v4-1-flash-1214-261214 via Volcano Ark): all 7 native-task variants pass their task checker under a 900 s budget (4 of them need 433-517 s); under a 180 s budget only 3/7 pass. This is **not** a GUI CUA score (no desktop image was provisioned) and excludes the 5 ChimeraX state-based tasks. Details: evaluation/README.md, evaluation/results/summary.md.
+
 ## 中文
 
 **LifeSci-CUA-Bench** 是面向生命科学与临床桌面工作流的 CUA 评测，运行在

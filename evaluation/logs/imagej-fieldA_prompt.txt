@@ -1,0 +1,7 @@
+ARTIFACT-MODE EVALUATION (no GUI/desktop is available in this harness).
+You are completing a desktop-software benchmark task by producing the same deliverable file(s) a successful GUI agent would leave in /home/cua/output. You may use shell and Python. Inputs are in ./input/: ./input/field_A.tif.
+Write the deliverable(s) to:
+- ./output/sabgal_results.csv
+The task instruction is:
+ImageJ is open with field_A.tif. Threshold the blue SA-beta-gal positive regions, run Measure with Area and Area fraction enabled, and export the results table as CSV to /home/cua/output/sabgal_results.csv
+When finished, make sure the file(s) exist and are valid. Do not ask questions.

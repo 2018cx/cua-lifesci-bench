@@ -1,0 +1,3 @@
+== running calc-mr-liver
+{"workdir": "calc-mr-liver", "score": 0.0, "pass": false, "produced": [], "seconds": 420.0}
+wrote evaluation/results/part_calc-mr-liver.json

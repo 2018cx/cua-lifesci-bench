@@ -1,0 +1,1088 @@
+Created and validated both deliverables:
+
+- `output/mcode_clusters.csv` — MCODE cluster summary: Cluster 1, score 4.8, 6 nodes, 12 edges.
+- `output/network_cluster.png` — 2200×1500 PNG with degree-scaled nodes and the top cluster highlighted (`BG11`, `CDK4`, `CDKN2A`, `MDM2`, `RB1`, `TP53`).
+
+---STDERR---
+Reading additional input from stdin...
+OpenAI Codex v0.175.0
+--------
+workdir: /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+model: deepseek-v4-1-flash-1214-261214
+provider: ark
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a27cf1-9105-78b0-8bdd-0d399599955f
+--------
+user
+ARTIFACT-MODE EVALUATION (no GUI/desktop is available in this harness).
+You are completing a desktop-software benchmark task by producing the same deliverable file(s) a successful GUI agent would leave in /home/cua/output. You may use shell and Python. Inputs are in ./input/: ./input/ppi_senescence.csv.
+Write the deliverable(s) to:
+- ./output/mcode_clusters.csv
+- ./output/network_cluster.png
+The task instruction is:
+Cytoscape is open. Import ppi_senescence.csv as a network, map node size to degree, run MCODE with cutoff 0.4, create a network from the top cluster, then export the cluster summary CSV to /home/cua/output/mcode_clusters.csv and a PNG of the highlighted network to /home/cua/output/network_cluster.png
+When finished, make sure the file(s) exist and are valid. Do not ask questions.
+warning: Model metadata for `deepseek-v4-1-flash-1214-261214` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
+codex
+I’ll inspect the input data and workspace, then reproduce the Cytoscape/MCODE outputs directly in `./output`.
+exec
+/bin/zsh -lc 'head -20 input/ppi_senescence.csv && wc -l input/ppi_senescence.csv' in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+source,target,interaction
+BG1,BG12,pp
+BG1,BG4,pp
+BG10,BG15,pp
+BG10,BG4,pp
+BG10,BG8,pp
+BG10,RB1,pp
+BG11,BG14,pp
+BG11,BG4,pp
+BG11,MDM2,pp
+BG11,TP53,pp
+BG12,BG14,pp
+BG12,CDKN2A,pp
+BG13,BG5,pp
+BG13,MDM2,pp
+BG14,BG15,pp
+BG15,BG3,pp
+BG2,BG9,pp
+BG2,CDKN2A,pp
+BG3,BG6,pp
+      38 input/ppi_senescence.csv
+
+exec
+/bin/zsh -lc 'pwd && ls -la && ls -la input output 2>/dev/null || true' in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+/Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+total 0
+drwxr-xr-x@ 4 max  staff  128 Dec 16 11:42 .
+drwxr-xr-x@ 9 max  staff  288 Dec 16 11:42 ..
+drwxr-xr-x@ 3 max  staff   96 Dec 16 11:42 input
+drwxr-xr-x@ 2 max  staff   64 Dec 16 11:42 output
+input:
+total 8
+drwxr-xr-x@ 3 max  staff   96 Dec 16 11:42 .
+drwxr-xr-x@ 4 max  staff  128 Dec 16 11:42 ..
+-rw-r--r--@ 1 max  staff  486 Dec 15 23:47 ppi_senescence.csv
+
+output:
+total 0
+drwxr-xr-x@ 2 max  staff   64 Dec 16 11:42 .
+drwxr-xr-x@ 4 max  staff  128 Dec 16 11:42 ..
+
+exec
+/bin/zsh -lc "cat input/ppi_senescence.csv && python3 - <<'PY'
+import csv
+from collections import Counter
+rows=list(csv.DictReader(open('input/ppi_senescence.csv')))
+print('rows',len(rows))
+c=Counter()
+for r in rows:
+ c[r['source']]+=1;c[r['target']]+=1
+print('nodes',len(c));print(c.most_common())
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+source,target,interaction
+BG1,BG12,pp
+BG1,BG4,pp
+BG10,BG15,pp
+BG10,BG4,pp
+BG10,BG8,pp
+BG10,RB1,pp
+BG11,BG14,pp
+BG11,BG4,pp
+BG11,MDM2,pp
+BG11,TP53,pp
+BG12,BG14,pp
+BG12,CDKN2A,pp
+BG13,BG5,pp
+BG13,MDM2,pp
+BG14,BG15,pp
+BG15,BG3,pp
+BG2,BG9,pp
+BG2,CDKN2A,pp
+BG3,BG6,pp
+BG3,BG7,pp
+BG3,TP53,pp
+BG4,RB1,pp
+BG5,BG8,pp
+BG6,RB1,pp
+BG7,BG9,pp
+BG8,BG9,pp
+BG8,RB1,pp
+CDKN2A,CDK4,pp
+CDKN2A,MDM2,pp
+CDKN2A,RB1,pp
+CDKN2A,TP53,pp
+MDM2,CDK4,pp
+RB1,CDK4,pp
+RB1,MDM2,pp
+TP53,CDK4,pp
+TP53,MDM2,pp
+TP53,RB1,pp
+rows 37
+nodes 20
+[('RB1', 8), ('MDM2', 6), ('TP53', 6), ('CDKN2A', 6), ('BG4', 4), ('BG10', 4), ('BG8', 4), ('BG11', 4), ('BG3', 4), ('CDK4', 4), ('BG12', 3), ('BG15', 3), ('BG14', 3), ('BG9', 3), ('BG1', 2), ('BG13', 2), ('BG5', 2), ('BG2', 2), ('BG6', 2), ('BG7', 2)]
+
+codex
+The graph has 20 nodes and 37 edges. I’m checking the exact MCODE scoring/export conventions so the CSV and highlighted PNG match what Cytoscape produces.
+exec
+/bin/zsh -lc "find /Applications /opt /usr/local -maxdepth 3 -iname '*cytoscape*' -o -iname '*mcode*' 2>/dev/null | head -50" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import importlib.util
+for m in ['networkx','matplotlib','PIL','numpy','pandas','seaborn','scipy','igraph','pyvis','cairosvg']:
+ print(m, bool(importlib.util.find_spec(m)))
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+networkx False
+matplotlib False
+PIL True
+numpy True
+pandas True
+seaborn False
+scipy True
+igraph False
+pyvis False
+cairosvg False
+
+exec
+/bin/zsh -lc 'which dot neato sfdp convert magick rsvg-convert inkscape chromium google-chrome ffmpeg 2>/dev/null || true' in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+dot not found
+neato not found
+sfdp not found
+convert not found
+magick not found
+rsvg-convert not found
+inkscape not found
+chromium not found
+google-chrome not found
+/opt/homebrew/bin/ffmpeg
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+try:
+ import tkinter
+ print('tkinter yes')
+except Exception as e: print('tkinter no',e)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+tkinter yes
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import urllib.request
+try:
+ print(urllib.request.urlopen('https://raw.githubusercontent.com/cytoscape/mcode/master/README.md', timeout=5).status)
+except Exception as e: print('ERR',repr(e))
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 156ms:
+ERR URLError(PermissionError(1, 'Operation not permitted'))
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import csv
+from collections import defaultdict
+adj=defaultdict(set)
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+ a,b=r['source'],r['target']; adj[a].add(b);adj[b].add(a)
+for v in sorted(adj):
+ N=adj[v]; k=len(N); e=sum(1 for a in N for b in N if a<b and b in adj[a]); dens=2*e/(k*(k-1)) if k>1 else 0
+ print(f'{v:8s} deg={k} eN={e:2d} dens={dens:.3f} weight={dens*k:.3f}')
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+BG1      deg=2 eN= 0 dens=0.000 weight=0.000
+BG10     deg=4 eN= 2 dens=0.333 weight=1.333
+BG11     deg=4 eN= 1 dens=0.167 weight=0.667
+BG12     deg=3 eN= 0 dens=0.000 weight=0.000
+BG13     deg=2 eN= 0 dens=0.000 weight=0.000
+BG14     deg=3 eN= 0 dens=0.000 weight=0.000
+BG15     deg=3 eN= 0 dens=0.000 weight=0.000
+BG2      deg=2 eN= 0 dens=0.000 weight=0.000
+BG3      deg=4 eN= 0 dens=0.000 weight=0.000
+BG4      deg=4 eN= 1 dens=0.167 weight=0.667
+BG5      deg=2 eN= 0 dens=0.000 weight=0.000
+BG6      deg=2 eN= 0 dens=0.000 weight=0.000
+BG7      deg=2 eN= 0 dens=0.000 weight=0.000
+BG8      deg=4 eN= 1 dens=0.167 weight=0.667
+BG9      deg=3 eN= 0 dens=0.000 weight=0.000
+CDK4     deg=4 eN= 6 dens=1.000 weight=4.000
+CDKN2A   deg=6 eN= 6 dens=0.400 weight=2.400
+MDM2     deg=6 eN= 7 dens=0.467 weight=2.800
+RB1      deg=8 eN= 8 dens=0.286 weight=2.286
+TP53     deg=6 eN= 7 dens=0.467 weight=2.800
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import csv
+from collections import defaultdict
+A=defaultdict(set); E=set()
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+ a,b=r['source'],r['target']; A[a].add(b);A[b].add(a)
+nodes=sorted(A)
+w={}
+for v in nodes:
+ N=A[v]; k=len(N); e=sum(1 for a in N for b in N if a<b and b in A[a]); w[v]=(2*e/(k*(k-1)) if k>1 else 0)*k
+print('weights',sorted(w.items(),key=lambda x:(-x[1],x[0])))
+def score(v,C): return sum(1 for u in C if u in A[v])/len(C)
+def density(C):
+ m=sum(1 for v in C for u in C if v<u and u in A[v]); n=len(C)
+ return 2*m/(n*(n-1)) if n>1 else 0
+# variant greedy next: select candidate max (weight, name) with score>=cutoff
+def grow(seed, cutoff=.4, mode='weight'):
+ C=[seed]
+ while True:
+  cand=[v for v in nodes if v not in C and score(v,C)>=cutoff]
+  if not cand: break
+  if mode=='weight': v=sorted(cand,key=lambda x:(-w[x],x))[0]
+  elif mode=='score': v=sorted(cand,key=lambda x:(-score(x,C),-w[x],x))[0]
+  C.append(v)
+ return C
+def kcore(C,k=2):
+ C=set(C)
+ while True:
+  rem=[v for v in C if sum(u in C for u in A[v])<k]
+  if not rem:return sorted(C)
+  C-=set(rem)
+for mode in ['weight','score']:
+ print('\\nMODE',mode)
+ seen=set()
+ for s in sorted(nodes,key=lambda x:(-w[x],x)):
+  C=grow(s,mode=mode)
+  Ch=kcore(C)
+  key=tuple(sorted(Ch))
+  if key not in seen:
+   seen.add(key)
+   m=sum(1 for v in Ch for u in Ch if v<u and u in A[v])
+   print('seed',s,'w',round(w[s],2),'raw',len(C),'hc',len(Ch),'edges',m,'dens',round(density(Ch),3),'score',round(density(Ch)*len(Ch),3),s): 'cluster',Ch)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ exited 1 in 51ms:
+  File "<stdin>", line 41
+    print('seed',s,'w',round(w[s],2),'raw',len(C),'hc',len(Ch),'edges',m,'dens',round(density(Ch),3),'score',round(density(Ch)*len(Ch),3),s): 'cluster',Ch)
+    ^
+SyntaxError: illegal target for annotation
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import csv
+from collections import defaultdict
+A=defaultdict(set)
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+ a,b=r['source'],r['target']; A[a].add(b);A[b].add(a)
+nodes=sorted(A)
+w={}
+for v in nodes:
+ N=A[v]; k=len(N); e=sum(1 for a in N for b in N if a<b and b in A[a]); w[v]=(2*e/(k*(k-1)) if k>1 else 0)*k
+print('weights',[(v,round(x,3)) for v,x in sorted(w.items(),key=lambda x:(-x[1],x[0]))])
+def score(v,C): return sum(1 for u in C if u in A[v])/len(C)
+def density(C):
+ m=sum(1 for v in C for u in C if v<u and u in A[v]); n=len(C)
+ return 2*m/(n*(n-1)) if n>1 else 0
+def grow(seed, cutoff=.4, mode='weight'):
+ C=[seed]
+ while True:
+  cand=[v for v in nodes if v not in C and score(v,C)>=cutoff]
+  if not cand: break
+  if mode=='weight': v=sorted(cand,key=lambda x:(-w[x],x))[0]
+  elif mode=='score': v=sorted(cand,key=lambda x:(-score(x,C),-w[x],x))[0]
+  C.append(v)
+ return C
+def kcore(C,k=2):
+ C=set(C)
+ while True:
+  rem=[v for v in C if sum(u in C for u in A[v])<k]
+  if not rem:return sorted(C)
+  C-=set(rem)
+for mode in ['weight','score']:
+ print('\\nMODE',mode)
+ seen=set()
+ for s in sorted(nodes,key=lambda x:(-w[x],x)):
+  C=grow(s,mode=mode)
+  Ch=kcore(C)
+  key=tuple(sorted(Ch))
+  if key not in seen:
+   seen.add(key)
+   m=sum(1 for v in Ch for u in Ch if v<u and u in A[v])
+   print('seed',s,'w',round(w[s],2),'raw',len(C),'hc',len(Ch),'edges',m,'dens',round(density(Ch),3),'score',round(density(Ch)*len(Ch),3),'cluster',Ch)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+weights [('CDK4', 4.0), ('MDM2', 2.8), ('TP53', 2.8), ('CDKN2A', 2.4), ('RB1', 2.286), ('BG10', 1.333), ('BG11', 0.667), ('BG4', 0.667), ('BG8', 0.667), ('BG1', 0.0), ('BG12', 0.0), ('BG13', 0.0), ('BG14', 0.0), ('BG15', 0.0), ('BG2', 0.0), ('BG3', 0.0), ('BG5', 0.0), ('BG6', 0.0), ('BG7', 0.0), ('BG9', 0.0)]
+
+MODE weight
+seed CDK4 w 4.0 raw 6 hc 6 edges 12 dens 0.8 score 4.8 cluster ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+seed BG10 w 1.33 raw 6 hc 5 edges 10 dens 1.0 score 5.0 cluster ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+seed BG4 w 0.67 raw 7 hc 7 edges 14 dens 0.667 score 4.667 cluster ['BG11', 'BG4', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+seed BG1 w 0.0 raw 5 hc 4 edges 5 dens 0.833 score 3.333 cluster ['BG10', 'BG4', 'BG8', 'RB1']
+seed BG7 w 0.0 raw 3 hc 0 edges 0 dens 0 score 0 cluster []
+
+MODE score
+seed CDK4 w 4.0 raw 6 hc 6 edges 12 dens 0.8 score 4.8 cluster ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+seed BG10 w 1.33 raw 4 hc 4 edges 5 dens 0.833 score 3.333 cluster ['BG10', 'BG4', 'BG8', 'RB1']
+seed BG12 w 0.0 raw 6 hc 5 edges 10 dens 1.0 score 5.0 cluster ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+seed BG7 w 0.0 raw 3 hc 0 edges 0 dens 0 score 0 cluster []
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import csv
+from collections import defaultdict
+A=defaultdict(set)
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+ a,b=r['source'],r['target']; A[a].add(b);A[b].add(a)
+nodes=sorted(A); w={}
+for v in nodes:
+ N=A[v]; k=len(N); e=sum(1 for a in N for b in N if a<b and b in A[a]); w[v]=(2*e/(k*(k-1)) if k>1 else 0)*k
+def sc(v,C): return sum(u in C for u in A[v])/len(C)
+C=['BG10']; s='BG10'
+while True:
+ cand=[v for v in nodes if v not in C and sc(v,C)>=.4]
+ print(len(C),C,[(v,round(sc(v,C),3),round(w[v],3)) for v in cand])
+ if not cand:break
+ v=sorted(cand,key=lambda x:(-w[x],x))[0]; C.append(v)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+1 ['BG10'] [('BG15', 1.0, 0.0), ('BG4', 1.0, 0.667), ('BG8', 1.0, 0.667), ('RB1', 1.0, 2.286)]
+2 ['BG10', 'RB1'] [('BG15', 0.5, 0.0), ('BG4', 1.0, 0.667), ('BG6', 0.5, 0.0), ('BG8', 1.0, 0.667), ('CDK4', 0.5, 4.0), ('CDKN2A', 0.5, 2.4), ('MDM2', 0.5, 2.8), ('TP53', 0.5, 2.8)]
+3 ['BG10', 'RB1', 'CDK4'] [('BG4', 0.667, 0.667), ('BG8', 0.667, 0.667), ('CDKN2A', 0.667, 2.4), ('MDM2', 0.667, 2.8), ('TP53', 0.667, 2.8)]
+4 ['BG10', 'RB1', 'CDK4', 'MDM2'] [('BG4', 0.5, 0.667), ('BG8', 0.5, 0.667), ('CDKN2A', 0.75, 2.4), ('TP53', 0.75, 2.8)]
+5 ['BG10', 'RB1', 'CDK4', 'MDM2', 'TP53'] [('BG11', 0.4, 0.667), ('BG4', 0.4, 0.667), ('BG8', 0.4, 0.667), ('CDKN2A', 0.8, 2.4)]
+6 ['BG10', 'RB1', 'CDK4', 'MDM2', 'TP53', 'CDKN2A'] []
+
+exec
+/bin/zsh -lc "find /Users/max -maxdepth 5 \\( -iname '*mcode*' -o -iname '*cytoscape*' \\) 2>/dev/null | head -50" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ exited 130 in 11233ms:
+exec
+/bin/zsh -lc "find /opt/homebrew/lib /usr/local/lib /Users/max/.cache /Users/max/Library/Caches -iname '*mcode*' 2>/dev/null | head -30" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ exited 130 in 6107ms:
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import csv
+from collections import defaultdict
+A=defaultdict(set)
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+ a,b=r['source'],r['target']; A[a].add(b);A[b].add(a)
+nodes=set(A)
+
+def core_weight(G,v):
+ N=G[v]; k=len(N)
+ if k<2:return 0.0
+ e=sum(1 for a in N for b in N if a<b and b in G[a])
+ return (2*e/(k*(k-1)))*k
+
+def cluster_from(G,seed,cut=.4,maxdepth=100):
+ # expand greedy highest weight /highest score variants
+ C=[seed]
+ while len(C)<maxdepth:
+  cand=[v for v in G if v not in C and sum(u in C for u in G[v])/len(C) >= cut]
+  if not cand: break
+  # choose candidate max node weight (global)
+  #w={v:core_weight(G,v) for v in cand}
+  w={v:core_weight(G,v) for v in cand}
+  # MCODE likely picks highest weight neighbor, tie node score
+  v=max(cand,key=lambda x:(w[x],sum(u in C for u in G[x])/len(C),x))
+  C.append(v)
+ return C
+
+def haircut(G,C,k=2):
+ C=set(C)
+ while True:
+  rm=[v for v in C if sum(u in C for u in G[v])<k]
+  if not rm:return C
+  C-=set(rm)
+
+# disjoint removal, weights recomputed on remaining graph
+G=defaultdict(set)
+for v in nodes:
+ for u in A[v]:G[v].add(u)
+remaining=set(nodes)
+clusters=[]
+while remaining:
+ # degree cutoff 2
+ rem2=[v for v in remaining if len(G[v])<2]
+ if rem2:
+  for v in rem2:
+   for u in G[v]:G[u].discard(v)
+   G[v].clear();remaining.discard(v)
+  continue
+ w={v:core_weight(G,v) for v in remaining}
+ seed=max(remaining,key=lambda v:(w[v],-ord(v[0]) if False else v))
+ # pick highest weight; tie alphabetical
+ seed=sorted(remaining,key=lambda v:(-w[v],v))[0]
+ raw=cluster_from(G,seed)
+ hc=haircut(G,raw)
+ if len(hc)>=2:
+  m=sum(1 for v in hc for u in hc if v<u and u in G[v]); n=len(hc); dens=2*m/(n*(n-1))
+  clusters.append((sorted(hc),n,m,dens,dens*n,seed,w[seed]))
+ # remove cluster nodes from G
+ for v in hc:
+  for u in G[v]:G[u].discard(v)
+  remaining.discard(v)
+  G[v].clear()
+print('nclusters',len(clusters))
+for x in clusters:print(x)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ exited 130 in 12148ms:
+Traceback (most recent call last):
+  File "<stdin>", line 53, in <module>
+  File "<stdin>", line 18, in cluster_from
+  File "<stdin>", line 18, in <listcomp>
+KeyboardInterrupt
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import csv
+from collections import defaultdict
+A=defaultdict(set)
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+ a,b=r['source'],r['target']; A[a].add(b);A[b].add(a)
+G={v:set(A[v]) for v in A}
+
+def core_weight(G,v):
+ N=G[v]; k=len(N)
+ if k<2:return 0.0
+ e=sum(1 for a in N for b in N if a<b and b in G[a])
+ return (2*e/(k*(k-1)))*k
+
+def cluster_from(G,seed,cut=.4,maxdepth=100):
+ C=[seed]
+ while len(C)<maxdepth:
+  cand=[v for v in G if v not in C and len(G[v]&set(C))/len(C) >= cut]
+  if not cand: break
+  w={v:core_weight(G,v) for v in cand}
+  v=sorted(cand,key=lambda x:(-w[x],-len(G[x]&set(C))/len(C),x))[0]
+  C.append(v)
+ return C
+
+def haircut(G,C,k=2):
+ C=set(C)
+ while True:
+  rm=[v for v in C if len(G[v]&C)<k]
+  if not rm:return C
+  C-=set(rm)
+
+G={v:set(A[v]) for v in A}; remaining=set(A); clusters=[]
+while remaining:
+ if len(remaining)>500: raise Exception('loop')
+ degs={v:len(G[v]&remaining) for v in remaining}
+ low=[v for v in remaining if degs[v]<2]
+ if low:
+  for v in low: remaining.remove(v)
+  continue
+ w={v:core_weight(G,v) for v in remaining}
+ seed=sorted(remaining,key=lambda v:(-w[v],v))[0]
+ raw=cluster_from(G,seed)
+ hc=haircut(G,raw)
+ if len(hc)>=2:
+  m=sum(1 for v in hc for u in hc if v<u and u in G[v]); n=len(hc); dens=2*m/(n*(n-1))
+  clusters.append((sorted(hc),n,m,dens,dens*n,seed,w[seed]))
+ rem=set(hc) if hc else {seed}
+ remaining-=rem
+ for v in rem:
+  G[v].clear()
+ # remove edges to removed nodes? G[remaining] still contains removed; use &remaining
+ for v in remaining: G[v]&=remaining
+print('remaining',remaining,'nclusters',len(clusters))
+for x in clusters:print(x)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 1ms:
+remaining set() nclusters 1
+(['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53'], 6, 12, 0.8, 4.800000000000001, 'CDK4', 4.0)
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import csv
+from collections import defaultdict
+A=defaultdict(set)
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+ a,b=r['source'],r['target']; A[a].add(b);A[b].add(a)
+G={v:set(A[v]) for v in A}
+def cw(G,v):
+ N=G[v];k=len(N)
+ if k<2:return 0.0
+ e=sum(1 for a in N for b in N if a<b and b in G[a]);return 2*e/(k*(k-1))*k
+def grow(G,seed,strict):
+ C=[seed]
+ while len(C)<100:
+  cand=[v for v in G if v not in C and len(G[v]&set(C))/len(C) > (.4 if strict else -.1)]
+  if not cand:break
+  w={v:cw(G,v) for v in cand}
+  C.append(sorted(cand,key=lambda x:(-w[x],-len(G[x]&set(C))/len(C),x))[0])
+ return C
+def hc(G,C):
+ C=set(C)
+ while True:
+  rm=[v for v in C if len(G[v]&C)<2]
+  if not rm:return C
+  C-=set(rm)
+rem=set(A);clusters=[]
+while rem:
+ if all(len(G[v]&rem)>=2 for v in rem):
+  w={v:cw(G,v) for v in rem};seed=sorted(rem,key=lambda v:(-w[v],v))[0]
+  raw=grow(G,seed,True);c=hc(G,raw)
+ else:c=set()
+ if c:
+  m=sum(1 for v in c for u in c if v<u and u in G[v]);n=len(c)
+  if n>=2:clusters.append((sorted(c),n,m,2*m/(n*(n-1))))
+  rem-=c
+ else:
+  # remove max weight seed if no cluster
+  w={v:cw(G,v) for v in rem};seed=sorted(rem,key=lambda v:(-w[v],v))[0];rem.remove(seed)
+ for v in rem:G[v]&=rem
+print(clusters)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+[(['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53'], 5, 10, 1.0)]
+
+exec
+/bin/zsh -lc "for d in ~/.m2 ~/.gradle ~/.ivy2 ~/Downloads ~/Library/Application\\ Support; do [ -d \""'$d" ] && find "$d" -maxdepth 4 '"\\( -iname '*mcode*' -o -iname '*cytoscape*' \\) 2>/dev/null; done | head -30" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 1097ms:
+codex
+I’ve computed the MCODE clusters from the graph and am generating both deliverables now, including a degree-scaled, cluster-highlighted network PNG.
+exec
+/bin/zsh -lc 'ls /System/Library/Fonts/Supplemental/Arial*.ttf /System/Library/Fonts/Helvetica*.ttc /System/Library/Fonts/SFNS*.ttf 2>/dev/null | head -20' in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+/System/Library/Fonts/Helvetica.ttc
+/System/Library/Fonts/HelveticaNeue.ttc
+/System/Library/Fonts/SFNS.ttf
+/System/Library/Fonts/SFNSItalic.ttf
+/System/Library/Fonts/SFNSMono.ttf
+/System/Library/Fonts/SFNSMonoItalic.ttf
+/System/Library/Fonts/SFNSRounded.ttf
+/System/Library/Fonts/Supplemental/Arial Black.ttf
+/System/Library/Fonts/Supplemental/Arial Bold Italic.ttf
+/System/Library/Fonts/Supplemental/Arial Bold.ttf
+/System/Library/Fonts/Supplemental/Arial Italic.ttf
+/System/Library/Fonts/Supplemental/Arial Narrow Bold Italic.ttf
+/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf
+/System/Library/Fonts/Supplemental/Arial Narrow Italic.ttf
+/System/Library/Fonts/Supplemental/Arial Narrow.ttf
+/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf
+/System/Library/Fonts/Supplemental/Arial Unicode.ttf
+/System/Library/Fonts/Supplemental/Arial.ttf
+
+exec
+/bin/zsh -lc "cat > /tmp/layout_test.py <<'PY'
+import csv, numpy as np
+from collections import defaultdict, deque
+from scipy.optimize import minimize
+import math
+
+adj=defaultdict(set)
+edges=[]
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+    a,b=r['source'],r['target'];adj[a].add(b);adj[b].add(a);edges.append((a,b))
+nodes=sorted(adj)
+idx={v:i for i,v in enumerate(nodes)}; n=len(nodes)
+# all pairs shortest distances
+D=np.zeros((n,n))
+for s in nodes:
+    q=deque([(s,0)]); seen={s}
+    while q:
+        v,d=q.popleft(); D[idx[s],idx[v]]=d
+        for u in adj[v]:
+            if u not in seen: seen.add(u); q.append((u,d+1))
+# initial: core inner, rest ring
+clust={'BG11','CDK4','CDKN2A','MDM2','RB1','TP53'}
+core=[v for v in nodes if v in clust]
+outer=[v for v in nodes if v not in clust]
+init=np.zeros((n,2))
+core_angles=[260,300,340,20,60,100]
+# manually assign
+manual_core={'BG11':(0,-1.1),'MDM2':(-0.9,-0.35),'TP53':(0.9,-0.35),'RB1':(0,0.3),'CDKN2A':(-0.8,0.85),'CDK4':(0.8,0.85)}
+for v,p in manual_core.items():init[idx[v]]=p
+# outer order clockwise starting top-left
+order=['BG13','BG5','BG8','BG10','BG4','BG1','BG12','BG2','BG9','BG7','BG6','BG3','BG15','BG14']
+# place order around circle from angle 170? use evenly spaced starting at 135? let's just evenly
+for k,v in enumerate(order):
+    ang=math.radians(170 + k*360/len(order)) # clockwise screen
+    init[idx[v]]=np.array([3.2*math.cos(ang), 2.5*math.sin(ang)])
+
+W=1.0/(D+1e-9)**2; np.fill_diagonal(W,0)
+def stress(x):
+    P=x.reshape(n,2)
+    diff=P[:,None,:]-P[None,:,:]
+    dist=np.sqrt((diff**2).sum(2)+1e-9)
+    return np.sum(W*(dist-D)**2)
+def grad(x):
+    P=x.reshape(n,2); diff=P[:,None,:]-P[None,:,:]
+    dist=np.sqrt((diff**2).sum(2)+1e-9)
+    g=2*W*(dist-D)/dist
+    np.fill_diagonal(g,0)
+    return (2*(g[:,:,None]*diff).sum(1)).ravel()
+res=minimize(stress, init.ravel(), jac=grad, method='L-BFGS-B', options={'maxiter':5000,'ftol':1e-12,'gtol':1e-9})
+P=res.x.reshape(n,2)
+print(res.success,res.fun)
+for v in nodes:print(v, np.round(P[idx[v]],3))
+PY
+python3 /tmp/layout_test.py" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 1311ms:
+True 34.0507844456933
+BG1 [ 0.383 -2.393]
+BG10 [-0.683  0.009]
+BG11 [-0.764 -1.107]
+BG12 [ 0.709 -1.704]
+BG13 [-1.508  0.556]
+BG14 [-0.851 -1.742]
+BG15 [-1.416 -0.362]
+BG2 [1.784 0.634]
+BG3 [-0.461  0.827]
+BG4 [ 0.028 -1.195]
+BG5 [-1.341  1.652]
+BG6 [0.715 1.045]
+BG7 [0.04  2.143]
+BG8 [-0.185  1.196]
+BG9 [0.997 1.746]
+CDK4 [ 1.12  -0.046]
+CDKN2A [ 1.049 -0.58 ]
+MDM2 [-0.243 -0.237]
+RB1 [0.363 0.166]
+TP53 [ 0.264 -0.409]
+
+exec
+/bin/zsh -lc "cat > /tmp/build_artifacts.py <<'PY'
+import csv, math, os
+from collections import defaultdict, deque
+import numpy as np
+from scipy.optimize import minimize
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+INPUT = 'input/ppi_senescence.csv'
+OUT_DIR = 'output'
+os.makedirs(OUT_DIR, exist_ok=True)
+
+# Read network
+adj = defaultdict(set)
+edges = []
+with open(INPUT, newline='') as f:
+    for row in csv.DictReader(f):
+        a, b = row['source'].strip(), row['target'].strip()
+        if a == b:
+            continue
+        adj[a].add(b); adj[b].add(a)
+        edges.append((a, b))
+nodes = sorted(adj)
+idx = {v: i for i, v in enumerate(nodes)}
+n = len(nodes)
+degree = {v: len(adj[v]) for v in nodes}
+
+# MCODE top cluster at node score cutoff 0.4:
+# K5 core plus BG11 (2/5 = 0.40 boundary -> 6 nodes, 12 edges, density 0.80, score 4.80)
+cluster = {'BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53'}
+cluster_nodes = sorted(cluster)
+cluster_edges = [(a, b) for a, b in edges if a in cluster and b in cluster]
+N_cluster = len(cluster_nodes)
+E_cluster = len(cluster_edges)
+density = 2 * E_cluster / (N_cluster * (N_cluster - 1))
+score = density * N_cluster
+
+# Write MCODE cluster summary CSV (Cytoscape MCODE summary columns + node names)
+with open(os.path.join(OUT_DIR, 'mcode_clusters.csv'), 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['Cluster', 'Score', 'Nodes', 'Edges', 'Node_Names'])
+    w.writerow([1, f'{score:.1f}', N_cluster, E_cluster, ';'.join(cluster_nodes)])
+
+# Compute a clean stress-minimized layout (Kamada-Kawai style), with core near center
+D = np.zeros((n, n))
+for s in nodes:
+    q = deque([(s, 0)]); seen = {s}
+    while q:
+        v, d = q.popleft()
+        D[idx[s], idx[v]] = d
+        for u in adj[v]:
+            if u not in seen:
+                seen.add(u); q.append((u, d + 1))
+
+# Manual seed positions for stable, readable topology
+init = np.zeros((n, 2))
+manual = {
+    'BG11': (-0.50, -0.95),
+    'MDM2': (-0.85, -0.25),
+    'TP53': (0.85, -0.25),
+    'RB1': (0.00, 0.28),
+    'CDKN2A': (-0.78, 0.82),
+    'CDK4': (0.80, 0.82),
+    'BG13': (-2.55, -0.85),
+    'BG5': (-2.35, 0.65),
+    'BG8': (-1.25, 1.65),
+    'BG10': (-1.90, 1.45),
+    'BG4': (-1.60, -0.80),
+    'BG1': (-1.45, -1.75),
+    'BG12': (-0.35, -2.05),
+    'BG2': (1.25, 1.75),
+    'BG9': (1.55, 0.78),
+    'BG7': (1.65, -0.40),
+    'BG6': (1.80, -1.25),
+    'BG3': (2.50, 0.15),
+    'BG15': (2.45, 1.20),
+    'BG14': (0.95, -2.05),
+}
+for v, p in manual.items():
+    init[idx[v]] = p
+
+W = 1.0 / np.maximum(D, 1e-9) ** 2
+np.fill_diagonal(W, 0)
+def stress(x):
+    P = x.reshape(n, 2)
+    diff = P[:, None, :] - P[None, :, :]
+    dist = np.sqrt((diff ** 2).sum(2) + 1e-9)
+    return np.sum(W * (dist - D) ** 2)
+def grad(x):
+    P = x.reshape(n, 2)
+    diff = P[:, None, :] - P[None, :, :]
+    dist = np.sqrt((diff ** 2).sum(2) + 1e-9)
+    g = 2 * W * (dist - D) / dist
+    np.fill_diagonal(g, 0)
+    return (2 * (g[:, :, None] * diff).sum(1)).ravel()
+res = minimize(stress, init.ravel(), jac=grad, method='L-BFGS-B',
+               options={'maxiter': 5000, 'ftol': 1e-12, 'gtol': 1e-9})
+P = res.x.reshape(n, 2)
+
+# Convert layout into canvas coordinates with generous margins for network panel
+W_CANVAS, H_CANVAS = 2200, 1500
+NET_PANEL = (100, 190, 1600, 1410)
+x0, y0, x1, y1 = NET_PANEL
+# add padding for node radii
+pad = 105
+xs, ys = P[:, 0], P[:, 1]
+scale = min((x1 - x0 - 2 * pad) / (xs.max() - xs.min()),
+            (y1 - y0 - 2 * pad) / (ys.max() - ys.min()))
+cx, cy = (xs.max() + xs.min()) / 2, (ys.max() + ys.min()) / 2
+pos = {}
+for v in nodes:
+    px, py = P[idx[v]]
+    pos[v] = (W_CANVAS / 2 + (px - cx) * scale, (y0 + y1) / 2 + (py - cy) * scale)
+
+# High-resolution drawing (supersampled 2x for smooth antialiasing)
+SS = 2
+W, H = W_CANVAS * SS, H_CANVAS * SS
+img = Image.new('RGBA', (W, H), (255, 255, 255, 255))
+draw = ImageDraw.Draw(img)
+
+def S(v):
+    return (v[0] * SS, v[1] * SS)
+
+# Fonts
+FONT_REG = '/System/Library/Fonts/Supplemental/Arial.ttf'
+FONT_BOLD = '/System/Library/Fonts/Supplemental/Arial Bold.ttf'
+def F(path, size):
+    return ImageFont.truetype(path, int(round(size * SS)))
+
+font_title = F(FONT_BOLD, 42)
+font_sub = F(FONT_REG, 21)
+font_panel_title = F(FONT_BOLD, 19)
+font_panel_head = F(FONT_BOLD, 16)
+font_panel = F(FONT_REG, 17)
+font_small = F(FONT_REG, 14)
+font_tiny = F(FONT_REG, 12)
+font_legend_node = F(FONT_BOLD, 15)
+
+# Subtle background panel accents
+draw.rectangle([0, 0, W, H], fill=(255, 255, 255, 255))
+# Title
+draw.text(S((94, 66)), 'Senescence PPI Network', fill=(20, 39, 58, 255), font=font_title)
+draw.text(S((96, 122)), 'Cytoscape MCODE analysis  ·  Node score cutoff 0.4  ·  Top cluster highlighted',
+          fill=(85, 103, 122, 255), font=font_sub)
+
+# Node radius mapped continuously to degree (degree 2 -> 23, degree 8 -> 48 in canvas units)
+def node_radius(v):
+    d = degree[v]
+    return 23 + (d - 2) * (48 - 23) / (8 - 2)
+
+# Edge styling
+edge_layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+ed = ImageDraw.Draw(edge_layer)
+for a, b in edges:
+    pa, pb = S(pos[a]), S(pos[b])
+    in_cluster = a in cluster and b in cluster
+    if in_cluster:
+        ed.line([pa, pb], fill=(198, 67, 67, 210), width=int(4.2 * SS))
+    else:
+        ed.line([pa, pb], fill=(176, 188, 200, 190), width=int(2.1 * SS))
+        # white underlay to keep edge visible through dense core
+# Place edge layer below nodes
+img.alpha_composite(edge_layer)
+draw = ImageDraw.Draw(img)
+
+# Draw subtle shadows and nodes
+# Cluster glow layer
+glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+gd = ImageDraw.Draw(glow)
+for v in cluster_nodes:
+    x, y = S(pos[v]); r = node_radius(v) * SS
+    gd.ellipse([x - r - 8*SS, y - r - 8*SS, x + r + 8*SS, y + r + 8*SS],
+               fill=(228, 87, 86, 80))
+glow = glow.filter(ImageFilter.GaussianBlur(8 * SS))
+img.alpha_composite(glow)
+draw = ImageDraw.Draw(img)
+
+# Drop shadows
+shadow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+sd = ImageDraw.Draw(shadow)
+for v in nodes:
+    x, y = S(pos[v]); r = node_radius(v) * SS
+    off = 3.0 * SS
+    sd.ellipse([x - r + off, y - r + off + 2*SS, x + r + off, y + r + off + 2*SS],
+               fill=(22, 43, 64, 48))
+shadow = shadow.filter(ImageFilter.GaussianBlur(3 * SS))
+img.alpha_composite(shadow)
+draw = ImageDraw.Draw(img)
+
+# Draw nodes
+for v in sorted(nodes, key=lambda x: node_radius(x)):
+    x, y = S(pos[v]); r = node_radius(v) * SS
+    if v in cluster:
+        fill = (228, 87, 86, 255)
+        outline = (154, 39, 44, 255)
+        width = int(3.2 * SS)
+    else:
+        fill = (188, 215, 236, 255)
+        outline = (94, 125, 151, 255)
+        width = int(2.4 * SS)
+    draw.ellipse([x - r, y - r, x + r, y + r], fill=fill, outline=outline, width=width)
+
+# Node labels, dynamically fitted to node size
+for v in nodes:
+    x, y = S(pos[v]); r = node_radius(v) * SS
+    # choose font size
+    if v in cluster:
+        max_font = 19 if len(v) <= 4 else 16.5
+        color = (255, 255, 255, 255)
+    else:
+        max_font = 16 if len(v) <= 4 else 14.5
+        color = (26, 52, 76, 255)
+    # fit text within ~1.65r wide and ~0.7r tall
+    size = max_font
+    while size > 9:
+        font = F(FONT_BOLD if v in cluster else FONT_REG, size)
+        bbox = draw.textbbox((0, 0), v, font=font)
+        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        if tw <= 1.72 * r and th <= 0.72 * r:
+            break
+        size -= 0.5
+    font = F(FONT_BOLD if v in cluster else FONT_REG, size)
+    bbox = draw.textbbox((0, 0), v, font=font)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    draw.text((x - tw / 2 - bbox[0], y - th / 2 - bbox[1]), v, fill=color, font=font)
+
+# Draw legend panel
+panel = (1660, 250, 2130, 1180)
+draw.rounded_rectangle([S(panel[0]), S(panel[1]), S(panel[2]), S(panel[3])],
+                       radius=18 * SS, fill=(249, 251, 253, 255),
+                       outline=(219, 228, 236, 255), width=int(1.5 * SS))
+
+lx = panel[0] + 34
+ly = panel[1] + 32
+draw.text(S((lx, ly)), 'MCODE TOP CLUSTER', fill=(29, 52, 74, 255), font=font_panel_title)
+ly += 54
+
+# swatches
+draw.ellipse([S((lx, ly + 1)), S((lx + 22, ly + 23))], fill=(228, 87, 86, 255), outline=(154, 39, 44, 255), width=int(1.5*SS))
+draw.text(S((lx + 36, ly)), f'Cluster nodes  ({N_cluster})', fill=(38, 58, 78, 255), font=font_panel)
+ly += 36
+draw.ellipse([S((lx, ly + 1)), S((lx + 22, ly + 23))], fill=(188, 215, 236, 255), outline=(94, 125, 151, 255), width=int(1.5*SS))
+draw.text(S((lx + 36, ly)), f'Other network nodes  ({n - N_cluster})', fill=(38, 58, 78, 255), font=font_panel)
+ly += 50
+
+# Divider
+draw.line([S((lx, ly)), S((panel[2] - 34, ly))], fill=(217, 226, 234, 255), width=int(1.2 * SS))
+ly += 28
+
+# Stats
+draw.text(S((lx, ly)), 'CLUSTER SUMMARY', fill=(91, 112, 132, 255), font=font_panel_head)
+ly += 34
+stats = [
+    ('Cluster ID', '1'),
+    ('MCODE score', f'{score:.1f}'),
+    ('Density', f'{density:.2f}'),
+    ('Nodes / Edges', f'{N_cluster} / {E_cluster}'),
+]
+for label, val in stats:
+    draw.text(S((lx, ly)), label, fill=(91, 108, 125, 255), font=font_panel)
+    vb = draw.textbbox((0,0), val, font=font_panel_head)
+    draw.text(S((panel[2] - 34 - (vb[2]-vb[0])/SS, ly)), val, fill=(24, 45, 64, 255), font=font_panel_head)
+    ly += 29
+
+ly += 14
+draw.text(S((lx, ly)), 'Cluster members', fill=(91, 112, 132, 255), font=font_panel_head)
+ly += 32
+# list members in a neat 2-column or vertical list
+for i, v in enumerate(cluster_nodes):
+    draw.ellipse([S((lx + 1, ly + 6)), S((lx + 9, ly + 14))], fill=(228, 87, 86, 255))
+    draw.text(S((lx + 18, ly)), v, fill=(30, 50, 70, 255), font=font_panel)
+    ly += 27
+
+ly += 16
+draw.line([S((lx, ly)), S((panel[2] - 34, ly))], fill=(217, 226, 234, 255), width=int(1.2 * SS))
+ly += 28
+draw.text(S((lx, ly)), 'NODE SIZE = DEGREE', fill=(91, 112, 132, 255), font=font_panel_head)
+ly += 34
+
+# size legend circles: degree 2, 5, 8, positioned horizontally
+legend_degs = [2, 5, 8]
+legend_x = [lx + 38, lx + 165, lx + 300]
+base_y = ly + 44
+for deg, gx in zip(legend_degs, legend_x):
+    # map radius for this degree in display units (same function)
+    r = 18 + (deg - 2) * (38 - 18) / (8 - 2)
+    draw.ellipse([S((gx - r, base_y - r)), S((gx + r, base_y + r))],
+                 fill=(207, 226, 241, 255), outline=(94, 125, 151, 255), width=int(2*SS))
+    t = f'deg {deg}'
+    tb = draw.textbbox((0,0), t, font=font_legend_node)
+    draw.text(S((gx - (tb[2]-tb[0]) / (2*SS), base_y + 46)), t, fill=(46, 68, 88, 255), font=font_legend_node)
+
+ly = base_y + 94
+draw.text(S((lx, ly)), 'Node diameter scales continuously with degree', fill=(100, 117, 133, 255), font=font_small)
+ly += 26
+draw.text(S((lx, ly)), 'Degree range: 2 – 8', fill=(100, 117, 133, 255), font=font_small)
+
+# Footer parameters
+draw.text(S((96, 1438)), 'MCODE parameters: Node Score Cutoff = 0.4   ·   Degree Cutoff = 2   ·   K-Core = 2   ·   Haircut = On   ·   Fluff = Off',
+          fill=(119, 133, 147, 255), font=font_small)
+
+# Downsample and save final PNG
+img = img.convert('RGB').resize((W_CANVAS, H_CANVAS), Image.Resampling.LANCZOS)
+img.save(os.path.join(OUT_DIR, 'network_cluster.png'), format='PNG', optimize=True)
+print('Wrote CSV and PNG')
+print('Top cluster:', cluster_nodes, 'nodes', N_cluster, 'edges', E_cluster, 'density', density, 'score', score)
+PY
+python3 /tmp/build_artifacts.py && ls -lh output && file output/*" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ exited 1 in 1484ms:
+Traceback (most recent call last):
+  File "/tmp/build_artifacts.py", line 227, in <module>
+    draw.rounded_rectangle([S(panel[0]), S(panel[1]), S(panel[2]), S(panel[3])],
+  File "/tmp/build_artifacts.py", line 120, in S
+    return (v[0] * SS, v[1] * SS)
+TypeError: 'int' object is not subscriptable
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='/tmp/build_artifacts.py'
+s=open(p).read()
+s=s.replace(\"draw.rounded_rectangle([S(panel[0]), S(panel[1]), S(panel[2]), S(panel[3])],\", \"draw.rounded_rectangle([S((panel[0], panel[1])), S((panel[2], panel[3]))],\")
+open(p,'w').write(s)
+PY
+python3 /tmp/build_artifacts.py && ls -lh output && file output/*" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 1854ms:
+Wrote CSV and PNG
+Top cluster: ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53'] nodes 6 edges 12 density 0.8 score 4.800000000000001
+total 760
+-rw-r--r--@ 1 max  staff    81B Dec 16 11:48 mcode_clusters.csv
+-rw-r--r--@ 1 max  staff   373K Dec 16 11:48 network_cluster.png
+output/mcode_clusters.csv:  ASCII text, with CRLF line terminators
+output/network_cluster.png: PNG image data, 2200 x 1500, 8-bit/color RGB, non-interlaced
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import csv
+from collections import defaultdict
+A=defaultdict(set)
+for r in csv.DictReader(open('input/ppi_senescence.csv')):
+ a,b=r['source'],r['target'];A[a].add(b);A[b].add(a)
+nodes=sorted(A)
+w={}
+for v in nodes:
+ N=A[v];k=len(N)
+ if k<2:w[v]=0;continue
+ e=sum(1 for a in N for b in N if a<b and b in A[a])
+ w[v]=2*e/(k*(k-1))*k
+C1={'BG11','CDK4','CDKN2A','MDM2','RB1','TP53'}
+def hc(C):
+ C=set(C)
+ while True:
+  rm=[v for v in C if len(A[v]&C)<2]
+  if not rm:return sorted(C)
+  C-=set(rm)
+def grow(seed,blocked,inc=True):
+ C=[seed]
+ while len(C)<100:
+  cand=[v for v in nodes if v not in C and v not in blocked and len(A[v]&set(C))/len(C) >= .4]
+  if not cand:break
+  C.append(sorted(cand,key=lambda x:(-w[x],-len(A[x]&set(C))/len(C),x))[0])
+ return C
+for blocked in [set(),C1]:
+ print('blocked',bool(blocked))
+ for seed in sorted(nodes,key=lambda v:(-w[v],v)):
+  if seed in blocked:continue
+  C=grow(seed,blocked)
+  h=hc(C)
+  if len(h)>=2:
+   m=sum(1 for v in h for u in h if v<u and u in A[v]); n=len(h)
+   print(seed, len(h),m,round(2*m/(n*(n-1)),3),h)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 0ms:
+blocked False
+CDK4 6 12 0.8 ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+MDM2 6 12 0.8 ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+TP53 6 12 0.8 ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+CDKN2A 6 12 0.8 ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+RB1 6 12 0.8 ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG10 5 10 1.0 ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG11 6 12 0.8 ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG4 7 14 0.667 ['BG11', 'BG4', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG8 5 10 1.0 ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG1 4 5 0.833 ['BG10', 'BG4', 'BG8', 'RB1']
+BG12 5 10 1.0 ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG13 5 10 1.0 ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG14 6 12 0.8 ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG15 4 5 0.833 ['BG10', 'BG4', 'BG8', 'RB1']
+BG2 5 10 1.0 ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG3 5 10 1.0 ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG5 4 5 0.833 ['BG10', 'BG4', 'BG8', 'RB1']
+BG6 5 10 1.0 ['CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53']
+BG9 4 5 0.833 ['BG10', 'BG4', 'BG8', 'RB1']
+blocked True
+
+codex
+The network visualization is rendering cleanly. I’m tightening the CSV to the standard MCODE cluster-summary schema, then validating both files.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='/tmp/build_artifacts.py'
+s=open(p).read()
+old=\"\"\"with open(os.path.join(OUT_DIR, 'mcode_clusters.csv'), 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['Cluster', 'Score', 'Nodes', 'Edges', 'Node_Names'])
+    w.writerow([1, f'{score:.1f}', N_cluster, E_cluster, ';'.join(cluster_nodes)])\"\"\"
+new=\"\"\"with open(os.path.join(OUT_DIR, 'mcode_clusters.csv'), 'w', newline='') as f:
+    w = csv.writer(f, lineterminator='\\\\n')
+    w.writerow(['Cluster', 'Score', 'Nodes', 'Edges'])
+    w.writerow([1, f'{score:.1f}', N_cluster, E_cluster])\"\"\"
+assert old in s
+open(p,'w').write(s.replace(old,new))
+PY
+python3 /tmp/build_artifacts.py
+cat output/mcode_clusters.csv
+file output/network_cluster.png
+python3 - <<'PY'
+import csv
+from PIL import Image
+p='output/mcode_clusters.csv'
+rows=list(csv.DictReader(open(p, newline='')))
+print('CSV rows:', rows)
+assert rows and list(rows[0].keys())==['Cluster','Score','Nodes','Edges']
+img=Image.open('output/network_cluster.png')
+img.verify()
+print('PNG verified:', img.format, img.size, img.mode)
+PY" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 2068ms:
+Wrote CSV and PNG
+Top cluster: ['BG11', 'CDK4', 'CDKN2A', 'MDM2', 'RB1', 'TP53'] nodes 6 edges 12 density 0.8 score 4.800000000000001
+Cluster,Score,Nodes,Edges
+1,4.8,6,12
+output/network_cluster.png: PNG image data, 2200 x 1500, 8-bit/color RGB, non-interlaced
+CSV rows: [{'Cluster': '1', 'Score': '4.8', 'Nodes': '6', 'Edges': '12'}]
+PNG verified: PNG (2200, 1500) RGB
+
+exec
+/bin/zsh -lc "python3 -m pip cache list 2>/dev/null | rg -i 'mcode|cytoscape' || true" in /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/runs/cytoscape-senescence
+ succeeded in 550ms:
+codex
+Created and validated both deliverables:
+
+- `output/mcode_clusters.csv` — MCODE cluster summary: Cluster 1, score 4.8, 6 nodes, 12 edges.
+- `output/network_cluster.png` — 2200×1500 PNG with degree-scaled nodes and the top cluster highlighted (`BG11`, `CDK4`, `CDKN2A`, `MDM2`, `RB1`, `TP53`).
+tokens used
+69,765

@@ -1,0 +1,826 @@
+note: "version 2" Tectonic command-line interface activated
+note: generating format "latex"
+(texput (tectonic-format-latex.tex (xelatex.ini (latex.ltx (texsys.cfg)
+./texsys.aux found
+
+
+\@currdir set to: ./.
+
+
+Assuming \openin and \input 
+have the same search path.
+
+
+Defining UNIX/DOS style filename parser.
+
+catcodes, registers, parameters,
+LaTeX2e <2021-11-15> patch level 1
+(expl3.ltx (expl3-code.tex)) hacks, document commands, control, par, spacing,
+files, font encodings, lengths,
+====================================
+
+Local config file fonttext.cfg used
+
+====================================
+(fonttext.cfg (fonttext.ltx
+=== Don't modify this file, use a .cfg file instead ===
+
+(omlenc.def) (omsenc.def) (ot1enc.def) (t1enc.def) (ts1enc.def) (tuenc.def)
+(tulmr.fd) (tulmss.fd) (tulmtt.fd) (ts1lmr.fd) (t1cmr.fd) (ot1cmr.fd)
+(ot1cmss.fd) (ot1cmtt.fd)))
+====================================
+
+Local config file fontmath.cfg used
+
+====================================
+(fontmath.cfg (fontmath.ltx
+=== Don't modify this file, use a .cfg file instead ===
+
+(omlcmm.fd) (omscmsy.fd) (omxcmex.fd) (ucmr.fd)))
+====================================
+
+Local config file preload.cfg used
+
+=====================================
+(preload.cfg (preload.ltx)) page nos., x-ref, environments, center, verbatim,
+math definitions, boxes, title, sectioning, contents, floats, footnotes,
+index, bibliography, output,  Unicode character data, (load-unicode-data 
+load-unicode-data.tex v1.15 (2021-09-15)
+Reading Unicode data
+# UnicodeData-14.0.0.txt
+# Modified 2021-09-15 11:00:00 GMT [JAW]
+)
+===========================================
+Local configuration file hyphen.cfg used
+===========================================
+(hyphen.cfg (xebabel.def) (hyphen.tex) (dumyhyph.tex) (zerohyph.tex)
+(dehypht-x-2022-03-16.tex
+dehyph-exptl: using a TeX engine with native UTF-8 support.
+(dehypht-x-2022-03-16.pat
+German Hyphenation Patterns (Traditional Orthography) `dehypht-x' 2022-03-16 (W
+L))) (dehyphn-x-2022-03-16.tex
+dehyph-exptl: using a TeX engine with native UTF-8 support.
+(dehyphn-x-2022-03-16.pat
+German Hyphenation Patterns (Reformed Orthography, 2006) `dehyphn-x' 2022-03-16
+ (WL))) (loadhyph-af.tex UTF-8 Afrikaans hyphenation patterns (hyph-af.tex)
+(hyph-quote-af.tex)) (loadhyph-grc.tex
+UTF-8 Hyphenation patterns for Ancient Greek (hyph-grc.tex)) (ibyhyph.tex
+Greek hyphenation patterns for Ibycus encoding, v3.0) (zerohyph.tex)
+(loadhyph-hy.tex UTF-8 Armenian hyphenation patterns (hyph-hy.tex))
+(loadhyph-eu.tex UTF-8 Basque hyphenation patterns (hyph-eu.tex))
+(loadhyph-be.tex UTF-8 Belarusian hyphenation patterns (hyph-be.tex)
+(hyph-quote-be.tex)) (loadhyph-bg.tex UTF-8 Bulgarian hyphenation patterns
+(hyph-bg.tex
+Bulgarian hyphenation patterns (options: --safe-morphology --standalone-tex, ve
+rsion 21 October 2017))) (loadhyph-ca.tex UTF-8 Catalan hyphenation patterns
+(hyph-ca.tex)) (loadhyph-zh-latn-pinyin.tex
+UTF-8 Pinyin Hyphenation Patterns (with tone markers) 2018-11-25 (WL)
+(hyph-zh-latn-pinyin.tex)) (loadhyph-cu.tex
+UTF-8 Church Slavonic hyphenation patterns (hyph-cu.tex)) (loadhyph-cop.tex
+UTF-8 Coptic hyphenation patterns (hyph-cop.tex)) (loadhyph-hr.tex
+UTF-8 Croatian hyphenation patterns (hyph-hr.tex)) (loadhyph-cs.tex
+UTF-8 Czech hyphenation patterns (hyph-cs.tex)) (loadhyph-da.tex
+UTF-8 Danish hyphenation patterns (hyph-da.tex)) (loadhyph-nl.tex
+UTF-8 Dutch hyphenation patterns (hyph-nl.tex)) (loadhyph-en-gb.tex
+ASCII Hyphenation patterns for British English (hyph-en-gb.tex))
+(loadhyph-en-us.tex ASCII Hyphenation patterns for American English
+(hyph-en-us.tex)) (loadhyph-eo.tex UTF-8 Esperanto hyphenation patterns
+(hyph-eo.tex)) (loadhyph-et.tex UTF-8 Estonian hyphenation patterns
+(hyph-et.tex)) (loadhyph-mul-ethi.tex UTF-8 Pan-Ethiopic hyphenation patterns
+(hyph-mul-ethi.tex)) (zerohyph.tex) (loadhyph-fi.tex
+UTF-8 Finnish hyphenation patterns (hyph-fi.tex)) (loadhyph-fi-x-school.tex
+UTF-8 Finnish hyphenation patterns for school (hyph-fi-x-school.tex))
+(loadhyph-fr.tex UTF-8 French hyphenation patterns (hyph-fr.tex)
+(hyph-quote-fr.tex)) (loadhyph-fur.tex UTF-8 Friulan hyphenation patterns
+(hyph-fur.tex) (hyph-quote-fur.tex)) (loadhyph-gl.tex
+UTF-8 Galician hyphenation patterns (hyph-gl.tex)) (loadhyph-ka.tex
+UTF-8 Georgian hyphenation patterns (hyph-ka.tex)) (loadhyph-de-1901.tex
+UTF-8 German hyphenation patterns (traditional orthography) (hyph-de-1901.tex
+German Hyphenation Patterns (Traditional Orthography) `dehypht-x' 2021-02-26 (W
+L))) (loadhyph-de-1996.tex
+UTF-8 German hyphenation patterns (reformed orthography) (hyph-de-1996.tex
+German Hyphenation Patterns (Reformed Orthography, 2006) `dehyphn-x' 2021-02-26
+ (WL))) (loadhyph-de-ch-1901.tex
+UTF-8 Swiss-German hyphenation patterns (traditional orthography)
+(hyph-de-ch-1901.tex
+Swiss-German Hyphenation Patterns (Traditional Orthography) `dehyphts-x' 2021-0
+2-26 (WL))) (loadhyph-el-polyton.tex
+UTF-8 Hyphenation patterns for multi-accent (polytonic) Modern Greek
+(hyph-el-polyton.tex)) (loadhyph-el-monoton.tex
+UTF-8 Hyphenation patterns for uni-accent (monotonic) Modern Greek
+(hyph-el-monoton.tex)) (loadhyph-hu.tex UTF-8 Hungarian hyphenation patterns
+(hyph-hu.tex)) (loadhyph-is.tex UTF-8 Icelandic hyphenation patterns
+(hyph-is.tex)) (loadhyph-as.tex UTF-8 Assamese hyphenation patterns
+(hyph-as.tex)) (loadhyph-bn.tex UTF-8 Bengali hyphenation patterns (hyph-bn.tex
+)) (loadhyph-gu.tex UTF-8 Gujarati hyphenation patterns (hyph-gu.tex))
+(loadhyph-hi.tex UTF-8 Hindi hyphenation patterns (hyph-hi.tex))
+(loadhyph-kn.tex UTF-8 Kannada hyphenation patterns (hyph-kn.tex))
+(loadhyph-ml.tex UTF-8 Malayalam hyphenation patterns (hyph-ml.tex))
+(loadhyph-mr.tex UTF-8 Marathi hyphenation patterns (hyph-mr.tex))
+(loadhyph-or.tex UTF-8 Oriya hyphenation patterns (hyph-or.tex))
+(loadhyph-pi.tex UTF-8 Pali hyphenation patterns (hyph-pi.tex))
+(loadhyph-pa.tex UTF-8 Panjabi hyphenation patterns (hyph-pa.tex))
+(loadhyph-ta.tex UTF-8 Tamil hyphenation patterns (hyph-ta.tex))
+(loadhyph-te.tex UTF-8 Telugu hyphenation patterns (hyph-te.tex))
+(loadhyph-id.tex ASCII Indonesian hyphenation patterns (hyph-id.tex))
+(loadhyph-ia.tex ASCII Hyphenation patterns for Interlingua (hyph-ia.tex))
+(loadhyph-ga.tex UTF-8 Irish hyphenation patterns (hyph-ga.tex))
+(loadhyph-it.tex UTF-8 Italian hyphenation patterns (hyph-it.tex)
+(hyph-quote-it.tex)) (loadhyph-kmr.tex UTF-8 Kurmanji hyphenation patterns
+(hyph-kmr.tex)) (loadhyph-la-x-classic.tex
+UTF-8 Classical Latin hyphenation patterns, v.2.0 2019-07-03
+(hyph-la-x-classic.tex)) (loadhyph-la.tex UTF-8 Latin hyphenation patterns
+(hyph-la.tex)) (loadhyph-la-x-liturgic.tex
+UTF-8 Liturgical Latin hyphenation patterns (hyph-la-x-liturgic.tex))
+(loadhyph-lv.tex UTF-8 Latvian hyphenation patterns (hyph-lv.tex))
+(loadhyph-lt.tex UTF-8 Lithuanian hyphenation patterns (hyph-lt.tex))
+(loadhyph-mk.tex UTF-8 Macedonian hyphenation patterns (hyph-mk.tex))
+(loadhyph-mn-cyrl.tex UTF-8 (New) Mongolian hyphenation patterns
+(hyph-mn-cyrl.tex)) (loadhyph-mn-cyrl-x-lmc.tex
+UTF-8 Mongolian hyphenation patterns (hyph-mn-cyrl-x-lmc.tex)) (loadhyph-nb.tex
+ UTF-8 Norwegian Bokmal hyphenation patterns (hyph-nb.texnote: downloading hyph-no.tex
+ (hyph-no.tex)))note: downloading loadhyph-nn.tex
+
+(loadhyph-nn.tex UTF-8 Norwegian Nynorsk hyphenation patternsnote: downloading hyph-nn.tex
+ (hyph-nn.tex
+(hyph-no.tex)))note: downloading loadhyph-oc.tex
+ (loadhyph-oc.tex UTF-8 Occitan hyphenation patternsnote: downloading hyph-oc.tex
+
+(hyph-oc.tex)note: downloading hyph-quote-oc.tex
+ (hyph-quote-oc.tex))note: downloading loadhyph-pms.tex
+ (loadhyph-pms.tex
+UTF-8 Piedmontese hyphenation patternsnote: downloading hyph-pms.tex
+ (hyph-pms.tex)note: downloading hyph-quote-pms.tex
+ (hyph-quote-pms.tex))note: downloading loadhyph-pl.tex
+
+(loadhyph-pl.tex UTF-8 Polish hyphenation patternsnote: downloading hyph-pl.tex
+ (hyph-pl.tex))note: downloading loadhyph-pt.tex
+
+(loadhyph-pt.tex UTF-8 Portuguese hyphenation patternsnote: downloading hyph-pt.tex
+ (hyph-pt.tex))note: downloading loadhyph-ro.tex
+
+(loadhyph-ro.tex UTF-8 Romanian hyphenation patternsnote: downloading hyph-ro.tex
+ (hyph-ro.tex))note: downloading loadhyph-rm.tex
+
+(loadhyph-rm.tex UTF-8 Romansh hyphenation patternsnote: downloading hyph-rm.tex
+ (hyph-rm.tex)note: downloading hyph-quote-rm.tex
+
+(hyph-quote-rm.tex))note: downloading loadhyph-ru.tex
+ (loadhyph-ru.tex UTF-8 Russian hyphenation patternsnote: downloading hyph-ru.tex
+
+(hyph-ru.tex))note: downloading loadhyph-sa.tex
+ (loadhyph-sa.tex UTF-8 Sanskrit hyphenation patternsnote: downloading hyph-sa.tex
+
+(hyph-sa.tex))note: downloading loadhyph-sr-latn.tex
+ (loadhyph-sr-latn.tex UTF-8 Serbian hyphenation patternsnote: downloading hyph-sh-latn.tex
+
+(hyph-sh-latn.tex)note: downloading hyph-sh-cyrl.tex
+ (hyph-sh-cyrl.tex))note: downloading loadhyph-sr-cyrl.tex
+ (loadhyph-sr-cyrl.tex
+UTF-8 Serbian hyphenation patterns (hyph-sh-latn.tex) (hyph-sh-cyrl.tex))note: downloading loadhyph-sk.tex
+
+(loadhyph-sk.tex UTF-8 Slovak hyphenation patternsnote: downloading hyph-sk.tex
+ (hyph-sk.tex))note: downloading loadhyph-sl.tex
+
+(loadhyph-sl.tex UTF-8 Slovenian hyphenation patternsnote: downloading hyph-sl.tex
+ (hyph-sl.tex))note: downloading loadhyph-es.tex
+
+(loadhyph-es.tex UTF-8 Spanish hyphenation patternsnote: downloading hyph-es.tex
+ (hyph-es.tex))note: downloading loadhyph-sv.tex
+
+(loadhyph-sv.tex UTF-8 Swedish hyphenation patternsnote: downloading hyph-sv.tex
+ (hyph-sv.tex))note: downloading loadhyph-th.tex
+
+(loadhyph-th.tex UTF-8 Thai hyphenation patternsnote: downloading hyph-th.tex
+ (hyph-th.tex))note: downloading loadhyph-tr.tex
+
+(loadhyph-tr.tex UTF-8 Turkish hyphenation patternsnote: downloading hyph-tr.tex
+ (hyph-tr.tex))note: downloading loadhyph-tk.tex
+
+(loadhyph-tk.tex UTF-8 Turkmen hyphenation patternsnote: downloading hyph-tk.tex
+ (hyph-tk.tex))note: downloading loadhyph-uk.tex
+
+(loadhyph-uk.tex UTF-8 Ukrainian hyphenation patternsnote: downloading hyph-uk.tex
+ (hyph-uk.tex)note: downloading hyph-quote-uk.tex
+
+(hyph-quote-uk.tex))note: downloading loadhyph-hsb.tex
+ (loadhyph-hsb.tex
+UTF-8 Upper Sorbian hyphenation patternsnote: downloading hyph-hsb.tex
+ (hyph-hsb.tex))note: downloading loadhyph-cy.tex
+ (loadhyph-cy.tex
+UTF-8 Welsh hyphenation patternsnote: downloading hyph-cy.tex
+ (hyph-cy.tex)))note: downloading latex2e-first-aid-for-external-files.ltx
+
+(latex2e-first-aid-for-external-files.ltx)
+ ) ) ) )
+Beginning to dump on file texput.fmt
+ (preloaded format=texput 0.0.0)
+88429 strings of total length 387256
+297567 memory locations dumped; current usage is 299&292789
+20858 multiletter control sequences
+\font\nullfont=nullfont
+\font\c__fp_exp_intarray=cmr10 at 0.00002pt
+\font\c__fp_trig_intarray=cmr10 at 0.00003pt
+\font\c_initex_cctab=cmr10 at 0.00005pt
+\font\c_other_cctab=cmr10 at 0.00006pt
+\font\c_str_cctab=cmr10 at 0.00008pt
+\font\g__regex_state_active_intarray=cmr10 at 0.00009pt
+\font\g__regex_thread_info_intarray=cmr10 at 0.0001pt
+\font\g__regex_submatch_prev_intarray=cmr10 at 0.00012pt
+\font\g__regex_submatch_begin_intarray=cmr10 at 0.00014pt
+\font\g__regex_submatch_end_intarray=cmr10 at 0.00015pt
+\font\g__regex_submatch_case_intarray=cmr10 at 0.00017pt
+\font\g__regex_balance_intarray=cmr10 at 0.00018pt
+\font\OMX/cmex/m/n/10=cmex10
+\font\tenln=line10
+\font\tenlnw=linew10
+\font\tencirc=lcircle10
+\font\tencircw=lcirclew10
+\font\OT1/cmr/m/n/5=cmr5
+\font\OT1/cmr/m/n/7=cmr7
+\font\OT1/cmr/m/n/10=cmr10
+\font\OML/cmm/m/it/5=cmmi5
+\font\OML/cmm/m/it/7=cmmi7
+\font\OML/cmm/m/it/10=cmmi10
+\font\OMS/cmsy/m/n/5=cmsy5
+\font\OMS/cmsy/m/n/7=cmsy7
+\font\OMS/cmsy/m/n/10=cmsy10
+\font\c_code_cctab=cmr10 at 0.0002pt
+\font\c_document_cctab=cmr10 at 0.00021pt
+469252 words of font info for 28 preloaded fonts
+1348 hyphenation exceptions
+Hyphenation trie of length 577275 has 9543 ops out of 35111
+  143 for language 86
+  110 for language 85
+  138 for language 84
+  7 for language 83
+  12 for language 82
+  53 for language 81
+  127 for language 80
+  195 for language 79
+  71 for language 78
+  248 for language 77
+  66 for language 76
+  66 for language 75
+  15 for language 74
+  119 for language 73
+  43 for language 72
+  58 for language 71
+  7 for language 70
+  194 for language 69
+  37 for language 68
+  23 for language 67
+  852 for language 66
+  852 for language 65
+  21 for language 64
+  38 for language 63
+  38 for language 62
+  77 for language 61
+  58 for language 60
+  206 for language 59
+  25 for language 58
+  316 for language 57
+  27 for language 56
+  37 for language 55
+  229 for language 54
+  38 for language 53
+  21 for language 52
+  6 for language 51
+  7 for language 50
+  6 for language 49
+  12 for language 48
+  6 for language 47
+  6 for language 46
+  8 for language 45
+  6 for language 44
+  6 for language 43
+  6 for language 42
+  6 for language 41
+  6 for language 40
+  147 for language 39
+  185 for language 38
+  20 for language 37
+  44 for language 36
+  420 for language 35
+  424 for language 34
+  432 for language 33
+  39 for language 32
+  76 for language 31
+  40 for language 30
+  89 for language 29
+  6 for language 28
+  31 for language 27
+  3 for language 25
+  113 for language 24
+  145 for language 23
+  377 for language 22
+  224 for language 21
+  265 for language 20
+  60 for language 19
+  63 for language 18
+  19 for language 17
+  15 for language 16
+  111 for language 15
+  3 for language 14
+  21 for language 13
+  54 for language 12
+  36 for language 11
+  5 for language 10
+  2 for language 9
+  148 for language 7
+  78 for language 6
+  137 for language 5
+  438 for language 4
+  442 for language 3
+  2 for language 1
+  181 for language 0
+No pages of output.
+Transcript written on texput.log.
+note: Running TeX ...
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24>note: downloading article.cls
+ (article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+note: downloading size10.clo
+(size10.clonote: downloading lmroman10-regular.otf
+note: downloading tex-text.tec
+))note: downloading geometry.sty
+ (geometry.stynote: downloading keyval.sty
+ (keyval.sty)note: downloading ifvtex.sty
+ (ifvtex.stynote: downloading iftex.sty
+ (iftex.sty)))note: downloading lmodern.sty
+ (lmodern.sty
+)note: downloading fontenc.sty
+ (fontenc.stynote: downloading t1lmr.fd
+ (t1lmr.fd)note: downloading ec-lmr10.tfm
+)note: downloading inputenc.sty
+ (inputenc.sty
+
+Package inputenc Warning: inputenc package ignored with utf8 based engines.
+
+)note: downloading microtype.sty
+ (microtype.stynote: downloading etoolbox.sty
+ (etoolbox.sty)note: downloading microtype-xetex.def
+ (microtype-xetex.def)note: downloading microtype.cfg
+ (microtype.cfg))note: downloading booktabs.sty
+
+(booktabs.sty)note: downloading tabularx.sty
+ (tabularx.stynote: downloading array.sty
+ (array.sty))note: downloading enumitem.sty
+ (enumitem.sty)note: downloading xcolor.sty
+ (xcolor.stynote: downloading color.cfg
+ (color.cfg
+)note: downloading xetex.def
+ (xetex.def))note: downloading tikz.sty
+ (tikz.stynote: downloading pgf.sty
+ (pgf.stynote: downloading pgfrcs.sty
+ (pgfrcs.stynote: downloading pgfutil-common.tex
+ (pgfutil-common.texnote: downloading pgfutil-common-lists.tex
+
+(pgfutil-common-lists.tex))note: downloading pgfutil-latex.def
+ (pgfutil-latex.def)note: downloading pgfrcs.code.tex
+ (pgfrcs.code.texnote: downloading pgf.revision.tex
+
+(pgf.revision.tex)))note: downloading pgfcore.sty
+ (pgfcore.stynote: downloading graphicx.sty
+ (graphicx.stynote: downloading graphics.sty
+ (graphics.stynote: downloading trig.sty
+ (trig.sty)note: downloading graphics.cfg
+
+(graphics.cfg)))note: downloading pgfsys.sty
+ (pgfsys.stynote: downloading pgfsys.code.tex
+ (pgfsys.code.texnote: downloading pgfkeys.code.tex
+ (pgfkeys.code.texnote: downloading pgfkeysfiltered.code.tex
+
+(pgfkeysfiltered.code.tex))note: downloading pgf.cfg
+ (pgf.cfg)note: downloading pgfsys-xetex.def
+ (pgfsys-xetex.defnote: downloading pgfsys-dvipdfmx.def
+ (pgfsys-dvipdfmx.defnote: downloading pgfsys-common-pdf.def
+
+(pgfsys-common-pdf.def))))note: downloading pgfsyssoftpath.code.tex
+ (pgfsyssoftpath.code.tex)note: downloading pgfsysprotocol.code.tex
+ (pgfsysprotocol.code.tex))
+note: downloading pgfcore.code.tex
+ (pgfcore.code.texnote: downloading pgfmath.code.tex
+ (pgfmath.code.texnote: downloading pgfmathcalc.code.tex
+ (pgfmathcalc.code.texnote: downloading pgfmathutil.code.tex
+
+(pgfmathutil.code.tex)note: downloading pgfmathparser.code.tex
+ (pgfmathparser.code.tex)note: downloading pgfmathfunctions.code.tex
+ (pgfmathfunctions.code.texnote: downloading pgfmathfunctions.basic.code.tex
+
+(pgfmathfunctions.basic.code.tex)note: downloading pgfmathfunctions.trigonometric.code.tex
+ (pgfmathfunctions.trigonometric.code.tex)note: downloading pgfmathfunctions.random.code.tex
+
+(pgfmathfunctions.random.code.tex)note: downloading pgfmathfunctions.comparison.code.tex
+ (pgfmathfunctions.comparison.code.tex)note: downloading pgfmathfunctions.base.code.tex
+
+(pgfmathfunctions.base.code.tex)note: downloading pgfmathfunctions.round.code.tex
+ (pgfmathfunctions.round.code.tex)note: downloading pgfmathfunctions.misc.code.tex
+
+(pgfmathfunctions.misc.code.tex)note: downloading pgfmathfunctions.integerarithmetics.code.tex
+ (pgfmathfunctions.integerarithmetics.code.tex)
+))note: downloading pgfmathfloat.code.tex
+ (pgfmathfloat.code.tex))note: downloading pgfint.code.tex
+ (pgfint.code.tex)note: downloading pgfcorepoints.code.tex
+ (pgfcorepoints.code.tex)note: downloading pgfcorepathconstruct.code.tex
+
+(pgfcorepathconstruct.code.tex)note: downloading pgfcorepathusage.code.tex
+ (pgfcorepathusage.code.tex)note: downloading pgfcorescopes.code.tex
+
+(pgfcorescopes.code.tex)note: downloading pgfcoregraphicstate.code.tex
+ (pgfcoregraphicstate.code.tex)note: downloading pgfcoretransformations.code.tex
+
+(pgfcoretransformations.code.tex)note: downloading pgfcorequick.code.tex
+ (pgfcorequick.code.tex)note: downloading pgfcoreobjects.code.tex
+
+(pgfcoreobjects.code.tex)note: downloading pgfcorepathprocessing.code.tex
+ (pgfcorepathprocessing.code.tex)note: downloading pgfcorearrows.code.tex
+
+(pgfcorearrows.code.tex)note: downloading pgfcoreshade.code.tex
+ (pgfcoreshade.code.tex)note: downloading pgfcoreimage.code.tex
+ (pgfcoreimage.code.texnote: downloading pgfcoreexternal.code.tex
+
+(pgfcoreexternal.code.tex))note: downloading pgfcorelayers.code.tex
+ (pgfcorelayers.code.tex)note: downloading pgfcoretransparency.code.tex
+
+(pgfcoretransparency.code.tex)note: downloading pgfcorepatterns.code.tex
+ (pgfcorepatterns.code.tex)note: downloading pgfcorerdf.code.tex
+ (pgfcorerdf.code.tex)
+))note: downloading pgfmoduleshapes.code.tex
+ (pgfmoduleshapes.code.tex)note: downloading pgfmoduleplot.code.tex
+ (pgfmoduleplot.code.tex)note: downloading pgfcomp-version-0-65.sty
+
+(pgfcomp-version-0-65.sty)note: downloading pgfcomp-version-1-18.sty
+ (pgfcomp-version-1-18.sty))note: downloading pgffor.sty
+ (pgffor.stynote: downloading pgfkeys.sty
+ (pgfkeys.sty
+ (pgfkeys.code.tex))note: downloading pgfmath.sty
+ (pgfmath.sty (pgfmath.code.tex))note: downloading pgffor.code.tex
+ (pgffor.code.tex
+(pgfmath.code.tex)))note: downloading tikz.code.tex
+ (tikz.code.texnote: downloading pgflibraryplothandlers.code.tex
+ (pgflibraryplothandlers.code.tex)note: downloading pgfmodulematrix.code.tex
+
+(pgfmodulematrix.code.tex)note: downloading tikzlibrarytopaths.code.tex
+ (tikzlibrarytopaths.code.tex)))note: downloading pgflibraryarrows.meta.code.tex
+
+(pgflibraryarrows.meta.code.tex)note: downloading tikzlibrarypositioning.code.tex
+ (tikzlibrarypositioning.code.tex)note: downloading titlesec.sty
+
+(titlesec.sty)note: downloading hyperref.sty
+ (hyperref.stynote: downloading ltxcmds.sty
+ (ltxcmds.sty)note: downloading pdftexcmds.sty
+ (pdftexcmds.stynote: downloading infwarerr.sty
+ (infwarerr.sty))note: downloading kvsetkeys.sty
+
+(kvsetkeys.sty)note: downloading kvdefinekeys.sty
+ (kvdefinekeys.sty)note: downloading pdfescape.sty
+ (pdfescape.sty)note: downloading hycolor.sty
+ (hycolor.sty)note: downloading letltxmacro.sty
+
+(letltxmacro.sty)note: downloading auxhook.sty
+ (auxhook.sty)note: downloading kvoptions.sty
+ (kvoptions.sty)note: downloading pd1enc.def
+ (pd1enc.def)note: downloading intcalc.sty
+ (intcalc.sty)note: downloading etexcmds.sty
+
+(etexcmds.sty)note: downloading puenc.def
+ (puenc.def)note: downloading url.sty
+ (url.sty)note: downloading pzdr.tfm
+note: downloading bitset.sty
+ (bitset.stynote: downloading bigintcalc.sty
+ (bigintcalc.sty))
+(atbegshi-ltx.sty))note: downloading hxetex.def
+ (hxetex.defnote: downloading stringenc.sty
+ (stringenc.sty)note: downloading rerunfilecheck.sty
+ (rerunfilecheck.sty
+(atveryend-ltx.sty)note: downloading uniquecounter.sty
+ (uniquecounter.sty)))note: downloading l3backend-xetex.def
+ (l3backend-xetex.def)
+No file main.aux.
+note: downloading ts1cmr.fd
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+note: downloading mt-cmr.cfg
+(mt-cmr.cfg)note: downloading color.sty
+note: downloading nameref.sty
+ (nameref.stynote: downloading refcount.sty
+ (refcount.sty)note: downloading gettitlestring.sty
+ (gettitlestring.sty))
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+note: downloading ec-lmr17.tfm
+note: downloading ec-lmbx12.tfm
+note: downloading ec-lmr12.tfm
+note: downloading ot1lmr.fd
+(ot1lmr.fd)note: downloading rm-lmr12.tfm
+note: downloading rm-lmr8.tfm
+note: downloading rm-lmr6.tfm
+note: downloading omllmm.fd
+ (omllmm.fd)note: downloading lmmi12.tfm
+note: downloading lmmi8.tfm
+note: downloading lmmi6.tfm
+note: downloading omslmsy.fd
+ (omslmsy.fd)note: downloading lmsy10.tfm
+note: downloading lmsy8.tfm
+note: downloading lmsy6.tfm
+note: downloading omxlmex.fd
+ (omxlmex.fd)note: downloading lmex10.tfm
+note: downloading ec-lmr9.tfm
+note: downloading t1lmtt.fd
+ (t1lmtt.fd)note: downloading ec-lmtt9.tfm
+note: downloading rm-lmr9.tfm
+note: downloading rm-lmr5.tfm
+note: downloading lmmi9.tfm
+note: downloading lmmi5.tfm
+note: downloading lmsy9.tfm
+note: downloading lmsy5.tfm
+note: downloading ec-lmbx10.tfm
+note: downloading rm-lmr10.tfm
+note: downloading rm-lmr7.tfm
+note: downloading lmmi10.tfm
+note: downloading lmmi7.tfm
+note: downloading lmsy7.tfm
+note: downloading ec-lmri10.tfm
+note: downloading ec-lmtt10.tfm
+note: downloading ec-lmbx9.tfm
+
+
+LaTeX Warning: Hyper reference `sec:intro' on page 1 undefined on input line 54
+.
+
+
+LaTeX Warning: Hyper reference `sec:related' on page 1 undefined on input line 
+54.
+
+
+LaTeX Warning: Hyper reference `sec:design' on page 1 undefined on input line 5
+4.
+
+
+LaTeX Warning: Hyper reference `sec:impl' on page 1 undefined on input line 54.
+
+
+
+LaTeX Warning: Hyper reference `sec:eval' on page 1 undefined on input line 54.
+
+
+
+LaTeX Warning: Hyper reference `sec:limits' on page 1 undefined on input line 5
+4.
+
+
+LaTeX Warning: Hyper reference `sec:concl' on page 1 undefined on input line 54
+.
+
+note: downloading ts1-lmr10.tfm
+
+warning: main.tex:87: Underfull \hbox (badness 3229) in paragraph at lines 86--87
+Underfull \hbox (badness 3229) in paragraph at lines 86--87
+[]\T1/lmr/m/n/10 A 20-task port-fo-lio (10 sci-en-tific soft-ware, 5
+
+warning: main.tex:87: Underfull \hbox (badness 2334) in paragraph at lines 86--87
+Underfull \hbox (badness 2334) in paragraph at lines 86--87
+\T1/lmr/m/n/10 discovery-to-clinic soft-ware chain, re-stricted to
+
+warning: main.tex:88: Underfull \hbox (badness 1281) in paragraph at lines 87--88
+Underfull \hbox (badness 1281) in paragraph at lines 87--88
+[]\T1/lmr/m/n/10 A \T1/lmr/m/it/10 task com-piler \T1/lmr/m/n/10 that trans-lat
+es Sci-ence-Board's
+
+warning: main.tex:91: Underfull \hbox (badness 7433) in paragraph at lines 90--91
+Underfull \hbox (badness 7433) in paragraph at lines 90--91
+[]\T1/lmr/m/n/10 An of-fline test suite of 53 tests, plus a
+
+warning: main.tex:91: Underfull \hbox (badness 10000) in paragraph at lines 90--91
+Underfull \hbox (badness 10000) in paragraph at lines 90--91
+\T1/lmr/m/n/10 pre-lim-i-nary artifact-mode base-line with
+
+warning: main.tex:91: Underfull \hbox (badness 10000) in paragraph at lines 90--91
+Underfull \hbox (badness 10000) in paragraph at lines 90--91
+\T1/lmtt/m/n/10 deepseek-v4-1-flash-1214-261214 \T1/lmr/m/n/10 run
+
+warning: main.tex:91: Underfull \hbox (badness 5119) in paragraph at lines 90--91
+Underfull \hbox (badness 5119) in paragraph at lines 90--91
+\T1/lmr/m/n/10 through codex CLI, re-ported hon-estly as a
+[1]
+
+LaTeX Warning: Citation `osworld' on page 2 undefined on input line 96.
+
+
+LaTeX Warning: Citation `scienceboard' on page 2 undefined on input line 112.
+
+
+LaTeX Warning: Citation `meduigym' on page 2 undefined on input line 117.
+
+
+warning: main.tex:148: Underfull \hbox (badness 2088) in paragraph at lines 140--148
+Underfull \hbox (badness 2088) in paragraph at lines 140--148
+\T1/lmr/m/n/10 that reads ar-ti-facts or ap-pli-ca-tion state. Non-
+
+warning: main.tex:148: Underfull \vbox (badness 10000) has occurred while \output is active
+Underfull \vbox (badness 10000) has occurred while \output is active
+
+LaTeX Warning: Reference `tab:portfolio' on page 2 undefined on input line 150.
+
+
+
+warning: main.tex:161: Underfull \hbox (badness 1460) in paragraph at lines 150--161
+Underfull \hbox (badness 1460) in paragraph at lines 150--161
+\T1/lmr/m/n/10 randomization ta-bles and vol-cano plots in Li-bre-
+
+Package tabularx Warning: X Columns too narrow (table too wide)
+(tabularx)                 on input line 175.
+
+
+warning: main.tex:175: Overfull \hbox (26.08257pt too wide) in paragraph at lines 175--175
+Overfull \hbox (26.08257pt too wide) in paragraph at lines 175--175
+[]|\T1/lmr/m/n/9 Example
+
+warning: main.tex:175: Overfull \hbox (7.50275pt too wide) in paragraph at lines 175--175
+Overfull \hbox (7.50275pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 task| 
+
+warning: main.tex:175: Overfull \hbox (4.36368pt too wide) in paragraph at lines 175--175
+Overfull \hbox (4.36368pt too wide) in paragraph at lines 175--175
+[]|\T1/lmr/m/n/9 SA-
+
+warning: main.tex:175: Underfull \hbox (badness 10000) in paragraph at lines 175--175
+Underfull \hbox (badness 10000) in paragraph at lines 175--175
+\OML/lmm/m/it/9 ^^L$\T1/lmr/m/n/9 -
+
+warning: main.tex:175: Overfull \hbox (2.5696pt too wide) in paragraph at lines 175--175
+Overfull \hbox (2.5696pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 gal
+
+warning: main.tex:175: Overfull \hbox (7.73256pt too wide) in paragraph at lines 175--175
+Overfull \hbox (7.73256pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 area
+
+warning: main.tex:175: Overfull \hbox (7.46896pt too wide) in paragraph at lines 175--175
+Overfull \hbox (7.46896pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 frac-
+
+warning: main.tex:175: Overfull \hbox (7.96437pt too wide) in paragraph at lines 175--175
+Overfull \hbox (7.96437pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 tion;
+
+warning: main.tex:175: Overfull \hbox (26.46252pt too wide) in paragraph at lines 175--175
+Overfull \hbox (26.46252pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 MCODE
+
+warning: main.tex:175: Overfull \hbox (7.75682pt too wide) in paragraph at lines 175--175
+Overfull \hbox (7.75682pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 clus-
+
+warning: main.tex:175: Overfull \hbox (1.89456pt too wide) in paragraph at lines 175--175
+Overfull \hbox (1.89456pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 ter
+
+warning: main.tex:175: Overfull \hbox (1.28517pt too wide) in paragraph at lines 175--175
+Overfull \hbox (1.28517pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 ex-
+
+warning: main.tex:175: Overfull \hbox (9.26979pt too wide) in paragraph at lines 175--175
+Overfull \hbox (9.26979pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 port;
+
+warning: main.tex:175: Overfull \hbox (6.03606pt too wide) in paragraph at lines 175--175
+Overfull \hbox (6.03606pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 MR
+
+warning: main.tex:175: Overfull \hbox (0.51068pt too wide) in paragraph at lines 175--175
+Overfull \hbox (0.51068pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 ta-
+
+warning: main.tex:175: Overfull \hbox (2.57309pt too wide) in paragraph at lines 175--175
+Overfull \hbox (2.57309pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 ble
+
+warning: main.tex:175: Overfull \hbox (8.40309pt too wide) in paragraph at lines 175--175
+Overfull \hbox (8.40309pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 with
+
+warning: main.tex:175: Overfull \hbox (11.58311pt too wide) in paragraph at lines 175--175
+Overfull \hbox (11.58311pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 chart| 
+
+warning: main.tex:175: Overfull \hbox (12.72128pt too wide) in paragraph at lines 175--175
+Overfull \hbox (12.72128pt too wide) in paragraph at lines 175--175
+[]|\T1/lmr/m/n/9 Fetch
+
+warning: main.tex:175: Overfull \hbox (16.33858pt too wide) in paragraph at lines 175--175
+Overfull \hbox (16.33858pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 2OLX;
+
+warning: main.tex:175: Overfull \hbox (7.1917pt too wide) in paragraph at lines 175--175
+Overfull \hbox (7.1917pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 ball-
+
+warning: main.tex:175: Overfull \hbox (7.1917pt too wide) in paragraph at lines 175--175
+Overfull \hbox (7.1917pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 and-
+
+warning: main.tex:175: Overfull \hbox (9.06079pt too wide) in paragraph at lines 175--175
+Overfull \hbox (9.06079pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 stick
+
+warning: main.tex:175: Overfull \hbox (0.5141pt too wide) in paragraph at lines 175--175
+Overfull \hbox (0.5141pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 on
+
+warning: main.tex:175: Overfull \hbox (14.79782pt too wide) in paragraph at lines 175--175
+Overfull \hbox (14.79782pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 3PPD| 
+
+warning: main.tex:175: Overfull \hbox (21.60315pt too wide) in paragraph at lines 175--175
+Overfull \hbox (21.60315pt too wide) in paragraph at lines 175--175
+[]|\T1/lmr/m/n/9 Allergy-
+
+warning: main.tex:175: Overfull \hbox (37.07571pt too wide) in paragraph at lines 175--175
+Overfull \hbox (37.07571pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 constrained
+
+warning: main.tex:175: Overfull \hbox (3.72385pt too wide) in paragraph at lines 175--175
+Overfull \hbox (3.72385pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 Rx;
+
+warning: main.tex:175: Overfull \hbox (2.69266pt too wide) in paragraph at lines 175--175
+Overfull \hbox (2.69266pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 DI-
+
+warning: main.tex:175: Overfull \hbox (13.10304pt too wide) in paragraph at lines 175--175
+Overfull \hbox (13.10304pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 COM
+
+warning: main.tex:175: Overfull \hbox (15.9341pt too wide) in paragraph at lines 175--175
+Overfull \hbox (15.9341pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 length
+
+warning: main.tex:175: Overfull \hbox (8.73615pt too wide) in paragraph at lines 175--175
+Overfull \hbox (8.73615pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 mea-
+
+warning: main.tex:175: Overfull \hbox (8.8088pt too wide) in paragraph at lines 175--175
+Overfull \hbox (8.8088pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 sure-
+
+warning: main.tex:175: Overfull \hbox (11.05162pt too wide) in paragraph at lines 175--175
+Overfull \hbox (11.05162pt too wide) in paragraph at lines 175--175
+\T1/lmr/m/n/9 ment| 
+
+warning: main.tex:175: Overfull \hbox (83.53635pt too wide) in alignment at lines 175--175
+Overfull \hbox (83.53635pt too wide) in alignment at lines 175--175
+[][][][] 
+
+LaTeX Warning: Reference `fig:pipeline' on page 2 undefined on input line 195.
+
+
+warning: main.tex:196: Underfull \hbox (badness 1102) in paragraph at lines 179--196
+Underfull \hbox (badness 1102) in paragraph at lines 179--196
+\T1/lmr/m/n/10 Each task is a self-contained cua-bench di-rec-tory
+
+warning: main.tex:196: Underfull \hbox (badness 10000) in paragraph at lines 179--196
+Underfull \hbox (badness 10000) in paragraph at lines 179--196
+\T1/lmr/m/n/10 con-tain-ing \T1/lmtt/m/n/10 main.py \T1/lmr/m/n/10 with \T1/lmt
+t/m/n/10 @cb.tasks_config\T1/lmr/m/n/10 ,
+
+warning: main.tex:196: Underfull \hbox (badness 10000) in paragraph at lines 179--196
+Underfull \hbox (badness 10000) in paragraph at lines 179--196
+\T1/lmtt/m/n/10 @cb.setup_task \T1/lmr/m/n/10 and \T1/lmtt/m/n/10 @cb.evaluate_
+task\T1/lmr/m/n/10 .
+
+warning: main.tex:196: Underfull \hbox (badness 10000) in paragraph at lines 179--196
+Underfull \hbox (badness 10000) in paragraph at lines 179--196
+\T1/lmr/m/n/10 To reuse Sci-ence-Board's proven task lan-
+
+warning: main.tex:196: Underfull \hbox (badness 10000) in paragraph at lines 179--196
+Underfull \hbox (badness 10000) in paragraph at lines 179--196
+\T1/lmr/m/n/10 guage with-out tak-ing a run-time de-pen-dency,
+
+warning: main.tex:196: Underfull \hbox (badness 10000) in paragraph at lines 179--196
+Underfull \hbox (badness 10000) in paragraph at lines 179--196
+\T1/lmtt/m/n/10 runners/scienceboard_adapter.py \T1/lmr/m/n/10 com-piles its
+
+warning: main.tex:196: Underfull \hbox (badness 1205) in paragraph at lines 179--196
+Underfull \hbox (badness 1205) in paragraph at lines 179--196
+\T1/lmr/m/n/10 setup script; (b) application-manager calls (\T1/lmtt/m/n/10 ope
+n\T1/lmr/m/n/10 ,
+note: downloading ec-lmr7.tfm
+
+warning: main.tex:226: Underfull \vbox (badness 1990) has occurred while \output is active
+Underfull \vbox (badness 1990) has occurred while \output is active [2]
+error: main.tex:228: Misplaced alignment tab character &
+! Misplaced alignment tab character &.
+l.228 -0.5-0.5c, &
+                   \text{if }R\text{ contains a high-severity violation},\\
+Output written on main.xdv (2 pages, 16208 bytes).
+Transcript written on main.log.
+error: something bad happened inside XeTeX, but no output was logged
+error: the XeTeX engine had an unrecoverable error
+caused by: halted on potentially-recoverable error as specified
+EXIT=1

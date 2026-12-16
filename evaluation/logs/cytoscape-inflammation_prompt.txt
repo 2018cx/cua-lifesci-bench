@@ -1,0 +1,8 @@
+ARTIFACT-MODE EVALUATION (no GUI/desktop is available in this harness).
+You are completing a desktop-software benchmark task by producing the same deliverable file(s) a successful GUI agent would leave in /home/cua/output. You may use shell and Python. Inputs are in ./input/: ./input/ppi_inflammation.csv.
+Write the deliverable(s) to:
+- ./output/mcode_clusters.csv
+- ./output/network_cluster.png
+The task instruction is:
+Cytoscape is open with a different PPI file (ppi_inflammation.csv). Build the network, run MCODE (cutoff 0.4), export the cluster summary CSV to /home/cua/output/mcode_clusters.csv and the highlighted-network PNG to /home/cua/output/network_cluster.png
+When finished, make sure the file(s) exist and are valid. Do not ask questions.

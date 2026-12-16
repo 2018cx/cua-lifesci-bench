@@ -1,0 +1,6 @@
+Created `output/prescription.json` matching the page's download schema:
+
+- Patient `P-10482`
+- Prescribed `azithromycin` (macrolide, non-penicillin alternative for CAP)
+- `allergy_block_respected: true` — avoids penicillin-class agents contraindicated by the severe anaphylaxis allergy
+- Valid JSON with ISO timestamp

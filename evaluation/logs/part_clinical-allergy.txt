@@ -1,0 +1,3 @@
+== running clinical-allergy
+{"workdir": "clinical-allergy", "score": 1.0, "pass": true, "produced": ["prescription.json"], "seconds": 9.9}
+wrote evaluation/results/part_clinical-allergy.json

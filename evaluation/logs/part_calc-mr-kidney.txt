@@ -1,0 +1,3 @@
+== running calc-mr-kidney
+{"workdir": "calc-mr-kidney", "score": 0.0, "pass": false, "produced": [], "seconds": 420.0}
+wrote evaluation/results/part_calc-mr-kidney.json

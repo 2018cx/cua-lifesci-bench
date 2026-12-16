@@ -1,0 +1,3 @@
+== running cytoscape-inflammation
+{"workdir": "cytoscape-inflammation", "score": 1.0, "pass": true, "produced": ["mcode_clusters.csv", "network_cluster.png"], "seconds": 472.9}
+wrote evaluation/results/part2_cytoscape-inflammation.json

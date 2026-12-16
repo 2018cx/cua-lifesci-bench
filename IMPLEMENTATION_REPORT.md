@@ -44,3 +44,24 @@ WindowsAgentArena 与其余 P1 仓本地 refs 已存在，未重复克隆。awes
 - cua-bench-rl 的 torch dataloader 与 Tinker GRPO trainer 属可选重型依赖，仅做边界
   smoke，未实际训练。
 - 磁盘曾 100% 占用，期间出现一次 uv 并发写 venv 的竞态（后台任务最终成功），后续安装串行。
+
+
+## 6. GitHub 发布（2026-12-16）
+
+- 公开仓库：https://github.com/scalingx666-ai/cua-lifesci-bench （public，main 分支）。
+- 首次提交含 49 个文件（不含 .venv），随后追加论文与评估产物。
+
+## 7. 论文（LaTeX -> PDF）
+
+- 源文件 docs/paper/main.tex（article, 双栏 A4, hyperref），tectonic 0.17 编译；输出 docs/paper/main.pdf，5 页。
+- 内容：摘要、引言、相关工作、benchmark 设计（20 题组合、ScienceBoard->cua-bench 适配器、五维安全 rubric 负分公式、抗刷分协议、RL 接口）、实现与 53 项测试、artifact-mode 评估与结果表、局限与路线图。
+- 62 个离线测试在论文完成后保持通过；评测结果已写入摘要/结果小节/Table 3。
+
+## 8. Artifact-mode 评估（codex CLI + deepseek-v4-1-flash-1214-261214）
+
+- 模型通过火山 Ark 的 OpenAI-compatible Responses 端点接入 codex CLI 0.175（临时 CODEX_HOME，key 仅经环境变量注入，不落盘）。
+- 协议：artifact-mode（无 GUI），7 个原生任务变体，1 次尝试，900s 上限；各任务自带 checker 判定。
+- 结果：**7/7 通过（mean score 1.00）**；ImageJ A/B 75.4s/42.6s，临床抗过敏 9.9s，Cytoscape 两个 432.8s/472.9s，Calc 两个 473.1s/516.6s。若 180s 预算则仅 3/7（4 个复杂任务超时）。
+- 局限：artifact-mode 允许 shell/Python，绕过了 GUI 视觉定位与点击，不是 CUA 分数；5 个 ChimeraX 任务因 checker 读应用状态未纳入。
+- 产物：evaluation/run_codex_eval.py、evaluation/summarize.py、evaluation/results/summary.{json,md}、evaluation/logs/。
+

@@ -1,0 +1,6 @@
+Completed and validated both deliverables:
+
+- `output/mcode_clusters.csv` — top MCODE cluster: 7 nodes, 17 edges, score 5.667 (cutoff 0.4).
+- `output/network_cluster.png` — 1600×1000 highlighted network visualization with node size mapped to degree.
+
+The benchmark checker passes both artifacts with score `[1.0]`.
