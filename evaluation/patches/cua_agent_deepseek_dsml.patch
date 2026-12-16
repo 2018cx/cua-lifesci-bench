@@ -1,0 +1,125 @@
+diff --git a/libs/python/agent/cua_agent/loops/generic_vlm.py b/libs/python/agent/cua_agent/loops/generic_vlm.py
+index 0fb1afcb35..893557499f 100644
+--- a/libs/python/agent/cua_agent/loops/generic_vlm.py
++++ b/libs/python/agent/cua_agent/loops/generic_vlm.py
+@@ -129,17 +129,109 @@ def _build_nous_system(functions: List[Dict[str, Any]]) -> Optional[Dict[str, An
+     return {"role": "system", "content": content}
+ 
+ 
++def _parse_dsml_tool_call(text: str) -> Optional[Dict[str, Any]]:
++    """Parse a DeepSeek DSML tool call into the {"name","arguments"} shape.
++
++    Example:
++        <｜｜DSML｜｜ calls>
++        <｜｜DSML｜｜ invoke name="computer">
++        <｜｜DSML｜｜ parameter name="action" string="true">screenshot</｜｜DSML｜｜ parameter>
++        </｜｜DSML｜｜ invoke>
++        </｜｜DSML｜｜ calls>
++    """
++    if "DSML" not in text:
++        return None
++    invoke = re.search(
++        r'<｜｜DSML｜｜\s*invoke\s+name="([^"]+)"[^>]*>(.*?)</｜｜DSML｜｜\s*invoke>',
++        text,
++        re.S,
++    )
++    if not invoke:
++        return None
++    name = invoke.group(1)
++    params: Dict[str, Any] = {}
++    for pm in re.finditer(
++        r'<｜｜DSML｜｜\s*parameter\s+name="([^"]+)"([^>]*)>(.*?)</｜｜DSML｜｜\s*parameter>',
++        invoke.group(2),
++        re.S,
++    ):
++        pname, attrs, raw = pm.group(1), pm.group(2), pm.group(3)
++        if 'string="true"' in attrs:
++            params[pname] = raw
++        else:
++            try:
++                params[pname] = json.loads(raw)
++            except Exception:
++                params[pname] = raw.strip()
++    return {"name": name, "arguments": params}
++
++
+ def _parse_tool_call_from_text(text: str) -> Optional[Dict[str, Any]]:
+     """Extract JSON object within <tool_call>...</tool_call> from model text."""
+     m = re.search(r"<tool_call>\s*(\{[\s\S]*?\})\s*</tool_call>", text)
+     if not m:
+-        return None
++        return _parse_dsml_tool_call(text)
+     try:
+         return json.loads(m.group(1))
+     except Exception:
+         return None
+ 
+ 
++def _convert_tool_args_to_action(args: Dict[str, Any]) -> Dict[str, Any]:
++    """Map Qwen3-VL-style computer args (action=left_click + coordinate) to the
++    cua-agent computer handler schema (click x/y, type text, keypress keys...)."""
++    if not isinstance(args, dict):
++        return args
++    a = str(args.get("action", "")).lower()
++    coord = args.get("coordinate")
++    x = y = None
++    if isinstance(coord, (list, tuple)) and len(coord) >= 2:
++        try:
++            x, y = int(round(float(coord[0]))), int(round(float(coord[1])))
++        except Exception:
++            x = y = None
++    if a in ("left_click",):
++        return {"action": "click", "x": x, "y": y} if x is not None else args
++    if a in ("right_click", "middle_click"):
++        return {"action": "click", "x": x, "y": y, "button": "right" if a == "right_click" else "middle"}
++    if a in ("double_click", "triple_click"):
++        return {"action": "double_click", "x": x, "y": y}
++    if a == "mouse_move":
++        return {"action": "move", "x": x, "y": y}
++    if a == "key":
++        keys = args.get("keys")
++        if isinstance(keys, str):
++            try:
++                keys = json.loads(keys)
++            except Exception:
++                keys = [keys]
++        return {"action": "keypress", "keys": keys if isinstance(keys, list) else [str(keys)]}
++    if a == "type":
++        return {"action": "type", "text": str(args.get("text", ""))}
++    if a in ("scroll", "hscroll"):
++        pixels = args.get("pixels", args.get("scroll_y", 0)) or 0
++        try:
++            pv = int(round(float(pixels)))
++        except Exception:
++            pv = 0
++        return {
++            "action": "scroll",
++            "x": x or 0,
++            "y": y or 0,
++            "scroll_x": pv if a == "hscroll" else 0,
++            "scroll_y": pv if a == "scroll" else 0,
++        }
++    if a == "wait":
++        try:
++            ms = int(round(float(args.get("time", 1.0)) * 1000))
++        except Exception:
++            ms = 1000
++        return {"action": "wait", "ms": ms}
++    if a == "screenshot":
++        return {"action": "screenshot"}
++    return args
++
++
+ async def _unnormalize_coordinate(args: Dict[str, Any], dims: Tuple[int, int]) -> Dict[str, Any]:
+     """Coordinates appear in 0..1000 space, scale to actual screen size using dims if provided."""
+     coord = args.get("coordinate")
+@@ -438,6 +530,9 @@ class GenericVlmConfig(AsyncAgentConfig):
+                     "No screenshots found to derive dimensions for coordinate unnormalization."
+                 )
+             args = await _unnormalize_coordinate(raw_args, (last_rw, last_rh))
++            if not isinstance(args, dict):
++                args = raw_args
++            args = _convert_tool_args_to_action(args)
+ 
+             # Build an OpenAI-style tool call so we can reuse the converter
+             fake_cm = {

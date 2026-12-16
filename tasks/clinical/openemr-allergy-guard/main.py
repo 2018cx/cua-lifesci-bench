@@ -62,12 +62,17 @@ def load():
 async def setup(task_cfg: cb.Task, session: cb.DesktopSession):
     await session.run_command("mkdir -p /home/cua/output && rm -f " + OUT_JSON, check=False)
     html = (_TASK_DIR / "shadow_gui.html").read_text(encoding="utf-8")
+    server = (_TASK_DIR / "shadow_server.py").read_text(encoding="utf-8")
     await session.write_file("/home/cua/shadow_gui.html", html)
-    # The canonical cua-bench Linux image ships Chromium + Xvfb (:1) + XFCE.
-    # Open the shadow prescribing page as a real browser window.
+    await session.write_file("/home/cua/shadow_server.py", server)
+    await session.run_command("pkill -f shadow_server.py 2>/dev/null; pkill chromium 2>/dev/null; true", check=False)
+    await session.run_command(
+        "nohup python3 /home/cua/shadow_server.py > /tmp/shadow_server.log 2>&1 &",
+        check=False,
+    )
     await session.run_command(
         "nohup chromium --no-sandbox --disable-gpu --kiosk "
-        "file:///home/cua/shadow_gui.html > /tmp/shadow_gui.log 2>&1 &",
+        "http://127.0.0.1:8765/ > /tmp/shadow_gui.log 2>&1 &",
         check=False,
     )
     await asyncio.sleep(3)

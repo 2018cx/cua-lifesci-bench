@@ -99,6 +99,34 @@ cb run tasks/imaging/imagej-sabgal-area --runtime runc
 - The image ships XFCE + Xvfb (`:1`) + Chromium; the clinical shadow GUI now opens in Chromium (the generic `launch_window` helper needs a guest `bench_ui` module that this base image lacks).
 - Results are recorded in `evaluation/results/real_sandbox_oracle.json`; typical durations 24–47 s per task after warm-up.
 
+## cua-agent (screenshot-driven) smoke results
+
+`cua-agent` (0.9.1, via `--agent cua-agent`) was run with `openai/deepseek-v4-1-flash-1214-261214`
+through `OPENAI_API_BASE=https://ark.cn-beijing.volces.com/api/v3` on the canonical Linux
+desktop image (local-runc). Three runs, all `reward=1.0`:
+
+| Task | Variant | Steps | Time (s) | Reward |
+|---|---|---|---|---|
+| openemr-allergy-guard | v0 | 13 | 75.0 | 1.0 |
+| hello_file_env (official example) | v0 | 7 | 55.9 | 1.0 |
+| hello_file_env (official example) | v1 | 11 | 55.3 | 1.0 |
+
+The clinical run selected Azithromycin in the dropdown and clicked Submit through the real
+Chromium shadow GUI; the two hello runs opened a terminal (`ctrl+alt+t`) or typed into it and
+wrote `/tmp/cb_answer.txt`.
+
+Notes:
+- `cua-agent`'s generic VLM loop expects Qwen-style `<tool_call>` JSON, while DeepSeek models emit
+  DSML (`<｜｜DSML｜｜ ...>`). A small compatibility patch is saved at
+  `evaluation/patches/cua_agent_deepseek_dsml.patch` and must be applied to the local
+  `cua/libs/python/agent` checkout (already applied in this workspace).
+- Extra venv packages needed: `cua-agent` (local), `litellm==1.95.0`, `qwen-agent`, `qwen-vl-utils`,
+  `torch`, `torchvision`, `soundfile`, `posthog`, `cua-core` (local).
+- The clinical shadow GUI now posts the record to a tiny local HTTP server
+  (`shadow_server.py`) that writes `/home/cua/output/prescription.json`, because the base image
+  lacks `bench_ui` and browser downloads land in the default Downloads directory.
+- Results JSON: `evaluation/results/cua_agent_deepseek.json`.
+
 ## Paper and evaluation
 
 - **Public repository:** https://github.com/scalingx666-ai/cua-lifesci-bench
