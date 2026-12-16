@@ -15,6 +15,36 @@ All ten tasks are strictly screened, multi-method biology/chemistry tasks ground
 |9|`vina-redock-1acj-plip`|AutoDock Vina + PLIP + 1ACJ|Tacrine redocking (Vina seed42), CalcRMS 3.422 Å, PLIP docked interactions; JSON/complex/ODS/ODT/PyMOL|1.0 (`b2bc36f1`, 25s)|
 |10|`mcs-virtual-screening-herg`|beyond-the-score MCS_analysis.py|hERG Butina clustering + MCS similarity + Youden threshold + ranking metrics; JSON, score CSVs, ODS/ODT|1.0 (`e42a7f6b`, 18.8s)|
 
-Image: `localhost:5000/lifesci-gui:1.4` = GUI scientific stack (PyMOL, ImageJ, IGV, GIMP, LibreOffice, UGENE) + pinned Python (`rdkit==2026.9.3`, `plip==3.0.1`, `openbabel`, `autodock-vina 1.2.5`, `scikit-learn==1.6.1`, `scikit-image==0.26.0`, `lifelines==0.30.3`, `wfdb==6.3.0`, `biopython==1.88`).
+Default image: `localhost:5000/lifesci-gui:1.4` = GUI scientific stack (PyMOL, ImageJ, IGV, GIMP, LibreOffice, UGENE) + pinned Python (`rdkit==2026.9.3`, `plip==3.0.1`, `openbabel`, `autodock-vina 1.2.5`, `scikit-learn==1.6.1`, `scikit-image==0.26.0`, `lifelines==0.30.3`, `wfdb==6.3.0`, `biopython==1.88`).
 
 Run: `.venv/bin/pytest -q tasks/paper-bio && .venv/bin/cb run tasks/paper-bio/<slug> --runtime runc`.
+
+## Using a registry you control
+
+Set `LIFESCI_DESKTOP_IMAGE` in the **host shell that invokes `cb`**. It must
+name an image resolvable by the machine running the container runtime, not by
+the guest desktop. A registry you already operate or have access to is
+sufficient; the project does not publish a public image at the example address.
+
+Build the existing Dockerfile from the repository root and push to a registry
+you are authorized to write to (replace the example with your own):
+
+```sh
+IMAGE=registry.example.org/team/lifesci-gui:1.4
+docker build -t "$IMAGE" images/lifesci-gui
+docker push "$IMAGE"
+export LIFESCI_DESKTOP_IMAGE="$IMAGE"
+```
+
+Build for the architecture of your runner. For repeatable runs, replace the
+tag with the image's immutable `@sha256:…` digest after publishing it. Make
+sure the runner has pull access; authenticate its runtime to private
+registries separately. Check what the task resolves without starting a
+desktop:
+
+```sh
+.venv/bin/cb run tasks/paper-bio/<slug> --runtime runc --dry-run
+```
+
+Unset the variable to use the existing local-registry default. This setting
+does not change task instructions, scoring, or the image contents.
