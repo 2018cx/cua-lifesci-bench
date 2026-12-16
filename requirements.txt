@@ -1,0 +1,20 @@
+# Runtime dependencies for the bench venv (Python 3.13)
+# cua-bench and cua-bench-rl are installed editable from the local cua monorepo:
+#   uv pip install --no-deps -e ../cua/libs/cua-bench
+#   uv pip install --no-deps -e ../cua/libs/cua-bench-rl
+python-dotenv
+rich
+aiohttp
+jinja2
+html5lib
+beautifulsoup4
+pillow
+datasets>=3.0.0
+tqdm
+requests
+fastapi
+uvicorn
+pydantic
+numpy
+pytest
+pytest-asyncio

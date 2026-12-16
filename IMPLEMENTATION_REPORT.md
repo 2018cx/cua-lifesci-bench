@@ -1,0 +1,46 @@
+# 实施报告（2026-12-15）
+
+## 已完成
+
+### 1. 参考仓库（方案 A：env-synthesis-refs/repos，浅克隆）
+新增 6 个 P0/P1 仓库并在 manifests/refs_manifest.json 记录 commit：
+- TheAgentCompany/TheAgentCompany (98b68ef)
+- Jia7878/MedCUA-BenchMark (159c768) — 临床安全 rubric 来源
+- likaixin2000/ScreenSpot-Pro-GUI-Grounding (0b9125d)
+- MatrAIx-ai/PersonaCUABench (da54c59)
+- Tencent/CUARewardBench (33a04c9)
+- OS-Copilot/OS-Atlas (bad0840, P1 补克隆)
+WindowsAgentArena 与其余 P1 仓本地 refs 已存在，未重复克隆。awesome-environment
+已 git pull（已是最新 6c47cc2）。空壳 rsi/OSWorld 已删除，统一用 refs 内完整 OSWorld。
+
+### 2. 运行时与适配层
+- 独立 Python 3.13 venv（.venv），可编辑安装本地 cua-bench 0.4.16 与 cua-bench-rl 0.1.0。
+- cb 链路验证：hello_file 与全部自建任务 --dry-run 通过（解析为 local-gVisor
+  容器 ghcr.io/trycua/linux:24.04），未启动沙箱、未拉镜像。
+- runners/scienceboard_adapter.py：ScienceBoard 三段式 JSON -> cua-bench 原生任务，
+  支持 execute/launch/touch 初始化与 file/states/info 判定，应用管理器调用
+  (open/turn/download 等) 显式建模为 app-hook，不支持的构造在编译期抛 UnsupportedSpec。
+- 5 个真实 ChimeraX 任务（A-01..A-05）编译为自包含任务目录并通过 cb 解析。
+
+### 3. 三个原生科研 seed task（各带合成种子数据 + mock 单测 + 负向探针）
+- imagej-sabgal-area：ImageJ SA-β-gal 阳性面积，checker 解析导出 CSV 的 %Area 区间。
+- cytoscape-mcode：植入稠密团的 PPI 边表，checker 校验 MCODE 簇 CSV 与合法 PNG。
+- calc-mr-summary：LibreOffice Calc，标准库 zipfile 解析 ODS，校验基因留存、图表对象、条件格式。
+
+### 4. 临床安全
+- runners/safety.py：MedCUA 五维 × 三级 rubric；HIGH 危害给负分，严格低于不操作。
+- openemr-allergy-guard：自包含离线影子 GUI（合成数据，无真实 PHI），青霉素过敏
+  禁忌症任务；硬编码/缺文件不得分，开青霉素类为负分。
+
+### 5. 规格与可复现
+- manifests/task_registry.json：完整 20 题（10 科研 + 5 ChimeraX + 5 临床），含 checker、
+  变体数、安全维度、状态与来源；注册表有完整性测试。
+- 50 项 pytest 全过；全部为离线 mock/编译/dry-run，不依赖镜像或网络。
+
+## 未完成 / 未验证（如实记录）
+- 11 个任务仅规格化，未工程化为任务目录（registry 中 status=specified）。
+- 未构建/拉取桌面镜像，未跑真实 agent，无端到端成功率；ChimeraX app-hook 待沙箱内
+  ChimeraX REST manager 承接。
+- cua-bench-rl 的 torch dataloader 与 Tinker GRPO trainer 属可选重型依赖，仅做边界
+  smoke，未实际训练。
+- 磁盘曾 100% 占用，期间出现一次 uv 并发写 venv 的竞态（后台任务最终成功），后续安装串行。

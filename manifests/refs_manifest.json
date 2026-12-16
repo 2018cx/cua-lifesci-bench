@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-15T23:30:00+08:00",
+  "convention": "env-synthesis-refs owner__repo, shallow --depth 1 --single-branch",
+  "p0_new_clones": [
+    {
+      "slug": "TheAgentCompany/TheAgentCompany",
+      "dir": "TheAgentCompany__TheAgentCompany",
+      "commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+      "size": "17M",
+      "role": "long-horizon multi-role enterprise task structure"
+    },
+    {
+      "slug": "Jia7878/MedCUA-BenchMark",
+      "dir": "Jia7878__MedCUA-BenchMark",
+      "commit": "159c7681cbc84d446ceafa8046bd498036809b70",
+      "size": "2.6M",
+      "role": "clinical template: OpenEMR/OHIF, dual-granularity goals, 5-dim safety"
+    },
+    {
+      "slug": "likaixin2000/ScreenSpot-Pro-GUI-Grounding",
+      "dir": "likaixin2000__ScreenSpot-Pro-GUI-Grounding",
+      "commit": "0b9125d150399a8ba408731d6c671fa40b0b2941",
+      "size": "4.9M",
+      "role": "perception grounding on professional software"
+    },
+    {
+      "slug": "MatrAIx-ai/PersonaCUABench",
+      "dir": "MatrAIx-ai__PersonaCUABench",
+      "commit": "da54c5957ad5447c0fd283e4650dd43779d81fe7",
+      "size": "3.7M",
+      "role": "instruction paraphrase robustness"
+    },
+    {
+      "slug": "Tencent/CUARewardBench",
+      "dir": "Tencent__CUARewardBench",
+      "commit": "33a04c96b86cea643f9d396e4879f778717fb923",
+      "size": "1.4M",
+      "role": "outcome/process reward model eval"
+    }
+  ],
+  "p0_preexisting": [
+    {
+      "slug": "microsoft/WindowsAgentArena",
+      "dir": "microsoft__WindowsAgentArena",
+      "commit": "eb220c4dcf64babefc1bfc287edda91ab04132ed",
+      "size": "11M"
+    }
+  ],
+  "p1": {
+    "preexisting": [
+      "OpenHands/critic-rubrics",
+      "PrimeIntellect-ai/verifiers",
+      "huggingface/Repo2RLEnv",
+      "browser-use/rl-env-use",
+      "inclusionAI/AEnvironment",
+      "alibaba/OpenSandbox",
+      "agent-infra/sandbox",
+      "xlang-ai/CUA-Gym-Hub"
+    ],
+    "newly_cloned": [
+      "OS-Copilot/OS-Atlas"
+    ]
+  },
+  "local_core_refs_not_cloned": {
+    "scienceboard": "env-synthesis-refs/repos/OS-Copilot__ScienceBoard",
+    "osworld": "env-synthesis-refs/repos/xlang-ai__OSWorld (empty shell rsi/OSWorld removed)",
+    "cua_monorepo": "rsi/cua (libs/cua-bench, cua-bench-rl, cua-bench-s1)",
+    "awesome_environment": "rsi/awesome-environment (pulled, already up to date 6c47cc2)"
+  }
+}
