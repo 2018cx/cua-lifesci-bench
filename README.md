@@ -58,7 +58,7 @@ manifests/
 
 ```
 python3 -m venv-style: use the committed .venv (Python 3.13)
-.venv/bin/pytest            # 50+ tests, all checker logic with mock sessions
+.venv/bin/pytest            # 60 tests, all checker logic with mock sessions
 .venv/bin/cb run <task> --dry-run   # resolves image/variant without starting a sandbox
 ```
 
@@ -72,12 +72,32 @@ safety rubric (incl. negative reward), registry integrity (20 unique IDs,
 - **9 of 20 tasks are runnable** (5 ChimeraX + 3 research + 1 clinical); the
   other 11 are fully specified in `task_registry.json` with checker designs but
   not yet engineered into task directories.
-- Tasks are validated by unit tests and `cb --dry-run`, not by a live agent
-  run: no desktop image was provisioned, so end-to-end agent scores are not yet
-  measured. The ChimeraX app-manager hooks are emitted as documented setup hooks
-  awaiting the in-sandbox ChimeraX REST manager.
+- **Real sandbox oracle runs pass** for the four native tasks on the canonical
+  Linux desktop image (`ghcr.io/trycua/linux:24.04`, arm64, XFCE + Xvfb +
+  Chromium, runc runtime): ImageJ 34.3s, Cytoscape 31.0s, Calc 23.9s, clinical
+  allergy guard 47.0s, all reward 1.0. Screenshot-driven agent scoring is still
+  unmeasured, and the ChimeraX app-manager hooks await the in-sandbox ChimeraX
+  REST manager.
+- **Pilot task** `tasks/binding_site_chimerax` (6LU7 N3 pocket extraction, 3
+  variants, 7 tests) is implemented and dry-runs as a `vm` task; its declared
+  image `ghcr.io/lifesci-bench/chimerax:1.8` is not built yet, so its oracle
+  has not run in live ChimeraX.
 - `cua-bench-rl` workers import cleanly; the torch dataloader and Tinker GRPO
   trainer are optional extras verified only by an explicit boundary test.
+
+## Real sandbox runs
+
+After the offline checks, the canonical Linux desktop image was pulled via the
+cua daemon and real oracle runs were done with cua-bench 0.4.16:
+
+```bash
+cua daemon start
+cb run tasks/imaging/imagej-sabgal-area --runtime runc
+```
+
+- `--runtime runc` is required on this Mac (Docker Desktop has no gVisor `runsc` registered).
+- The image ships XFCE + Xvfb (`:1`) + Chromium; the clinical shadow GUI now opens in Chromium (the generic `launch_window` helper needs a guest `bench_ui` module that this base image lacks).
+- Results are recorded in `evaluation/results/real_sandbox_oracle.json`; typical durations 24–47 s per task after warm-up.
 
 ## Paper and evaluation
 

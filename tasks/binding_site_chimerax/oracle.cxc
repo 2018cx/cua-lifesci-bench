@@ -1,0 +1,7 @@
+# ChimeraX batch script for the default binding_site_chimerax variant
+# (6LU7, chain A protein, N3 inhibitor represented by chain C, cutoff 5.0 A).
+# solve_task() in main.py generates the same script with the variant's cutoff.
+open /home/cua/data/6LU7.pdb
+select protein & /A & /C :<5.0
+save /home/cua/out/binding_site.pdb sel
+exit

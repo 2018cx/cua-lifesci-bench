@@ -234,7 +234,7 @@ _SPEC_PATH = Path(__file__).resolve().parent / "task.spec.json"
 _COMPILED = compile_spec(load_spec(_SPEC_PATH))
 
 
-@cb.tasks_config(split="test")
+@cb.tasks_config(split="train")
 def load():
     return [
         cb.Task(
@@ -248,12 +248,12 @@ def load():
     ]
 
 
-@cb.setup_task(split="test")
+@cb.setup_task(split="train")
 async def setup(task_cfg, session: cb.DesktopSession):
     await session.run_command(_COMPILED.shell_setup_script(), check=False)
 
 
-@cb.evaluate_task(split="test")
+@cb.evaluate_task(split="train")
 async def evaluate(task_cfg, session: cb.DesktopSession) -> list[float]:
     return await execute_evaluate(_COMPILED, session)
 '''

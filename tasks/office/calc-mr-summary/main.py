@@ -48,7 +48,7 @@ TASK_VARIANTS = [
 ]
 
 
-@cb.tasks_config(split="test")
+@cb.tasks_config(split="train")
 def load():
     return [
         cb.Task(
@@ -63,7 +63,7 @@ def load():
     ]
 
 
-@cb.setup_task(split="test")
+@cb.setup_task(split="train")
 async def setup(task_cfg: cb.Task, session: cb.DesktopSession):
     await session.run_command("mkdir -p /home/cua/output /home/cua/input", check=False)
     await session.run_command("rm -f " + OUT_ODS, check=False)
@@ -73,7 +73,38 @@ async def setup(task_cfg: cb.Task, session: cb.DesktopSession):
     await session.run_command("echo ready > /home/cua/input/READY", check=False)
 
 
-@cb.evaluate_task(split="test")
+def _oracle_ods(genes: list[str]) -> bytes:
+    import io
+    import zipfile
+
+    rows = "".join(
+        f"<table:table-row><table:table-cell><text:p>{g}</text:p></table:table-cell></table:table-row>" for g in genes
+    )
+    content = (
+        '<?xml version="1.0"?><office:document-content '
+        'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
+        'xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" '
+        'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0">'
+        '<office:body><office:spreadsheet><table:table>'
+        '<table:condition-source table:condition="of:cell-is()"/>'
+        f"{rows}</table:table></office:spreadsheet></office:body></office:document-content>"
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("mimetype", "application/vnd.oasis.opendocument.spreadsheet")
+        zf.writestr("content.xml", content)
+        zf.writestr("Object 1/content.xml", "<chart/>")
+    return buf.getvalue()
+
+
+@cb.solve_task(split="train")
+async def solve(task_cfg: cb.Task, session: cb.DesktopSession):
+    """Oracle: build a valid ODS archive with genes, chart object and condition."""
+    await session.run_command("mkdir -p /home/cua/output", check=False)
+    await session.write_bytes(OUT_ODS, _oracle_ods(task_cfg.metadata["genes"]))
+
+
+@cb.evaluate_task(split="train")
 async def evaluate(task_cfg: cb.Task, session: cb.DesktopSession) -> list[float]:
     if not await session.file_exists(OUT_ODS):
         return [0.0]

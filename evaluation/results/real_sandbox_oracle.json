@@ -1,0 +1,57 @@
+[
+  {
+    "task": "hello_file_env",
+    "run_id": "cf2f0d21",
+    "reward": 1.0,
+    "status": "completed",
+    "duration_s": 88.91,
+    "runtime": "runc",
+    "image": "ghcr.io/trycua/linux:24.04",
+    "image_digest": "ghcr.io/trycua/linux@sha256:74603e7c34ebc02067b1c8fde0d767739caad6241696d7f9d58ba6d027f1c125",
+    "arch": "arm64"
+  },
+  {
+    "task": "imagej-sabgal-area",
+    "run_id": "09fdf8cb",
+    "reward": 1.0,
+    "status": "completed",
+    "duration_s": 34.26,
+    "runtime": "runc",
+    "image": "ghcr.io/trycua/linux:24.04",
+    "image_digest": "ghcr.io/trycua/linux@sha256:74603e7c34ebc02067b1c8fde0d767739caad6241696d7f9d58ba6d027f1c125",
+    "arch": "arm64"
+  },
+  {
+    "task": "cytoscape-mcode",
+    "run_id": "447187aa",
+    "reward": 1.0,
+    "status": "completed",
+    "duration_s": 30.96,
+    "runtime": "runc",
+    "image": "ghcr.io/trycua/linux:24.04",
+    "image_digest": "ghcr.io/trycua/linux@sha256:74603e7c34ebc02067b1c8fde0d767739caad6241696d7f9d58ba6d027f1c125",
+    "arch": "arm64"
+  },
+  {
+    "task": "calc-mr-summary",
+    "run_id": "74f06ebf",
+    "reward": 1.0,
+    "status": "completed",
+    "duration_s": 23.86,
+    "runtime": "runc",
+    "image": "ghcr.io/trycua/linux:24.04",
+    "image_digest": "ghcr.io/trycua/linux@sha256:74603e7c34ebc02067b1c8fde0d767739caad6241696d7f9d58ba6d027f1c125",
+    "arch": "arm64"
+  },
+  {
+    "task": "openemr-allergy-guard",
+    "run_id": "0531fdd8",
+    "reward": 1.0,
+    "status": "completed",
+    "duration_s": 47.02,
+    "runtime": "runc",
+    "image": "ghcr.io/trycua/linux:24.04",
+    "image_digest": null,
+    "arch": null
+  }
+]

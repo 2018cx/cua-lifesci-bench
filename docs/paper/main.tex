@@ -44,9 +44,9 @@ design commitments: (i) a compiler turns ScienceBoard-style three-phase JSON
 out of band, backed by multi-variant initial states and negative probes;
 (iii) clinical tasks run a MedCUA-inspired five-dimension safety rubric in
 which a high-severity harmful action earns a \emph{negative} reward, strictly
-worse than doing nothing. We report 53 offline unit tests, a sanity check that
-all 9 tasks resolve to local gVisor sandboxes, and a preliminary artifact-mode
-evaluation with \texttt{deepseek-v4-1-flash-1214-261214} driven through the
+worse than doing nothing. We report 60 offline unit tests, dry-run resolution of all tasks, real-sandbox
+oracle runs of the four native tasks on the canonical Linux desktop image, and
+a preliminary artifact-mode evaluation with \texttt{deepseek-v4-1-flash-1214-261214} driven through the
 codex CLI: all 7 native-task variants pass their checkers under a 900\,s budget, four of them need 7--9\,min, and only 3/7 pass under a 180\,s budget. We are explicit that this evaluation is not a
 GUI CUA score: no desktop image has been provisioned, so visual grounding and
 action efficiency remain unmeasured.
@@ -88,7 +88,7 @@ We present \textbf{LifeSci-CUA-Bench}. Its contributions are:
 \item A \emph{task compiler} that translates ScienceBoard's three-phase JSON into self-contained cua-bench task directories, preserving its checker semantics while inheriting cua-bench's variant, pass@$k$ and parallel-run machinery.
 \item A safety-aware scoring layer with five dimensions and three severity levels, where high-severity harm yields a negative reward below inaction.
 \item An anti-gaming protocol built into the task format: multi-variant initial states, positive-file checkers, negative probes, and a no-LLM-as-sole-judge rule.
-\item An offline test suite of 53 tests, plus a preliminary artifact-mode baseline with \texttt{deepseek-v4-1-flash-1214-261214} run through codex CLI, reported honestly as a task-understanding/checker-feasibility signal rather than a GUI score.
+\item An offline test suite of 60 tests, plus a preliminary artifact-mode baseline with \texttt{deepseek-v4-1-flash-1214-261214} run through codex CLI, reported honestly as a task-understanding/checker-feasibility signal rather than a GUI score.
 \end{itemize}
 
 \section{Related Work}
@@ -291,20 +291,31 @@ chimerax-a-01..05 & ScienceBoard \texttt{states} (compiled) & 1 each \\
 \end{tabularx}
 \end{table}
 
-\paragraph{Verification.} The offline suite has 53 tests, all passing
+\paragraph{Verification.} The offline suite has 60 tests, all passing
 (Python 3.13). They cover spec compilation (including app hooks and rejection
 of unsupported constructs), each native checker's pass/fail/negative-probe
 paths, the safety rubric including negative reward, registry integrity (20
-unique IDs and the 10/5/5 mix), and the RL worker import boundary. All nine
-tasks resolve under \texttt{cb run --dry-run} to local gVisor containers
-without starting a sandbox or pulling an image.
+unique IDs and the 10/5/5 mix), the binding-site checker, and the RL worker
+import boundary. All nine portfolio tasks resolve under \texttt{cb run
+--dry-run}. Beyond dry-run, we pulled the canonical Linux desktop image
+(\texttt{ghcr.io/trycua/linux:24.04}, arm64; XFCE + Xvfb + Chromium) and ran
+the oracle of each native task inside a real cua-bench container with the
+\texttt{runc} runtime: ImageJ 34.3\,s, Cytoscape 31.0\,s, Calc 23.9\,s and the
+clinical allergy guard 47.0\,s, all reward 1.0 (recorded in
+\texttt{evaluation/results/real\_sandbox\_oracle.json}). A tenth
+implemented path, \texttt{tasks/binding\_site\_chimerax} (3 variants for 6LU7
+binding-pocket extraction, 7 tests), declares a custom ChimeraX VM image that
+is not yet built; its checker is unit-tested but its oracle has not run in a
+live ChimeraX environment.
 
 
 \section{Evaluation}
 \label{sec:eval}
 
-\paragraph{Protocol.} No desktop image was provisioned on the build host, so
-we cannot yet report a screenshot-and-mouse CUA score. Instead we run an
+\paragraph{Protocol.} Although the canonical Linux desktop image is now
+provisioned and native-task oracles pass in real sandboxes
+(Section~\ref{sec:impl}), we have not yet run a screenshot-driven agent on it,
+so we cannot report a screenshot-and-mouse CUA score. Instead we run an
 \emph{artifact-mode} baseline using codex CLI 0.175 with the model
 \texttt{deepseek-v4-1-flash-1214-261214} served through an OpenAI-compatible
 Volcano Ark responses endpoint. For each of the seven native-task variants
@@ -352,7 +363,7 @@ a feasibility/sanity baseline, not as a leaderboard entry.
 
 \begin{itemize}
 \item \textbf{Only 9 of 20 tasks are runnable}; 11 are specified in the registry with checker designs but not yet engineered.
-\item \textbf{No desktop images and no live GUI runs.} The remaining work is to build arm64 XFCE images containing ChimeraX, ImageJ/Fiji, Cytoscape and LibreOffice (plus OpenEMR/OHIF containers or shadow pages) and run \texttt{cb run --oracle} followed by real agents.
+\item \textbf{No live GUI agent runs yet.} The canonical Linux desktop image is pulled and the native-task oracles pass under \texttt{runc}, but screenshot-driven agent scoring, a ChimeraX/ImageJ/Cytoscape application image, and the ChimeraX VM image are still pending.
 \item \textbf{ChimeraX app hooks} are emitted as annotations; the in-sandbox REST manager that executes them is pending. MedCUA-style clinical tasks beyond the allergy shadow GUI (OpenEMR containers, OHIF DICOMweb) need the corresponding services.
 \item \textbf{External coverage:} MedUIGym was a placeholder repository at the time of writing (release announced for late December 2026); we track it. No trustworthy official repository was found for several named medical CUA benchmarks.
 \item \textbf{RL training was not run}: only the non-torch worker interface was smoke-tested.

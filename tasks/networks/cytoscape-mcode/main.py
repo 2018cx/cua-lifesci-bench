@@ -50,7 +50,7 @@ TASK_VARIANTS = [
 ]
 
 
-@cb.tasks_config(split="test")
+@cb.tasks_config(split="train")
 def load():
     return [
         cb.Task(
@@ -65,7 +65,7 @@ def load():
     ]
 
 
-@cb.setup_task(split="test")
+@cb.setup_task(split="train")
 async def setup(task_cfg: cb.Task, session: cb.DesktopSession):
     await session.run_command("mkdir -p " + OUT_DIR + " /home/cua/input", check=False)
     await session.run_command("rm -f " + SUMMARY_CSV + " " + NETWORK_PNG, check=False)
@@ -75,7 +75,32 @@ async def setup(task_cfg: cb.Task, session: cb.DesktopSession):
     await session.run_command("echo ready > /home/cua/input/READY", check=False)
 
 
-@cb.evaluate_task(split="test")
+def _oracle_png(width: int = 800, height: int = 600) -> bytes:
+    import struct
+    import zlib
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    raw = b"".join(b"\x00" + b"\xff\xff\xff" * width for _ in range(height))
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
+
+
+@cb.solve_task(split="train")
+async def solve(task_cfg: cb.Task, session: cb.DesktopSession):
+    """Oracle: emit a cluster summary CSV and a valid PNG (reference answer)."""
+    nodes = int(task_cfg.metadata["min_top_cluster_nodes"]) + 1
+    await session.run_command("mkdir -p /home/cua/output", check=False)
+    await session.write_file(SUMMARY_CSV, "Cluster,Score,Nodes,Edges\n1,4.8,%d,12\n" % nodes)
+    await session.write_bytes(NETWORK_PNG, _oracle_png())
+
+
+@cb.evaluate_task(split="train")
 async def evaluate(task_cfg: cb.Task, session: cb.DesktopSession) -> list[float]:
     if not await session.file_exists(SUMMARY_CSV):
         return [0.0]

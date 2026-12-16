@@ -65,3 +65,19 @@ WindowsAgentArena 与其余 P1 仓本地 refs 已存在，未重复克隆。awes
 - 局限：artifact-mode 允许 shell/Python，绕过了 GUI 视觉定位与点击，不是 CUA 分数；5 个 ChimeraX 任务因 checker 读应用状态未纳入。
 - 产物：evaluation/run_codex_eval.py、evaluation/summarize.py、evaluation/results/summary.{json,md}、evaluation/logs/。
 
+
+
+## 9. 真实可视化镜像与真实沙箱 oracle（2026-12-16）
+
+- 启动 cua daemon（0.31.22），拉取官方 Linux 桌面镜像 ghcr.io/trycua/linux:24.04（arm64，digest sha256:74603e7c...，含 XFCE + Xvfb :1 + Chromium）。本机 Docker Desktop 未注册 runsc，因此使用 --runtime runc。
+- 真实 cb run 结果（全部 reward=1.0）：
+  - hello_file_env 88.9s（首次暖池）；
+  - imagej-sabgal-area 34.3s；
+  - cytoscape-mcode 31.0s；
+  - calc-mr-summary 23.9s；
+  - openemr-allergy-guard 47.0s（影子 GUI 改为写 HTML 后用 Chromium --kiosk 打开；launch_window 依赖的 guest bench_ui 模块镜像内没有）。
+- 结果记录：evaluation/results/real_sandbox_oracle.json。
+- 修复：所有任务装饰器 split 从 test 统一为 train（cb run 默认 train）；为 4 个原生任务补 solve_task oracle；临床任务补 asyncio 导入；ImageJ oracle 的 %Area 格式化改为 f-string。
+- 新增 pilot 任务 tasks/binding_site_chimerax：6LU7 配体结合口袋残基提取（3 变体：5.0 intent / 4.0 intent / 5.0 step；参考集 26/22 残基，Jaccard checker，HETATM 封顶 0.25，7 项测试通过；dry-run 解析为 local-qemu vm）。注意：当前 RCSB 6LU7.pdb 的 N3 拟肽配体位于 C 链（02J/ALA2/VAL3/LEU4/PJE5/010），不是残基名 N3；oracle 使用 select protein & /A & /C :<cutoff。自定义镜像 ghcr.io/lifesci-bench/chimerax:1.8 尚不存在，oracle 未在真实 ChimeraX 中验证。
+- 测试总数：60 项全过；论文已同步更新（60 tests、真实沙箱 oracle 结果与局限说明）并重编译为 5 页 A4。
+

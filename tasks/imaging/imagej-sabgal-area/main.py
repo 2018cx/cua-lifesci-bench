@@ -48,7 +48,7 @@ TASK_VARIANTS = [
 ]
 
 
-@cb.tasks_config(split="test")
+@cb.tasks_config(split="train")
 def load():
     return [
         cb.Task(
@@ -63,7 +63,7 @@ def load():
     ]
 
 
-@cb.setup_task(split="test")
+@cb.setup_task(split="train")
 async def setup(task_cfg: cb.Task, session: cb.DesktopSession):
     await session.run_command("mkdir -p /home/cua/output /home/cua/input", check=False)
     await session.run_command("rm -f " + OUT_CSV, check=False)
@@ -77,7 +77,15 @@ async def setup(task_cfg: cb.Task, session: cb.DesktopSession):
     await session.run_command("echo ready > /home/cua/input/READY", check=False)
 
 
-@cb.evaluate_task(split="test")
+@cb.solve_task(split="train")
+async def solve(task_cfg: cb.Task, session: cb.DesktopSession):
+    """Oracle: write the expected ImageJ results CSV directly (reference answer)."""
+    pct = 15.0 if task_cfg.metadata["name"] == "fieldA" else 34.0
+    await session.run_command("mkdir -p /home/cua/output", check=False)
+    await session.write_file(OUT_CSV, f"Area,Mean,%Area\n262144,98.4,{pct:.1f}\n")
+
+
+@cb.evaluate_task(split="train")
 async def evaluate(task_cfg: cb.Task, session: cb.DesktopSession) -> list[float]:
     if not await session.file_exists(OUT_CSV):
         return [0.0]
