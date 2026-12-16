@@ -20,4 +20,5 @@ RUN python3 -m pip install --no-cache-dir --break-system-packages --ignore-insta
       -i https://pypi.tuna.tsinghua.edu.cn/simple \
       numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 scikit-learn==1.6.1 \
       matplotlib==3.10.3 pillow==11.2.1 wfdb==6.3.0 biopython==1.88 \
- && python3 -c "import numpy, pandas, scipy, sklearn, matplotlib, PIL, wfdb, Bio; print('sci-stack-ok', wfdb.__version__, Bio.__version__)"
+      scikit-image==0.26.0 lifelines==0.30.3 \
+ && python3 -c "import numpy, pandas, scipy, sklearn, matplotlib, PIL, wfdb, Bio, skimage, lifelines; print('sci-stack-ok', wfdb.__version__, Bio.__version__, skimage.__version__, lifelines.__version__)"

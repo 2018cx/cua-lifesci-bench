@@ -1,0 +1,12 @@
+{
+  "n_objects": 40,
+  "mean_area": 1813.62,
+  "median_area": 2211.0,
+  "total_area": 72545.0,
+  "min_area": 203.0,
+  "max_area": 3277.0,
+  "mean_circularity": 0.765,
+  "n_small": 16,
+  "n_medium": 21,
+  "n_large": 3
+}

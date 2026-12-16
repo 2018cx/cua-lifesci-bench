@@ -127,54 +127,33 @@ Notes:
   lacks `bench_ui` and browser downloads land in the default Downloads directory.
 - Results JSON: `evaluation/results/cua_agent_deepseek.json`.
 
-## GUI-first bioinformatics tasks (10 end-to-end, `tasks/gui-bio/`)
+## Repo-grounded bioinformatics tasks (10, `tasks/repo-bio/`)
 
-Ten research-grade bioinformatics tasks were rebuilt so that the **main workflow runs inside
-scientific desktop GUI software** (ImageJ, PyMOL, IGV, GIMP, LibreOffice Calc/Writer/Impress),
-with coding only as a supporting part. Each task has deterministic assets, an oracle, a
-partial-credit checker and 5 offline contract tests (50 tests total).
+All ten research tasks are now grounded in **real public GitHub repositories** (pinned commits,
+tracked in `manifests/repo_task_sources.json`): input data comes from the repository and
+expected values come from its library/tests/golden files or a pinned reference run of its
+example pipeline. Each task requires **GUI software + coding** deliverables, has a coding
+oracle and a partial-credit deterministic checker (5 offline contract tests per task, 50 total).
 
-| Slug | GUI software | Deliverables |
-|---|---|---|
-| imagej-nuclei-count | ImageJ | nuclei_results.csv, nuclei_overlay.png, summary.json |
-| imagej-western-blot | ImageJ + LibreOffice Calc | blot_quant.csv, blot_chart.ods, summary.json |
-| pymol-6lu7-pocket | PyMOL | pocket_residues.csv, pocket.png, pocket.pse, summary.json |
-| pymol-tp53-hotspots | PyMOL | hotspots.csv, hotspot_map.png, hotspot_map.pse, summary.json |
-| igv-lead-snp-review | IGV | lead_snp.json, igv_review.png, igv_session.xml |
-| gimp-figure-panel | GIMP | figure_panel.xcf, figure_panel.png, panel_report.json |
-| calc-target-prioritization | LibreOffice Calc | target_ranking.csv, target_dashboard.ods, shortlist.json |
-| calc-clinical-survival-report | LibreOffice Calc + Writer | km_curve.csv, km_summary.json, subgroup_response.csv, clinical_report.ods, clinical_report.odt |
-| calc-drug-admet-dashboard | LibreOffice Calc | drug_profile.csv, repurposing_candidates.csv, admet_dashboard.ods, summary.json |
-| impress-study-deck | LibreOffice Impress | study_deck.odp |
-
-These tasks run on a custom image `localhost:5000/lifesci-gui:1.1` (built from
-`images/lifesci-gui/Dockerfile` on top of `ghcr.io/trycua/linux:24.04` with PyMOL 2.5.0,
-ImageJ 1.54g, IGV 2.17.3, GIMP 2.10.36, LibreOffice 24.2, UGENE, XFCE/Xvfb). The image is
-pushed to a local registry (`registry:2` on port 5000) because the sandbox has no network.
-See `tasks/gui-bio/README.md` for the build commands, per-task deliverables and formulas.
-
-Run: `.venv/bin/cb run tasks/gui-bio/<slug> --runtime runc`. All 10 oracles pass in the real
-sandbox (`local-runc`, 17-80 s each, reward=1.0); results in
-`evaluation/results/gui_bio_oracle.json`.
-
-
-## Repo-grounded pilot tasks (3, `tasks/repo-bio/`)
-
-Following the repo-grounded strategy (real public repositories with bundled data and
-proven expected outputs, transformed into GUI + coding tasks), three pilot tasks were added.
-Provenance (repo URL, pinned commit, license, source paths, expected origin) is recorded in
-`manifests/repo_task_sources.json`; details in `tasks/repo-bio/README.md`.
-
-| Slug | Source repo (pinned) | GUI / code | Deliverables |
+| Slug | Source repo (pinned commit) | GUI + coding | Deliverables |
 |---|---|---|---|
-| `imagej-cell-colony-count` | imagej/ImageJ (Public Domain) | ImageJ | colony_results.csv, colony_overlay.png, summary.json |
-| `wfdb-ecg-100-summary` | MIT-LCP/wfdb-python (MIT) | wfdb + LibreOffice Calc | ecg_summary.json, rr_intervals.csv, ecg_plot.png, ecg_review.ods |
-| `biopython-1a8o-structure-review` | biopython/biopython (Biopython/BSD) | Bio.PDB + PyMOL | structure_summary.json, residue_table.csv, structure.png, structure.pse |
+| `imagej-cell-colony-count` | imagej/ImageJ `d4fa7025` | ImageJ | colony_results.csv, colony_overlay.png, summary.json |
+| `wfdb-ecg-100-summary` | MIT-LCP/wfdb-python `a9292db1` | wfdb + LibreOffice Calc | ecg_summary.json, rr_intervals.csv, ecg_plot.png, ecg_review.ods |
+| `biopython-1a8o-structure-review` | biopython/biopython `6ba358c8` | Bio.PDB + PyMOL | structure_summary.json, residue_table.csv, structure.png, structure.pse |
+| `igv-chr22-variant-review` | igvteam/igv.js `816c6dfe` | IGV + Python + Calc | variant_summary.json, sample_stats.csv, variant_review.ods, igv_review.png, igv_session.xml |
+| `pymol-2beg-dssp-review` | biopython/biopython `6ba358c8` | Bio.PDB.DSSP + PyMOL | secondary_structure.csv, dssp_summary.json, fibril.png, fibril.pse |
+| `sklearn-breast-cancer-ml-dashboard` | scikit-learn/scikit-learn `107d174f` | scikit-learn + Calc | model_metrics.csv, feature_top10.csv, ml_summary.json, ml_dashboard.ods |
+| `lifelines-lung-survival-report` | CamDavidsonPilon/lifelines `7a8fc34a` | lifelines + Calc/Writer | km_summary.json, sex_survival.csv, cox_model.csv, survival_plot.png, survival_report.ods/.odt |
+| `gimp-mitosis-montage` | scikit-image/scikit-image `9d3d93d2` | scikit-image + GIMP | mitosis_metrics.json, panel_report.json, figure_panel.xcf, figure_panel.png |
+| `imagej-embryos-analysis` | imagej/ImageJ `d4fa7025` | ImageJ + Calc/Writer | embryos_results.csv, embryos_overlay.png, embryos_summary.json, embryos_review.ods, embryos_report.odt |
+| `impress-diabetes-regression-deck` | scikit-learn/scikit-learn `107d174f` | scikit-learn + Impress | regression_metrics.csv, regression_summary.json, diabetes_plot.png, study_deck.odp |
 
-These use `localhost:5000/lifesci-gui:1.2`, which adds pinned Python packages
-(`numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 scikit-learn==1.6.1 matplotlib==3.10.3
-pillow==11.2.1 wfdb==6.3.0 biopython==1.88`) on top of the GUI image. All 3 oracles pass
-in the real sandbox (reward=1.0, 20-23 s); results in `evaluation/results/repo_bio_oracle.json`.
+All tasks use `localhost:5000/lifesci-gui:1.3` (PyMOL 2.5.0, ImageJ 1.54g, IGV 2.17.3,
+GIMP 2.10.36, LibreOffice 24.2, UGENE, plus pinned `numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+scikit-learn==1.6.1 matplotlib==3.10.3 pillow==11.2.1 wfdb==6.3.0 biopython==1.88
+scikit-image==0.26.0 lifelines==0.30.3`). See `tasks/repo-bio/README.md` for build/run details.
+All 10 real-sandbox oracles pass (`reward=1.0`, 18-82 s each); results in
+`evaluation/results/repo_bio_oracle.json`.
 
 ## Demo videos
 

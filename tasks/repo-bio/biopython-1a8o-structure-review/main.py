@@ -13,7 +13,7 @@ from runners.gui_viz_lib import png_info  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.2'
+IMAGE = 'localhost:5000/lifesci-gui:1.3'
 
 DESCRIPTION = (
     "你是一名结构生物学研究员，使用 **PyMOL 图形界面** 与 Python（镜像预装 Biopython 1.88，数据来自 biopython/biopython 仓库 Tests/PDB/1A8O.pdb）完成 1A8O 结构的质控与可视化。\n"

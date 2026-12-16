@@ -1,9 +1,0 @@
-target,disease_assoc
-HMGCR,0.95
-PCSK9,0.9
-SLC5A2,0.85
-PPARG,0.8
-PTGS2,0.75
-ACE,0.7
-DPP4,0.65
-AGTR1,0.6

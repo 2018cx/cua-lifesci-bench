@@ -13,7 +13,7 @@ from runners.gui_viz_lib import png_info  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.2'
+IMAGE = 'localhost:5000/lifesci-gui:1.3'
 
 DESCRIPTION = (
     "你是一名细胞影像分析研究员，主要使用 **ImageJ 图形界面** 分析仓库 imagej/ImageJ 自带的真实显微测试图像 Cell_Colony.jpg 并输出定量结果与标注图。\n"

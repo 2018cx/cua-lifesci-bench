@@ -145,3 +145,11 @@ PyMOL 打 `patch_pymol.py` 兼容 Python 3.12 无 `imp` 模块问题），推送
 - 用户指出 cua-agent 不应限制步数而应限制 3 小时；给本地 cua-bench 的 CuaAgent 适配器增加墙钟预算：`CUA_AGENT_TIME_LIMIT_S=10800`（3 小时），`--max-steps 1000000` 视为不限制步数；超时打印 `TIME_LIMIT_EXCEEDED`，保留最终评测与 trajectory。
 - 补丁：`evaluation/patches/cua_bench_time_limit.patch`；启动脚本：`evaluation/run_cua_agent_time_limited.sh`（读取 doubao-seed-evolving 的 apiKey 注入环境变量，不落盘）。
 - 8 秒超时 smoke 测试 run `5d31f458` 验证超时后仍执行 evaluate 并保存结果；随后以后台任务重跑 `imagej-cell-colony-count`（3h 上限，无实际步数限制）。
+
+## 12. 10 个任务全部改为 repo-grounded + GUI/编码混合（2026-12-16）
+
+- 按用户要求，把 10 个任务全部改成真实公开仓库/论文数据驱动：来源、固定 commit、许可证、数据路径与预期出处见 `manifests/repo_task_sources.json`，任务位于 `tasks/repo-bio/`，旧 `tasks/gui-bio/` 已删除。
+- 10 个任务：imagej-cell-colony-count、wfdb-ecg-100-summary、biopython-1a8o-structure-review、igv-chr22-variant-review、pymol-2beg-dssp-review、sklearn-breast-cancer-ml-dashboard、lifelines-lung-survival-report、gimp-mitosis-montage、imagej-embryos-analysis、impress-diabetes-regression-deck。
+- 镜像升级 `localhost:5000/lifesci-gui:1.3` 固定 scikit-image==0.26.0、lifelines==0.30.3（并保留 wfdb 6.3.0、biopython 1.88、sklearn 1.6.1 等）。
+- 每个任务 5 个离线单测；真实 cua-bench 沙箱逐个跑 oracle：10/10 reward=1.0（18-82s），结果 `evaluation/results/repo_bio_oracle.json`。
+- cua-agent 时长上限改为 3 小时墙钟（不限制步数），补丁与脚本见 evaluation/patches/cua_bench_time_limit.patch、evaluation/run_cua_agent_time_limited.sh。

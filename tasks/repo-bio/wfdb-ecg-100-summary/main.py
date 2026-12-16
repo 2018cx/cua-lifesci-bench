@@ -13,7 +13,7 @@ from runners.gui_viz_lib import png_info, build_ods, ods_has_chart, zip_text  # 
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.2'
+IMAGE = 'localhost:5000/lifesci-gui:1.3'
 
 DESCRIPTION = (
     "你是一名心电信号分析研究员，使用 Python（镜像预装 wfdb 6.3.0，来自 MIT-LCP/wfdb-python）分析 MIT-BIH 心律失常数据库记录 100，并用 **LibreOffice Calc 图形界面** 制作复核图表。\n"

@@ -1,0 +1,36 @@
+{
+  "n_patients": 228,
+  "n_events": 165,
+  "n_male": 138,
+  "n_female": 90,
+  "median_overall": 310.0,
+  "surv_365_overall": 0.4092,
+  "median_male": 270.0,
+  "surv_365_male": 0.3361,
+  "n_events_male": 112,
+  "median_female": 426.0,
+  "surv_365_female": 0.5265,
+  "n_events_female": 53,
+  "logrank_stat": 10.3267,
+  "logrank_p": 0.001311,
+  "cox_n": 227,
+  "cox": {
+    "age": {
+      "coef": 0.0111,
+      "hazard_ratio": 1.0111,
+      "p_value": 0.232417
+    },
+    "male": {
+      "coef": 0.5526,
+      "hazard_ratio": 1.7378,
+      "p_value": 0.000986
+    },
+    "ph.ecog": {
+      "coef": 0.4637,
+      "hazard_ratio": 1.59,
+      "p_value": 4.4e-05
+    }
+  },
+  "cox_concordance": 0.6371,
+  "cox_log_likelihood": -729.2301
+}
