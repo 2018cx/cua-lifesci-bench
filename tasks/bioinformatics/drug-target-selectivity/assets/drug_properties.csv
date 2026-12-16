@@ -1,0 +1,9 @@
+drug_id,drug_name,mw,logp,hbd,hba
+D001,atorvastatin,558.6,4.5,4,6
+D002,rosuvastatin,481.5,2.0,3,6
+D003,simvastatin,418.6,4.7,1,3
+D004,empagliflozin,450.9,1.9,5,8
+D005,dapagliflozin,408.9,2.5,5,8
+D006,pioglitazone,356.4,3.4,1,5
+D007,metformin,129.2,-1.5,3,5
+D008,lisinopril,405.5,-0.5,4,6

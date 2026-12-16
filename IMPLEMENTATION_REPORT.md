@@ -81,3 +81,24 @@ WindowsAgentArena 与其余 P1 仓本地 refs 已存在，未重复克隆。awes
 - 新增 pilot 任务 tasks/binding_site_chimerax：6LU7 配体结合口袋残基提取（3 变体：5.0 intent / 4.0 intent / 5.0 step；参考集 26/22 残基，Jaccard checker，HETATM 封顶 0.25，7 项测试通过；dry-run 解析为 local-qemu vm）。注意：当前 RCSB 6LU7.pdb 的 N3 拟肽配体位于 C 链（02J/ALA2/VAL3/LEU4/PJE5/010），不是残基名 N3；oracle 使用 select protein & /A & /C :<cutoff。自定义镜像 ghcr.io/lifesci-bench/chimerax:1.8 尚不存在，oracle 未在真实 ChimeraX 中验证。
 - 测试总数：60 项全过；论文已同步更新（60 tests、真实沙箱 oracle 结果与局限说明）并重编译为 5 页 A4。
 
+
+
+## 10. 10 个生信端到端复杂任务（2026-12-16）
+
+在 tasks/bioinformatics/ 下新增 10 个 cua-bench 任务（纯 Python 3 标准库可离线运行，均为 oracle + 文件 checker + 5 项离线测试）：
+1. rna-de-enrichment（D3）：CPM/log2/Welch t/BH FDR/超几何富集；8 上调+5 下调，Inflammatory q=0.025。
+2. scrna-marker-annotation（D4）：cluster marker_score、top5 markers、marker panel 注释（T/Myeloid/B）。
+3. gwas-risk-stratification（D2/D8）：8 个全基因组显著 SNP → 6 个 index loci（250kb clumping + 最近基因），20 人 PRS 分层。
+4. ppi-disease-module（D7）：诱导子图最大种子连通分量（12 基因/7 种子），hub 前5 TP53/E2F1/ATM/BRCA1/CCND1，Cell cycle 与 p53 富集。
+5. target-prioritization（T1/T8）：准入过滤 + min-max + 加权 composite 排名（15 eligible，PCSK9 第一）。
+6. target-constraint-specificity（T2/T3）：Tau 组织特异性 + LOEUF/Liver 过滤（14 eligible，F9 第一）。
+7. variant-effect-annotation（T4/T5）：真实 UniProt P04637 TP53 序列 + 13 个变异；9 high（含 R175H/R248Q/R273H/R282W 与终止突变）。
+8. pocket-druggability-6lu7（T6）：真实 RCSB 6LU7；25 个口袋残基（<=4.5A），7 hbond 残基，6 疏水，score 0.772 high。
+9. drug-target-selectivity（P1/P3）：8 药物 pChEMBL/选择性/druglike（7 druglike），top HMGCR-rosuvastatin score 9.05。
+10. clinical-cohort-survival（P9/P11）：60 患者 KM 曲线；median OS 210 vs 145 天，log-rank p=0.029，response 0.533 vs 0.20。
+
+验证：
+- 每任务 5 项离线 contract tests，共 50 项；全仓 pytest 110 项全过。
+- 真实 cua-bench 沙箱（ghcr.io/trycua/linux:24.04, local-runc）逐个跑 oracle：10/10 reward=1.0，耗时 23.3–31.4s；结果 evaluation/results/bioinformatics_oracle.json。
+- 说明：除 TP53 FASTA 与 6LU7 PDB 为真实公开数据外，其余为确定性合成数据（植入信号）；任务公式/排序/并列规则在每条 instruction 中显式给出。
+

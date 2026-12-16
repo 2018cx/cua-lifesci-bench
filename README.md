@@ -58,7 +58,7 @@ manifests/
 
 ```
 python3 -m venv-style: use the committed .venv (Python 3.13)
-.venv/bin/pytest            # 60 tests, all checker logic with mock sessions
+.venv/bin/pytest            # 110 tests, all checker logic with mock sessions
 .venv/bin/cb run <task> --dry-run   # resolves image/variant without starting a sandbox
 ```
 
@@ -126,6 +126,30 @@ Notes:
   (`shadow_server.py`) that writes `/home/cua/output/prescription.json`, because the base image
   lacks `bench_ui` and browser downloads land in the default Downloads directory.
 - Results JSON: `evaluation/results/cua_agent_deepseek.json`.
+
+## Bioinformatics workflow tasks (10 end-to-end)
+
+Ten research-grade bioinformatics tasks live under `tasks/bioinformatics/` (see its README for
+inputs/outputs/formulas and workflow mapping D3/D4/D2/D7/T1/T2/T4/T6/P1/P9):
+
+| Slug | Workflow | Deliverables |
+|---|---|---|
+| rna-de-enrichment | D3 | deg.csv, enrichment.csv, summary.json |
+| scrna-marker-annotation | D4 | cluster_markers.csv, cluster_annotations.csv, summary.json |
+| gwas-risk-stratification | D2/D8 | risk_loci.csv, prs.csv, summary.json |
+| ppi-disease-module | D7 | disease_module.csv, hub_genes.csv, pathway_enrichment.csv, summary.json |
+| target-prioritization | T1/T8 | target_ranking.csv, shortlist.json, summary.json |
+| target-constraint-specificity | T2/T3 | target_specificity.csv, candidates.json, summary.json |
+| variant-effect-annotation | T4/T5 | variant_annotations.csv, prioritized.json, summary.json |
+| pocket-druggability-6lu7 | T6 | pocket_residues.csv, pocket_summary.json |
+| drug-target-selectivity | P1/P3 | drug_profile.csv, repurposing_candidates.csv, summary.json |
+| clinical-cohort-survival | P9/P11 | km_curve.csv, km_summary.json, subgroup_response.csv |
+
+All use only Python 3 standard library (the canonical Linux image has no numpy/pandas/scipy), have
+deterministic assets, an oracle (`solve_task`), partial-credit file checkers and 5 offline contract
+tests each (50 tests total). Run: `cb run tasks/bioinformatics/<slug> --runtime runc`.
+All 10 oracles pass in the real sandbox (local-runc, 23-31 s each, reward=1.0); results in
+`evaluation/results/bioinformatics_oracle.json`.
 
 ## Demo videos
 
