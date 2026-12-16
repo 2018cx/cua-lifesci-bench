@@ -1,0 +1,27 @@
+{
+  "image": "localhost:5000/lifesci-gui:1.2",
+  "runtime": "local-runc",
+  "runs": [
+    {
+      "task": "imagej-cell-colony-count",
+      "repo": "imagej/ImageJ",
+      "run_id": "9da7e36f",
+      "reward": 1,
+      "duration_s": 20
+    },
+    {
+      "task": "wfdb-ecg-100-summary",
+      "repo": "MIT-LCP/wfdb-python",
+      "run_id": "9206553e",
+      "reward": 1,
+      "duration_s": 23
+    },
+    {
+      "task": "biopython-1a8o-structure-review",
+      "repo": "biopython/biopython",
+      "run_id": "249215b6",
+      "reward": 1,
+      "duration_s": 20
+    }
+  ]
+}

@@ -9,7 +9,15 @@ RUN rm -f /etc/apt/sources.list.d/docker.list /etc/apt/sources.list.d/mozilla.li
  && apt-get install -y --no-install-recommends \
       pymol imagej igv libreoffice-calc libreoffice-writer ugene gimp \
       file fonts-dejavu-core mesa-utils libgl1-mesa-dri libglx-mesa0 \
+      python3-pip \
  && rm -rf /var/lib/apt/lists/*
 
 COPY patch_pymol.py /tmp/patch_pymol.py
 RUN python3 /tmp/patch_pymol.py && ln -sf /usr/bin/imagej /usr/local/bin/imagej || true
+
+# Pinned scientific Python stack for repo-grounded tasks (wfdb-python, biopython, ML/DL).
+RUN python3 -m pip install --no-cache-dir --break-system-packages --ignore-installed \
+      -i https://pypi.tuna.tsinghua.edu.cn/simple \
+      numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 scikit-learn==1.6.1 \
+      matplotlib==3.10.3 pillow==11.2.1 wfdb==6.3.0 biopython==1.88 \
+ && python3 -c "import numpy, pandas, scipy, sklearn, matplotlib, PIL, wfdb, Bio; print('sci-stack-ok', wfdb.__version__, Bio.__version__)"

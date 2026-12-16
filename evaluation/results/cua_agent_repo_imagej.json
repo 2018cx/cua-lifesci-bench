@@ -1,0 +1,23 @@
+{
+  "task": "imagej-cell-colony-count",
+  "model": "openai/deepseek-v4-1-flash-1214-261214",
+  "runs": [
+    {
+      "run_id": "3b5fb61e",
+      "max_steps": 60,
+      "steps": 60,
+      "reward": 0,
+      "failure_mode": "max_steps_exceeded",
+      "video": "evaluation/videos/repo_imagej_colony_cua_agent.mp4",
+      "note": "GUI ImageJ attempt (opened Cell_Colony.jpg, converted 8-bit, opened Gaussian Blur dialog sigma=1.5) but did not finish saving deliverables within 60 steps."
+    },
+    {
+      "run_id": "042bfd55",
+      "max_steps": 140,
+      "steps": 140,
+      "reward": 0,
+      "failure_mode": "max_steps_exceeded",
+      "note": "Longer-budget retry also hit MAX_STEPS_EXCEEDED (reward=0.0)."
+    }
+  ]
+}

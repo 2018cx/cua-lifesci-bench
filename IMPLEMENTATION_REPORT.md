@@ -127,3 +127,15 @@ PyMOL 打 `patch_pymol.py` 兼容 Python 3.12 无 `imp` 模块问题），推送
 真实 cua-bench 沙箱（`--runtime runc`）逐个跑 oracle：10/10 reward=1.0，耗时 17–80s；
 结果 `evaluation/results/gui_bio_oracle.json`。镜像构建见 `images/lifesci-gui/Dockerfile`，
 任务说明见 `tasks/gui-bio/README.md`。
+
+## 10. Repo-grounded 试点（2026-12-16）
+
+按用户新方向，改为从真实公开 GitHub 仓库取材，用仓库自带数据 + 仓库解法/测试作为参考结果，转成 GUI + Coding 任务。
+来源与许可证记录在 `manifests/repo_task_sources.json`，任务在 `tasks/repo-bio/`：
+
+1. `imagej-cell-colony-count`：imagej/ImageJ `d4fa7025`（Public Domain），`tests/data/Cell_Colony.jpg`；ImageJ Otsu+Watershed+Analyze Particles 宏产出 123 颗粒、mean_area 240.28；交付 CSV/overlay PNG/summary.json；真实沙箱 oracle reward=1.0。
+2. `wfdb-ecg-100-summary`：MIT-LCP/wfdb-python `a9292db1`（MIT），`sample-data/100.hea/.dat/.atr`；使用仓库库 wfdb 6.3.0 读取 MIT-BIH 记录 100（2274 条注释、平均 RR 0.7943s、HR 75.54），Python + Calc 产出 JSON/CSV/PNG/ODS；oracle reward=1.0。
+3. `biopython-1a8o-structure-review`：biopython/biopython `6ba358c8`（Biopython/BSD），`Tests/PDB/1A8O.pdb`；Bio.PDB 1.88 计算 644 原子、70 蛋白残基、序列与 B 因子（与仓库 test_PDB_MMCIFParser 断言一致），PyMOL 出 PNG/PSE；oracle reward=1.0。
+
+镜像升级为 `localhost:5000/lifesci-gui:1.2`（在 1.1 基础上 pip 固定版本安装 numpy/pandas/scipy/sklearn/matplotlib/pillow/wfdb/biopython），已推送本地 registry。
+3 个真实沙箱 oracle 均 reward=1.0，结果 `evaluation/results/repo_bio_oracle.json`。

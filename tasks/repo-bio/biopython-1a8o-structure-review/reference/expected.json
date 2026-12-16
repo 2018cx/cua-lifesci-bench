@@ -1,0 +1,725 @@
+{
+  "summary": {
+    "pdb_id": "1A8O",
+    "n_models": 1,
+    "chain_ids": [
+      "A"
+    ],
+    "n_residues_total": 158,
+    "n_protein_residues": 70,
+    "n_water_residues": 88,
+    "n_mse_residues": 4,
+    "n_atoms": 644,
+    "sequence": "MDIRQGPKEPFRDYVDRFYKTLRAEQASQEVKNWMTETLLVQNANPDCKTILKALGPGATLEEMMTACQG",
+    "sequence_length": 70,
+    "min_resseq": 151,
+    "max_resseq": 220,
+    "first_atom_name": "N",
+    "first_atom_resname": "MSE",
+    "first_atom_resnum": 151,
+    "first_atom_bfactor": 18.03,
+    "mean_bfactor_protein": 20.31
+  },
+  "residues": [
+    {
+      "chain": "A",
+      "resnum": 151,
+      "resname": "MSE",
+      "n_atoms": 8,
+      "ca_x": 20.255,
+      "ca_y": 33.101,
+      "ca_z": 26.891,
+      "mean_bfactor": 18.27
+    },
+    {
+      "chain": "A",
+      "resnum": 152,
+      "resname": "ASP",
+      "n_atoms": 8,
+      "ca_x": 21.835,
+      "ca_y": 36.306,
+      "ca_z": 28.144,
+      "mean_bfactor": 23.73
+    },
+    {
+      "chain": "A",
+      "resnum": 153,
+      "resname": "ILE",
+      "n_atoms": 8,
+      "ca_x": 22.498,
+      "ca_y": 37.681,
+      "ca_z": 24.632,
+      "mean_bfactor": 15.4
+    },
+    {
+      "chain": "A",
+      "resnum": 154,
+      "resname": "ARG",
+      "n_atoms": 11,
+      "ca_x": 20.173,
+      "ca_y": 40.563,
+      "ca_z": 23.646,
+      "mean_bfactor": 14.74
+    },
+    {
+      "chain": "A",
+      "resnum": 155,
+      "resname": "GLN",
+      "n_atoms": 9,
+      "ca_x": 20.613,
+      "ca_y": 42.918,
+      "ca_z": 20.68,
+      "mean_bfactor": 14.11
+    },
+    {
+      "chain": "A",
+      "resnum": 156,
+      "resname": "GLY",
+      "n_atoms": 4,
+      "ca_x": 21.698,
+      "ca_y": 46.427,
+      "ca_z": 21.598,
+      "mean_bfactor": 18.95
+    },
+    {
+      "chain": "A",
+      "resnum": 157,
+      "resname": "PRO",
+      "n_atoms": 7,
+      "ca_x": 19.435,
+      "ca_y": 49.249,
+      "ca_z": 20.287,
+      "mean_bfactor": 23.24
+    },
+    {
+      "chain": "A",
+      "resnum": 158,
+      "resname": "LYS",
+      "n_atoms": 9,
+      "ca_x": 22.285,
+      "ca_y": 50.358,
+      "ca_z": 17.985,
+      "mean_bfactor": 25.63
+    },
+    {
+      "chain": "A",
+      "resnum": 159,
+      "resname": "GLU",
+      "n_atoms": 9,
+      "ca_x": 24.037,
+      "ca_y": 46.996,
+      "ca_z": 17.561,
+      "mean_bfactor": 16.44
+    },
+    {
+      "chain": "A",
+      "resnum": 160,
+      "resname": "PRO",
+      "n_atoms": 7,
+      "ca_x": 24.089,
+      "ca_y": 45.645,
+      "ca_z": 13.969,
+      "mean_bfactor": 16.47
+    },
+    {
+      "chain": "A",
+      "resnum": 161,
+      "resname": "PHE",
+      "n_atoms": 11,
+      "ca_x": 21.96,
+      "ca_y": 42.494,
+      "ca_z": 13.639,
+      "mean_bfactor": 11.96
+    },
+    {
+      "chain": "A",
+      "resnum": 162,
+      "resname": "ARG",
+      "n_atoms": 11,
+      "ca_x": 24.87,
+      "ca_y": 40.411,
+      "ca_z": 12.294,
+      "mean_bfactor": 19.16
+    },
+    {
+      "chain": "A",
+      "resnum": 163,
+      "resname": "ASP",
+      "n_atoms": 8,
+      "ca_x": 26.994,
+      "ca_y": 41.247,
+      "ca_z": 15.373,
+      "mean_bfactor": 16.94
+    },
+    {
+      "chain": "A",
+      "resnum": 164,
+      "resname": "TYR",
+      "n_atoms": 12,
+      "ca_x": 24.151,
+      "ca_y": 40.196,
+      "ca_z": 17.672,
+      "mean_bfactor": 12.03
+    },
+    {
+      "chain": "A",
+      "resnum": 165,
+      "resname": "VAL",
+      "n_atoms": 7,
+      "ca_x": 23.72,
+      "ca_y": 37.002,
+      "ca_z": 15.614,
+      "mean_bfactor": 11.72
+    },
+    {
+      "chain": "A",
+      "resnum": 166,
+      "resname": "ASP",
+      "n_atoms": 8,
+      "ca_x": 27.387,
+      "ca_y": 36.126,
+      "ca_z": 16.139,
+      "mean_bfactor": 15.24
+    },
+    {
+      "chain": "A",
+      "resnum": 167,
+      "resname": "ARG",
+      "n_atoms": 11,
+      "ca_x": 27.202,
+      "ca_y": 36.685,
+      "ca_z": 19.913,
+      "mean_bfactor": 14.27
+    },
+    {
+      "chain": "A",
+      "resnum": 168,
+      "resname": "PHE",
+      "n_atoms": 11,
+      "ca_x": 23.984,
+      "ca_y": 34.649,
+      "ca_z": 20.039,
+      "mean_bfactor": 13.25
+    },
+    {
+      "chain": "A",
+      "resnum": 169,
+      "resname": "TYR",
+      "n_atoms": 12,
+      "ca_x": 25.526,
+      "ca_y": 31.738,
+      "ca_z": 18.123,
+      "mean_bfactor": 25.09
+    },
+    {
+      "chain": "A",
+      "resnum": 170,
+      "resname": "LYS",
+      "n_atoms": 9,
+      "ca_x": 28.691,
+      "ca_y": 31.859,
+      "ca_z": 20.208,
+      "mean_bfactor": 24.33
+    },
+    {
+      "chain": "A",
+      "resnum": 171,
+      "resname": "THR",
+      "n_atoms": 7,
+      "ca_x": 26.508,
+      "ca_y": 31.11,
+      "ca_z": 23.247,
+      "mean_bfactor": 18.5
+    },
+    {
+      "chain": "A",
+      "resnum": 172,
+      "resname": "LEU",
+      "n_atoms": 8,
+      "ca_x": 24.587,
+      "ca_y": 28.528,
+      "ca_z": 21.224,
+      "mean_bfactor": 22.03
+    },
+    {
+      "chain": "A",
+      "resnum": 173,
+      "resname": "ARG",
+      "n_atoms": 11,
+      "ca_x": 27.806,
+      "ca_y": 26.728,
+      "ca_z": 20.202,
+      "mean_bfactor": 23.19
+    },
+    {
+      "chain": "A",
+      "resnum": 174,
+      "resname": "ALA",
+      "n_atoms": 5,
+      "ca_x": 28.789,
+      "ca_y": 26.276,
+      "ca_z": 23.854,
+      "mean_bfactor": 24.74
+    },
+    {
+      "chain": "A",
+      "resnum": 175,
+      "resname": "GLU",
+      "n_atoms": 9,
+      "ca_x": 25.833,
+      "ca_y": 23.899,
+      "ca_z": 24.186,
+      "mean_bfactor": 29.13
+    },
+    {
+      "chain": "A",
+      "resnum": 176,
+      "resname": "GLN",
+      "n_atoms": 9,
+      "ca_x": 26.645,
+      "ca_y": 21.93,
+      "ca_z": 21.007,
+      "mean_bfactor": 34.77
+    },
+    {
+      "chain": "A",
+      "resnum": 177,
+      "resname": "ALA",
+      "n_atoms": 5,
+      "ca_x": 23.066,
+      "ca_y": 22.454,
+      "ca_z": 19.863,
+      "mean_bfactor": 28.06
+    },
+    {
+      "chain": "A",
+      "resnum": 178,
+      "resname": "SER",
+      "n_atoms": 6,
+      "ca_x": 21.831,
+      "ca_y": 20.18,
+      "ca_z": 17.08,
+      "mean_bfactor": 26.56
+    },
+    {
+      "chain": "A",
+      "resnum": 179,
+      "resname": "GLN",
+      "n_atoms": 9,
+      "ca_x": 20.315,
+      "ca_y": 21.512,
+      "ca_z": 13.851,
+      "mean_bfactor": 29.34
+    },
+    {
+      "chain": "A",
+      "resnum": 180,
+      "resname": "GLU",
+      "n_atoms": 9,
+      "ca_x": 16.775,
+      "ca_y": 21.211,
+      "ca_z": 15.233,
+      "mean_bfactor": 26.81
+    },
+    {
+      "chain": "A",
+      "resnum": 181,
+      "resname": "VAL",
+      "n_atoms": 7,
+      "ca_x": 17.73,
+      "ca_y": 23.079,
+      "ca_z": 18.412,
+      "mean_bfactor": 16.43
+    },
+    {
+      "chain": "A",
+      "resnum": 182,
+      "resname": "LYS",
+      "n_atoms": 9,
+      "ca_x": 19.343,
+      "ca_y": 25.835,
+      "ca_z": 16.344,
+      "mean_bfactor": 23.89
+    },
+    {
+      "chain": "A",
+      "resnum": 183,
+      "resname": "ASN",
+      "n_atoms": 8,
+      "ca_x": 16.136,
+      "ca_y": 26.161,
+      "ca_z": 14.297,
+      "mean_bfactor": 17.16
+    },
+    {
+      "chain": "A",
+      "resnum": 184,
+      "resname": "TRP",
+      "n_atoms": 14,
+      "ca_x": 14.017,
+      "ca_y": 26.406,
+      "ca_z": 17.45,
+      "mean_bfactor": 14.5
+    },
+    {
+      "chain": "A",
+      "resnum": 185,
+      "resname": "MSE",
+      "n_atoms": 8,
+      "ca_x": 16.368,
+      "ca_y": 28.998,
+      "ca_z": 18.95,
+      "mean_bfactor": 17.88
+    },
+    {
+      "chain": "A",
+      "resnum": 186,
+      "resname": "THR",
+      "n_atoms": 7,
+      "ca_x": 16.375,
+      "ca_y": 31.015,
+      "ca_z": 15.695,
+      "mean_bfactor": 16.19
+    },
+    {
+      "chain": "A",
+      "resnum": 187,
+      "resname": "GLU",
+      "n_atoms": 9,
+      "ca_x": 12.529,
+      "ca_y": 31.082,
+      "ca_z": 15.544,
+      "mean_bfactor": 27.44
+    },
+    {
+      "chain": "A",
+      "resnum": 188,
+      "resname": "THR",
+      "n_atoms": 7,
+      "ca_x": 12.177,
+      "ca_y": 32.03,
+      "ca_z": 19.212,
+      "mean_bfactor": 17.79
+    },
+    {
+      "chain": "A",
+      "resnum": 189,
+      "resname": "LEU",
+      "n_atoms": 8,
+      "ca_x": 14.963,
+      "ca_y": 33.627,
+      "ca_z": 21.252,
+      "mean_bfactor": 18.31
+    },
+    {
+      "chain": "A",
+      "resnum": 190,
+      "resname": "LEU",
+      "n_atoms": 8,
+      "ca_x": 16.876,
+      "ca_y": 35.211,
+      "ca_z": 18.356,
+      "mean_bfactor": 13.18
+    },
+    {
+      "chain": "A",
+      "resnum": 191,
+      "resname": "VAL",
+      "n_atoms": 7,
+      "ca_x": 13.703,
+      "ca_y": 37.08,
+      "ca_z": 17.395,
+      "mean_bfactor": 15.39
+    },
+    {
+      "chain": "A",
+      "resnum": 192,
+      "resname": "GLN",
+      "n_atoms": 9,
+      "ca_x": 12.503,
+      "ca_y": 37.705,
+      "ca_z": 20.967,
+      "mean_bfactor": 26.71
+    },
+    {
+      "chain": "A",
+      "resnum": 193,
+      "resname": "ASN",
+      "n_atoms": 8,
+      "ca_x": 15.887,
+      "ca_y": 39.056,
+      "ca_z": 22.08,
+      "mean_bfactor": 16.26
+    },
+    {
+      "chain": "A",
+      "resnum": 194,
+      "resname": "ALA",
+      "n_atoms": 5,
+      "ca_x": 16.248,
+      "ca_y": 41.392,
+      "ca_z": 19.084,
+      "mean_bfactor": 16.59
+    },
+    {
+      "chain": "A",
+      "resnum": 195,
+      "resname": "ASN",
+      "n_atoms": 8,
+      "ca_x": 16.005,
+      "ca_y": 45.172,
+      "ca_z": 19.582,
+      "mean_bfactor": 19.36
+    },
+    {
+      "chain": "A",
+      "resnum": 196,
+      "resname": "PRO",
+      "n_atoms": 7,
+      "ca_x": 12.706,
+      "ca_y": 47.128,
+      "ca_z": 19.133,
+      "mean_bfactor": 26.14
+    },
+    {
+      "chain": "A",
+      "resnum": 197,
+      "resname": "ASP",
+      "n_atoms": 8,
+      "ca_x": 13.383,
+      "ca_y": 48.098,
+      "ca_z": 15.506,
+      "mean_bfactor": 32.62
+    },
+    {
+      "chain": "A",
+      "resnum": 198,
+      "resname": "CYS",
+      "n_atoms": 6,
+      "ca_x": 14.488,
+      "ca_y": 44.687,
+      "ca_z": 14.241,
+      "mean_bfactor": 23.29
+    },
+    {
+      "chain": "A",
+      "resnum": 199,
+      "resname": "LYS",
+      "n_atoms": 9,
+      "ca_x": 12.087,
+      "ca_y": 42.641,
+      "ca_z": 16.402,
+      "mean_bfactor": 23.98
+    },
+    {
+      "chain": "A",
+      "resnum": 200,
+      "resname": "THR",
+      "n_atoms": 7,
+      "ca_x": 9.002,
+      "ca_y": 44.065,
+      "ca_z": 14.665,
+      "mean_bfactor": 26.05
+    },
+    {
+      "chain": "A",
+      "resnum": 201,
+      "resname": "ILE",
+      "n_atoms": 8,
+      "ca_x": 10.458,
+      "ca_y": 43.373,
+      "ca_z": 11.221,
+      "mean_bfactor": 23.18
+    },
+    {
+      "chain": "A",
+      "resnum": 202,
+      "resname": "LEU",
+      "n_atoms": 8,
+      "ca_x": 11.377,
+      "ca_y": 39.801,
+      "ca_z": 12.17,
+      "mean_bfactor": 19.82
+    },
+    {
+      "chain": "A",
+      "resnum": 203,
+      "resname": "LYS",
+      "n_atoms": 9,
+      "ca_x": 7.937,
+      "ca_y": 38.927,
+      "ca_z": 13.546,
+      "mean_bfactor": 28.29
+    },
+    {
+      "chain": "A",
+      "resnum": 204,
+      "resname": "ALA",
+      "n_atoms": 5,
+      "ca_x": 6.419,
+      "ca_y": 40.213,
+      "ca_z": 10.29,
+      "mean_bfactor": 31.75
+    },
+    {
+      "chain": "A",
+      "resnum": 205,
+      "resname": "LEU",
+      "n_atoms": 8,
+      "ca_x": 8.305,
+      "ca_y": 37.528,
+      "ca_z": 8.328,
+      "mean_bfactor": 29.31
+    },
+    {
+      "chain": "A",
+      "resnum": 206,
+      "resname": "GLY",
+      "n_atoms": 4,
+      "ca_x": 6.08,
+      "ca_y": 34.704,
+      "ca_z": 9.548,
+      "mean_bfactor": 27.51
+    },
+    {
+      "chain": "A",
+      "resnum": 207,
+      "resname": "PRO",
+      "n_atoms": 7,
+      "ca_x": 7.024,
+      "ca_y": 31.068,
+      "ca_z": 10.328,
+      "mean_bfactor": 26.66
+    },
+    {
+      "chain": "A",
+      "resnum": 208,
+      "resname": "GLY",
+      "n_atoms": 4,
+      "ca_x": 9.861,
+      "ca_y": 29.227,
+      "ca_z": 8.617,
+      "mean_bfactor": 22.41
+    },
+    {
+      "chain": "A",
+      "resnum": 209,
+      "resname": "ALA",
+      "n_atoms": 5,
+      "ca_x": 11.884,
+      "ca_y": 32.382,
+      "ca_z": 7.9,
+      "mean_bfactor": 19.19
+    },
+    {
+      "chain": "A",
+      "resnum": 210,
+      "resname": "THR",
+      "n_atoms": 7,
+      "ca_x": 15.563,
+      "ca_y": 31.458,
+      "ca_z": 7.625,
+      "mean_bfactor": 16.42
+    },
+    {
+      "chain": "A",
+      "resnum": 211,
+      "resname": "LEU",
+      "n_atoms": 8,
+      "ca_x": 18.426,
+      "ca_y": 33.111,
+      "ca_z": 9.499,
+      "mean_bfactor": 13.11
+    },
+    {
+      "chain": "A",
+      "resnum": 212,
+      "resname": "GLU",
+      "n_atoms": 9,
+      "ca_x": 19.51,
+      "ca_y": 34.489,
+      "ca_z": 6.111,
+      "mean_bfactor": 21.72
+    },
+    {
+      "chain": "A",
+      "resnum": 213,
+      "resname": "GLU",
+      "n_atoms": 9,
+      "ca_x": 16.109,
+      "ca_y": 36.113,
+      "ca_z": 5.512,
+      "mean_bfactor": 17.8
+    },
+    {
+      "chain": "A",
+      "resnum": 214,
+      "resname": "MSE",
+      "n_atoms": 8,
+      "ca_x": 16.274,
+      "ca_y": 37.519,
+      "ca_z": 9.059,
+      "mean_bfactor": 13.78
+    },
+    {
+      "chain": "A",
+      "resnum": 215,
+      "resname": "MSE",
+      "n_atoms": 8,
+      "ca_x": 19.764,
+      "ca_y": 38.935,
+      "ca_z": 8.46,
+      "mean_bfactor": 13.38
+    },
+    {
+      "chain": "A",
+      "resnum": 216,
+      "resname": "THR",
+      "n_atoms": 7,
+      "ca_x": 18.636,
+      "ca_y": 40.413,
+      "ca_z": 5.133,
+      "mean_bfactor": 13.55
+    },
+    {
+      "chain": "A",
+      "resnum": 217,
+      "resname": "ALA",
+      "n_atoms": 5,
+      "ca_x": 15.593,
+      "ca_y": 41.963,
+      "ca_z": 6.816,
+      "mean_bfactor": 14.02
+    },
+    {
+      "chain": "A",
+      "resnum": 218,
+      "resname": "CYS",
+      "n_atoms": 6,
+      "ca_x": 17.572,
+      "ca_y": 43.657,
+      "ca_z": 9.613,
+      "mean_bfactor": 16.72
+    },
+    {
+      "chain": "A",
+      "resnum": 219,
+      "resname": "GLN",
+      "n_atoms": 9,
+      "ca_x": 20.802,
+      "ca_y": 44.479,
+      "ca_z": 7.755,
+      "mean_bfactor": 17.3
+    },
+    {
+      "chain": "A",
+      "resnum": 220,
+      "resname": "GLY",
+      "n_atoms": 5,
+      "ca_x": 22.536,
+      "ca_y": 47.781,
+      "ca_z": 8.491,
+      "mean_bfactor": 32.69
+    }
+  ]
+}

@@ -158,6 +158,24 @@ sandbox (`local-runc`, 17-80 s each, reward=1.0); results in
 `evaluation/results/gui_bio_oracle.json`.
 
 
+## Repo-grounded pilot tasks (3, `tasks/repo-bio/`)
+
+Following the repo-grounded strategy (real public repositories with bundled data and
+proven expected outputs, transformed into GUI + coding tasks), three pilot tasks were added.
+Provenance (repo URL, pinned commit, license, source paths, expected origin) is recorded in
+`manifests/repo_task_sources.json`; details in `tasks/repo-bio/README.md`.
+
+| Slug | Source repo (pinned) | GUI / code | Deliverables |
+|---|---|---|---|
+| `imagej-cell-colony-count` | imagej/ImageJ (Public Domain) | ImageJ | colony_results.csv, colony_overlay.png, summary.json |
+| `wfdb-ecg-100-summary` | MIT-LCP/wfdb-python (MIT) | wfdb + LibreOffice Calc | ecg_summary.json, rr_intervals.csv, ecg_plot.png, ecg_review.ods |
+| `biopython-1a8o-structure-review` | biopython/biopython (Biopython/BSD) | Bio.PDB + PyMOL | structure_summary.json, residue_table.csv, structure.png, structure.pse |
+
+These use `localhost:5000/lifesci-gui:1.2`, which adds pinned Python packages
+(`numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 scikit-learn==1.6.1 matplotlib==3.10.3
+pillow==11.2.1 wfdb==6.3.0 biopython==1.88`) on top of the GUI image. All 3 oracles pass
+in the real sandbox (reward=1.0, 20-23 s); results in `evaluation/results/repo_bio_oracle.json`.
+
 ## Demo videos
 
 cua-bench does not record screen video, but every run stores per-step trajectory screenshots
@@ -167,6 +185,7 @@ the action, model, task and reward):
 - `evaluation/videos/clinical_allergy_guard.mp4` — 14 frames / 14 s, cua-agent selects Azithromycin and submits
 - `evaluation/videos/hello_v0.mp4` — 8 frames / 8 s, terminal via Ctrl+Alt+T + typed command
 - `evaluation/videos/hello_v1.mp4` — 12 frames / 12 s, desktop clicks then typed command
+- `evaluation/videos/repo_imagej_colony_cua_agent.mp4` — 60 frames / 48 s: cua-agent (deepseek-v4-1-flash-1214-261214) GUI attempt on the repo-grounded task `imagej-cell-colony-count` (opens ImageJ, loads Cell_Colony.jpg, converts 8-bit, sets Gaussian Blur sigma=1.5). The 60-step cap was reached before deliverables were saved (reward=0.0; a 140-step retry also hit MAX_STEPS_EXCEEDED). Recorded in `evaluation/results/cua_agent_repo_imagej.json`.
 
 
 ## Paper and evaluation
