@@ -7,12 +7,13 @@ import cua_bench as cb
 BENCH_ROOT = Path(__file__).resolve().parents[3]
 if str(BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(BENCH_ROOT))
+from runners.desktop_image import desktop_image  # noqa: E402
 from runners.gui_viz_lib import png_info, build_ods, build_odt, ods_has_chart, zip_text, has_number_close  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.4'
+IMAGE = desktop_image()
 
 DESCRIPTION = (
     "你是一名计算机辅助药物设计研究员。基于 1EVE 晶体结构，把 donepezil（配体 E20）从晶体坐标提取后，用 **AutoDock Vina** 重对接回 AChE（chain A），用 RDKit CalcRMS 计算结合位点内（不做叠合）对称校正 RMSD，用 **PLIP** 分析对接 pose 的相互作用，并用 **PyMOL/Calc/Writer** 产出图与报告。\n"
