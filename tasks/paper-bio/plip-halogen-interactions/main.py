@@ -7,13 +7,14 @@ import cua_bench as cb
 BENCH_ROOT = Path(__file__).resolve().parents[3]
 if str(BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(BENCH_ROOT))
+from runners.desktop_image import desktop_image  # noqa: E402
 from runners.bioinfo_lib import parse_csv  # noqa: E402
 from runners.gui_viz_lib import png_info, build_ods, build_odt, ods_has_chart, zip_text, has_number_close  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.4'
+IMAGE = desktop_image()
 
 CASES = [('3pxf_305','3pxf.pdb','2AN:A:305'),('3pxf_304','3pxf.pdb','2AN:A:304'),('1p5e','1p5e.pdb','TBS:A:301'),('2w0s','2w0s.pdb','BVP:B:1207')]
 
