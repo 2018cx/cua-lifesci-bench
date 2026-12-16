@@ -1,50 +1,33 @@
-"""ImageJ SA-beta-gal positive-area fraction task (LifeSci-CUA seed).
-
-The agent works entirely through the ImageJ/Fiji GUI: open the supplied
-micrograph, threshold the blue SA-beta-gal positive signal, measure the
-area fraction, and export a results CSV. Verification is privileged and
-out-of-band: it parses the exported CSV from the sandbox filesystem, so
-hardcoding a number without producing the file cannot pass.
-
-Two variants guard against memorised click sequences: they use different
-input images with different expected area-fraction ranges.
-"""
-
+"""Measure dark signal in synthetic 8-bit microscopy fields in ImageJ."""
 from __future__ import annotations
 
 import csv
 import io
+import math
+import os
 from pathlib import Path
 
 import cua_bench as cb
+from PIL import Image, UnidentifiedImageError
 
 _TASK_DIR = Path(__file__).resolve().parent
 OUT_CSV = "/home/cua/output/sabgal_results.csv"
-
-# Variant-specific seed data and the acceptance window for %Area.
+OUT_MASK = "/home/cua/output/sabgal_mask.png"
+OPEN_MACRO = "/tmp/sabgal_open.ijm"
+ORACLE_MACRO = "/tmp/sabgal_oracle.ijm"
+READY = "/tmp/sabgal_imagej_ready"
 TASK_VARIANTS = [
     {
-        "name": "fieldA",
-        "image": "field_A.tif",
-        "min_area_pct": 12.0,
-        "max_area_pct": 18.0,
+        "name": name,
+        "image": image,
         "description": (
-            "ImageJ is open with field_A.tif. Threshold the blue SA-beta-gal "
-            "positive regions, run Measure with Area and Area fraction enabled, "
-            "and export the results table as CSV to " + OUT_CSV
+            f"Using ImageJ, measure the whole-field area fraction of the dark signal "
+            f"in {image}. Threshold grayscale values 0–120 inclusive. Export a one-row "
+            f"ImageJ Results CSV including %Area to {OUT_CSV}. Save the corresponding "
+            f"full-size binary mask with white signal on black background to {OUT_MASK}."
         ),
-    },
-    {
-        "name": "fieldB",
-        "image": "field_B.tif",
-        "min_area_pct": 30.0,
-        "max_area_pct": 38.0,
-        "description": (
-            "ImageJ is open with field_B.tif (a denser senescent field). "
-            "Threshold the blue SA-beta-gal positive regions, measure the area "
-            "fraction, and export the results table as CSV to " + OUT_CSV
-        ),
-    },
+    }
+    for name, image in [("fieldA", "field_A.tif"), ("fieldB", "field_B.tif")]
 ]
 
 
@@ -52,12 +35,11 @@ TASK_VARIANTS = [
 def load():
     return [
         cb.Task(
-            description=v["description"],
-            metadata=v,
-            computer={
-                "provider": "native",
-                "setup_config": {"os_type": "linux", "width": 1920, "height": 1080},
-            },
+            description=v["description"], metadata=v,
+            computer={"provider": "native", "setup_config": {
+                "os_type": "linux", "width": 1920, "height": 1080,
+                "image": os.environ.get("LIFESCI_DESKTOP_IMAGE", "localhost:5000/lifesci-gui:1.4"),
+            }},
         )
         for v in TASK_VARIANTS
     ]
@@ -65,48 +47,92 @@ def load():
 
 @cb.setup_task(split="train")
 async def setup(task_cfg: cb.Task, session: cb.DesktopSession):
-    await session.run_command("mkdir -p /home/cua/output /home/cua/input", check=False)
-    await session.run_command("rm -f " + OUT_CSV, check=False)
-    # Seed micrographs ship with the task; copy them into the sandbox.
-    image_name = task_cfg.metadata["image"]
-    local = _TASK_DIR / "setup" / image_name
-    if local.exists():
-        await session.write_bytes("/home/cua/input/" + image_name, local.read_bytes())
-    # Launch Fiji headless GUI placeholder; real image wiring happens in the
-    # desktop image (documented in README). This keeps setup deterministic.
-    await session.run_command("echo ready > /home/cua/input/READY", check=False)
+    image = task_cfg.metadata["image"]
+    source = (_TASK_DIR / "setup" / image).read_bytes()
+    await session.run_command(
+        f"command -v imagej >/dev/null && mkdir -p /home/cua/output /home/cua/input"
+        f" && rm -f {OUT_CSV} {OUT_MASK} {READY}", check=True,
+    )
+    await session.write_bytes(f"/home/cua/input/{image}", source)
+    await session.write_file(OPEN_MACRO,
+        f'open("/home/cua/input/{image}");\nFile.saveString(getTitle(), "{READY}");\n')
+    await session.run_command(
+        f"nohup imagej -macro {OPEN_MACRO} >/tmp/sabgal-imagej.log 2>&1 </dev/null &",
+        check=True,
+    )
+    await session.run_command(
+        f'for i in $(seq 1 60); do if test -f {READY} && '
+        f'grep -Fxq {image} {READY}; then exit 0; fi; sleep 1; done; '
+        'cat /tmp/sabgal-imagej.log >&2; exit 1',
+        check=True,
+    )
+
+
+def _oracle_macro(image: str, csv_path: str = OUT_CSV, mask_path: str = OUT_MASK) -> str:
+    return f'''if (isOpen("{image}")) selectWindow("{image}");
+else open("/home/cua/input/{image}");
+run("Select None");
+setThreshold(0, 120);
+run("Set Measurements...", "area area_fraction redirect=None decimal=6");
+run("Clear Results");
+run("Measure");
+saveAs("Results", "{csv_path}");
+setOption("BlackBackground", true);
+run("Convert to Mask");
+saveAs("PNG", "{mask_path}");
+'''
 
 
 @cb.solve_task(split="train")
 async def solve(task_cfg: cb.Task, session: cb.DesktopSession):
-    """Oracle: write the expected ImageJ results CSV directly (reference answer)."""
-    pct = 15.0 if task_cfg.metadata["name"] == "fieldA" else 34.0
-    await session.run_command("mkdir -p /home/cua/output", check=False)
-    await session.write_file(OUT_CSV, f"Area,Mean,%Area\n262144,98.4,{pct:.1f}\n")
+    """Run the measurement and exports through the graphical ImageJ instance."""
+    await session.write_file(ORACLE_MACRO, _oracle_macro(task_cfg.metadata["image"]))
+    await session.run_command(
+        f"nohup imagej -macro {ORACLE_MACRO} >/tmp/sabgal-oracle.log 2>&1 </dev/null &",
+        check=True,
+    )
+    await session.run_command(
+        f'for i in $(seq 1 60); do if test -s {OUT_CSV} && test -s {OUT_MASK}; '
+        'then exit 0; fi; sleep 1; done; cat /tmp/sabgal-oracle.log >&2; exit 1',
+        check=True,
+    )
 
 
 @cb.evaluate_task(split="train")
 async def evaluate(task_cfg: cb.Task, session: cb.DesktopSession) -> list[float]:
-    if not await session.file_exists(OUT_CSV):
+    if not all([await session.file_exists(p) for p in (OUT_CSV, OUT_MASK)]):
         return [0.0]
+    source = (_TASK_DIR / "setup" / task_cfg.metadata["image"]).read_bytes()
     raw = await session.read_file(OUT_CSV)
-    return [1.0 if _verify_csv(raw, task_cfg.metadata) else 0.0]
+    mask = await session.read_bytes(OUT_MASK)
+    return [float(_verify_artifacts(raw, mask, source))]
 
 
-def _verify_csv(raw: str, metadata: dict) -> bool:
-    """Privileged checker: parse the ImageJ results CSV and validate %Area."""
-    reader = csv.DictReader(io.StringIO(raw))
-    if reader.fieldnames is None:
-        return False
-    # ImageJ exports "%Area" (exact header) when Area fraction is selected.
-    header = next((h for h in reader.fieldnames if h.strip().lower() in ("%area", "area fraction")), None)
-    if header is None:
-        return False
-    rows = list(reader)
-    if not rows:
+def _verify_artifacts(raw: str, mask: bytes, source: bytes) -> bool:
+    if len(raw) > 16_384 or len(mask) > 2_000_000:
         return False
     try:
-        value = float(rows[0][header])
-    except (TypeError, ValueError):
+        with Image.open(io.BytesIO(source)) as image, Image.open(io.BytesIO(mask)) as out:
+            if out.format != "PNG" or out.size != image.size or out.n_frames != 1:
+                return False
+            if out.mode not in ("1", "L", "P", "RGB") or "transparency" in out.info:
+                return False
+            gray = out.convert("L")
+            if out.convert("RGB").tobytes() != gray.convert("RGB").tobytes():
+                return False
+            lut = [255 if x <= 120 else 0 for x in range(256)]
+            gold = image.convert("L").point(lut)
+            if gray.tobytes() != gold.tobytes():
+                return False
+            expected_pct = 100 * gold.histogram()[255] / (image.width * image.height)
+        rows = list(csv.reader(io.StringIO(raw, newline=""), strict=True))
+        if len(rows) != 2 or len(rows[0]) != len(rows[1]):
+            return False
+        fields = [x.strip().lower() for x in rows[0]]
+        hits = [i for i, x in enumerate(fields) if x in ("%area", "area fraction")]
+        if len(hits) != 1:
+            return False
+        value = float(rows[1][hits[0]])
+        return math.isfinite(value) and abs(value - expected_pct) <= 0.005
+    except (UnidentifiedImageError, OSError, ValueError, csv.Error, Image.DecompressionBombError):
         return False
-    return float(metadata["min_area_pct"]) <= value <= float(metadata["max_area_pct"])
