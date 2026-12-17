@@ -1,0 +1,18 @@
+{
+  "schema_version": "0",
+  "generated_at": "2026-12-17T11:58:44+0800",
+  "n_videos_in": 9,
+  "n_videos_with_local_file": 9,
+  "n_segments": 20,
+  "n_task_candidates": 20,
+  "n_tasks_with_frames": 20,
+  "n_oracle_passed_recorded": 20,
+  "families": {
+    "imagej": 7,
+    "igv": 4,
+    "qupath": 3,
+    "pymol": 3,
+    "gimp": 1
+  },
+  "note": "Source videos are used only for local workflow analysis/provenance and are not redistributed with the benchmark tasks; task data are deterministic synthetic assets."
+}

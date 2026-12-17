@@ -1,0 +1,131 @@
+{
+  "residues": [
+    {
+      "Chain": "A",
+      "ResName": "TYR",
+      "ResNum": "70",
+      "MinDistance_A": 4.036
+    },
+    {
+      "Chain": "A",
+      "ResName": "ASP",
+      "ResNum": "72",
+      "MinDistance_A": 4.039
+    },
+    {
+      "Chain": "A",
+      "ResName": "TRP",
+      "ResNum": "84",
+      "MinDistance_A": 3.569
+    },
+    {
+      "Chain": "A",
+      "ResName": "GLY",
+      "ResNum": "117",
+      "MinDistance_A": 4.075
+    },
+    {
+      "Chain": "A",
+      "ResName": "GLY",
+      "ResNum": "118",
+      "MinDistance_A": 3.857
+    },
+    {
+      "Chain": "A",
+      "ResName": "TYR",
+      "ResNum": "121",
+      "MinDistance_A": 3.3
+    },
+    {
+      "Chain": "A",
+      "ResName": "TYR",
+      "ResNum": "130",
+      "MinDistance_A": 4.316
+    },
+    {
+      "Chain": "A",
+      "ResName": "GLU",
+      "ResNum": "199",
+      "MinDistance_A": 3.095
+    },
+    {
+      "Chain": "A",
+      "ResName": "SER",
+      "ResNum": "200",
+      "MinDistance_A": 4.695
+    },
+    {
+      "Chain": "A",
+      "ResName": "TRP",
+      "ResNum": "279",
+      "MinDistance_A": 3.269
+    },
+    {
+      "Chain": "A",
+      "ResName": "LEU",
+      "ResNum": "282",
+      "MinDistance_A": 3.668
+    },
+    {
+      "Chain": "A",
+      "ResName": "SER",
+      "ResNum": "286",
+      "MinDistance_A": 3.846
+    },
+    {
+      "Chain": "A",
+      "ResName": "PHE",
+      "ResNum": "288",
+      "MinDistance_A": 3.995
+    },
+    {
+      "Chain": "A",
+      "ResName": "ARG",
+      "ResNum": "289",
+      "MinDistance_A": 3.899
+    },
+    {
+      "Chain": "A",
+      "ResName": "PHE",
+      "ResNum": "290",
+      "MinDistance_A": 3.505
+    },
+    {
+      "Chain": "A",
+      "ResName": "PHE",
+      "ResNum": "330",
+      "MinDistance_A": 3.512
+    },
+    {
+      "Chain": "A",
+      "ResName": "PHE",
+      "ResNum": "331",
+      "MinDistance_A": 3.149
+    },
+    {
+      "Chain": "A",
+      "ResName": "TYR",
+      "ResNum": "334",
+      "MinDistance_A": 3.787
+    },
+    {
+      "Chain": "A",
+      "ResName": "HIS",
+      "ResNum": "440",
+      "MinDistance_A": 3.705
+    },
+    {
+      "Chain": "A",
+      "ResName": "GLY",
+      "ResNum": "441",
+      "MinDistance_A": 4.189
+    },
+    {
+      "Chain": "A",
+      "ResName": "ILE",
+      "ResNum": "444",
+      "MinDistance_A": 4.977
+    }
+  ],
+  "ligand_atoms": 28
+}

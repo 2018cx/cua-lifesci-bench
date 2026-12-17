@@ -1,7 +1,0 @@
-Created `output/mr_summary.ods` with:
-
-- Rows sorted by `p` ascending
-- Conditional formatting highlighting rows where `p < 0.05` in red
-- Embedded scatter chart of `OR` with confidence-limit error bars
-
-Validated the ODS package integrity and task checker successfully.

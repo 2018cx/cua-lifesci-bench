@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "Condition": "Control",
+      "Mean_Signal": 42.5,
+      "Positivity": 8.0,
+      "Signal_Norm": 1.0
+    },
+    {
+      "Condition": "DrugA",
+      "Mean_Signal": 63.1,
+      "Positivity": 25.0,
+      "Signal_Norm": 1.4847
+    },
+    {
+      "Condition": "DrugB",
+      "Mean_Signal": 108.4,
+      "Positivity": 72.0,
+      "Signal_Norm": 2.5506
+    },
+    {
+      "Condition": "DrugC",
+      "Mean_Signal": 35.2,
+      "Positivity": 4.0,
+      "Signal_Norm": 0.8282
+    }
+  ]
+}

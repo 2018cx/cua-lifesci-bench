@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T11:57:51+0800",
+  "n_tasks": 20,
+  "n_passed": 20,
+  "all_passed": true,
+  "results": [
+    {
+      "task": "imagej-fluor-batch-report",
+      "path": "tasks/gui-flagship/imagej-fluor-batch-report",
+      "run_id": "bf3cd056",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 47.0,
+      "oracle_passed": true
+    },
+    {
+      "task": "qupath-ihc-full-workflow",
+      "path": "tasks/gui-flagship/qupath-ihc-full-workflow",
+      "run_id": "b6860b64",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 47.6,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-imagej-cell-count",
+      "path": "tasks/video-bio/video-imagej-cell-count",
+      "run_id": "d712d766",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 20.0,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-imagej-intensity-area",
+      "path": "tasks/video-bio/video-imagej-intensity-area",
+      "run_id": "1ef1f3f2",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 21.2,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-imagej-roi-intensity",
+      "path": "tasks/video-bio/video-imagej-roi-intensity",
+      "run_id": "31e94fe1",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 21.2,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-fiji-batch-threshold",
+      "path": "tasks/video-bio/video-fiji-batch-threshold",
+      "run_id": "1bf348b9",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 21.0,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-imagej-scale-density",
+      "path": "tasks/video-bio/video-imagej-scale-density",
+      "run_id": "dfec49c8",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 20.8,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-imagej-channel-ratio",
+      "path": "tasks/video-bio/video-imagej-channel-ratio",
+      "run_id": "83a1090b",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 20.7,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-imagej-colony-confluence",
+      "path": "tasks/video-bio/video-imagej-colony-confluence",
+      "run_id": "14f418db",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 20.4,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-igv-chr22-review",
+      "path": "tasks/video-bio/video-igv-chr22-review",
+      "run_id": "29108eff",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 81.8,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-igv-lead-locus",
+      "path": "tasks/video-bio/video-igv-lead-locus",
+      "run_id": "f5a9185b",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 80.5,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-igv-region-summary",
+      "path": "tasks/video-bio/video-igv-region-summary",
+      "run_id": "85737b22",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 80.8,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-igv-multi-locus-panel",
+      "path": "tasks/video-bio/video-igv-multi-locus-panel",
+      "run_id": "821a8c31",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 82.8,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-qupath-single-case",
+      "path": "tasks/video-bio/video-qupath-single-case",
+      "run_id": "8e32dc70",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 28.3,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-qupath-two-case",
+      "path": "tasks/video-bio/video-qupath-two-case",
+      "run_id": "7f2e918b",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 30.8,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-qupath-qc-exclusion",
+      "path": "tasks/video-bio/video-qupath-qc-exclusion",
+      "run_id": "e7097021",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 30.8,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-pymol-clean-1eve",
+      "path": "tasks/video-bio/video-pymol-clean-1eve",
+      "run_id": "7dda5b63",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 23.2,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-pymol-pocket-1eve",
+      "path": "tasks/video-bio/video-pymol-pocket-1eve",
+      "run_id": "11188dbe",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 22.9,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-pymol-pocket-1p5e",
+      "path": "tasks/video-bio/video-pymol-pocket-1p5e",
+      "run_id": "cc3af988",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 22.4,
+      "oracle_passed": true
+    },
+    {
+      "task": "video-gimp-fluorescence-panel",
+      "path": "tasks/video-bio/video-gimp-fluorescence-panel",
+      "run_id": "e0f2fb7c",
+      "status": "completed",
+      "reward": 1.0,
+      "seconds": 20.1,
+      "oracle_passed": true
+    }
+  ]
+}

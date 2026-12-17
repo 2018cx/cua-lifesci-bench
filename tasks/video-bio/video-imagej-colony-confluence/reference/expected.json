@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "Field": "Field01",
+      "Area_Fraction": 0.0937,
+      "N_Objects": 34.0
+    },
+    {
+      "Field": "Field02",
+      "Area_Fraction": 0.09215,
+      "N_Objects": 38.0
+    },
+    {
+      "Field": "Field03",
+      "Area_Fraction": 0.09094,
+      "N_Objects": 37.0
+    },
+    {
+      "Field": "Field04",
+      "Area_Fraction": 0.09541,
+      "N_Objects": 39.0
+    },
+    {
+      "Field": "Field05",
+      "Area_Fraction": 0.08728,
+      "N_Objects": 35.0
+    }
+  ],
+  "field_counts": {
+    "Field01": 34,
+    "Field02": 38,
+    "Field03": 37,
+    "Field04": 39,
+    "Field05": 35
+  },
+  "pixel_sizes": {
+    "Field01": 0.5,
+    "Field02": 0.5,
+    "Field03": 0.5,
+    "Field04": 0.5,
+    "Field05": 0.5
+  },
+  "roi_counts": {
+    "Field01": 34,
+    "Field02": 38,
+    "Field03": 37,
+    "Field04": 39,
+    "Field05": 35
+  },
+  "roi_mean_area": {
+    "Field01": 45.154411764705884,
+    "Field02": 39.73026315789474,
+    "Field03": 40.270270270270274,
+    "Field04": 40.083333333333336,
+    "Field05": 40.857142857142854
+  },
+  "variant": "confluence"
+}
