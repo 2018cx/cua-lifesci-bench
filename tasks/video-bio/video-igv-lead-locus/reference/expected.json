@@ -1,0 +1,32 @@
+{
+  "n_variants": 743,
+  "chrom": "22",
+  "n_samples": 11,
+  "sample_names": [
+    "HG00096",
+    "HG00100",
+    "HG00103",
+    "HG00107",
+    "HG00110",
+    "HG00113",
+    "HG00116",
+    "HG00119",
+    "HG00122",
+    "HG00126",
+    "HG00129"
+  ],
+  "min_pos": 36647140,
+  "max_pos": 36665538,
+  "n_snp": 724,
+  "n_indel": 19,
+  "n_multiallelic": 2,
+  "total_sample_alt_alleles": 783,
+  "overall_sample_alt_fraction": 0.0479,
+  "lead_rsid": "rs136152",
+  "lead_pos": 36655261,
+  "lead_ref": "C",
+  "lead_alt": "T",
+  "lead_info_af": 0.9998,
+  "lead_info_dp": 18321,
+  "variant": "lead"
+}

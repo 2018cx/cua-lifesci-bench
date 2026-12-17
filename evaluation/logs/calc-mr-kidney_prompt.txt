@@ -1,7 +1,0 @@
-ARTIFACT-MODE EVALUATION (no GUI/desktop is available in this harness).
-You are completing a desktop-software benchmark task by producing the same deliverable file(s) a successful GUI agent would leave in /home/cua/output. You may use shell and Python. Inputs are in ./input/: ./input/mr_kidney.csv.
-Write the deliverable(s) to:
-- ./output/mr_summary.ods
-The task instruction is:
-Open mr_kidney.csv in LibreOffice Calc and produce the same deliverable (p-sorted, red conditional formatting for p < 0.05, OR scatter chart), saving the ODS workbook to /home/cua/output/mr_summary.ods
-When finished, make sure the file(s) exist and are valid. Do not ask questions.

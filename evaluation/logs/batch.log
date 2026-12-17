@@ -1,9 +1,0 @@
-== running imagej-fieldB
-{"workdir": "imagej-fieldB", "score": 1.0, "pass": true, "produced": ["sabgal_results.csv"], "seconds": 42.6}
-wrote /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/results/codex_eval_results.json
-== running cytoscape-senescence
-{"workdir": "cytoscape-senescence", "score": 0.0, "pass": false, "produced": [], "seconds": 180}
-== running cytoscape-inflammation
-{"workdir": "cytoscape-inflammation", "score": 0.0, "pass": false, "produced": [], "seconds": 180}
-wrote /Users/max/codebase/rsi/cua-lifesci-bench/evaluation/results/codex_eval_results.json
-== running calc-mr-liver

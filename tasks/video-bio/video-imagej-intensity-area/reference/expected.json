@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "Field": "Field01",
+      "Area_Fraction": 0.06491,
+      "Mean_Intensity": 128.3658
+    },
+    {
+      "Field": "Field02",
+      "Area_Fraction": 0.06735,
+      "Mean_Intensity": 134.932
+    },
+    {
+      "Field": "Field03",
+      "Area_Fraction": 0.05876,
+      "Mean_Intensity": 138.8691
+    }
+  ],
+  "field_counts": {
+    "Field01": 1,
+    "Field02": 1,
+    "Field03": 1
+  },
+  "pixel_sizes": {
+    "Field01": 0.5,
+    "Field02": 0.5,
+    "Field03": 0.5
+  },
+  "roi_counts": {},
+  "roi_mean_area": {},
+  "variant": "intensity"
+}

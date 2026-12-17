@@ -1,0 +1,41 @@
+{
+  "rows": [
+    {
+      "ROI_ID": "ROI1",
+      "Field": "Field01",
+      "Mean_Intensity": 11.89,
+      "Area_um2": 750.0
+    },
+    {
+      "ROI_ID": "ROI2",
+      "Field": "Field01",
+      "Mean_Intensity": 21.739,
+      "Area_um2": 1050.0
+    },
+    {
+      "ROI_ID": "ROI3",
+      "Field": "Field01",
+      "Mean_Intensity": 18.4498,
+      "Area_um2": 1200.0
+    },
+    {
+      "ROI_ID": "ROI4",
+      "Field": "Field01",
+      "Mean_Intensity": 10.6107,
+      "Area_um2": 1050.0
+    }
+  ],
+  "field_counts": {
+    "Field01": 4
+  },
+  "pixel_sizes": {
+    "Field01": 0.5
+  },
+  "roi_counts": {
+    "Field01": 4
+  },
+  "roi_mean_area": {
+    "Field01": 1012.5
+  },
+  "variant": "roi_intensity"
+}

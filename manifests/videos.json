@@ -1,0 +1,67 @@
+{
+  "videos": [
+    {
+      "bvid": "BV16J411s7Gf",
+      "title": "生信 | IGV导出svg文件后期美化",
+      "url": "https://www.bilibili.com/video/BV16J411s7Gf/",
+      "duration_s": 789.08,
+      "file": "BV16J411s7Gf_IGV_svg.mp4"
+    },
+    {
+      "bvid": "BV1JPV7e3EUu",
+      "title": "AutoDock Vina + PyMOL 蛋白处理与可视化",
+      "url": "https://www.bilibili.com/video/BV1JPV7e3EUu/",
+      "duration_s": 2007.989,
+      "file": "BV1JPV7e3EUu_autodock_vina_pymol.mp4"
+    },
+    {
+      "bvid": "BV1RF411E7KM",
+      "title": "基因组可视化软件IGV的使用方法",
+      "url": "https://www.bilibili.com/video/BV1RF411E7KM/",
+      "duration_s": 594.689,
+      "file": "BV1RF411E7KM_IGV.mp4"
+    },
+    {
+      "bvid": "BV1W6CEY6E7q",
+      "title": "ImageJ 细胞计数教程",
+      "url": "https://www.bilibili.com/video/BV1W6CEY6E7q/",
+      "duration_s": 251.1,
+      "file": "BV1W6CEY6E7q_Image_J.mp4"
+    },
+    {
+      "bvid": "BV1WMsBzZEXT",
+      "title": "使用IGV可视化变异数据",
+      "url": "https://www.bilibili.com/video/BV1WMsBzZEXT/",
+      "duration_s": 1192.033,
+      "file": "BV1WMsBzZEXT_IGV.mp4"
+    },
+    {
+      "bvid": "BV1Xi4y1e77Z",
+      "title": "Imagej平均荧光强度，荧光面积分析",
+      "url": "https://www.bilibili.com/video/BV1Xi4y1e77Z/",
+      "duration_s": 297.723,
+      "file": "BV1Xi4y1e77Z_Imagej.mp4"
+    },
+    {
+      "bvid": "BV1ok4y1m7Ca",
+      "title": "Fiji ImageJ 第4讲——批量处理图像",
+      "url": "https://www.bilibili.com/video/BV1ok4y1m7Ca/",
+      "duration_s": 828.426,
+      "file": "BV1ok4y1m7Ca_Fiji_ImageJ_4.mp4"
+    },
+    {
+      "bvid": "BV1uNZDBNEkB",
+      "title": "ImageJ处理细胞免疫荧光数据计算平均荧光强度并进行绘图",
+      "url": "https://www.bilibili.com/video/BV1uNZDBNEkB/",
+      "duration_s": 281.907,
+      "file": "BV1uNZDBNEkB_ImageJ.mp4"
+    },
+    {
+      "bvid": "BV1z9JGzYEMd",
+      "title": "QuPath简介：病理图片分析的瑞士军刀",
+      "url": "https://www.bilibili.com/video/BV1z9JGzYEMd/",
+      "duration_s": 871.533,
+      "file": "BV1z9JGzYEMd_QuPath.mp4"
+    }
+  ]
+}

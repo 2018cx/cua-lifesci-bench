@@ -1,0 +1,89 @@
+{
+  "residues": [
+    {
+      "Chain": "A",
+      "ResName": "ILE",
+      "ResNum": "10",
+      "MinDistance_A": 3.238
+    },
+    {
+      "Chain": "A",
+      "ResName": "GLY",
+      "ResNum": "11",
+      "MinDistance_A": 4.393
+    },
+    {
+      "Chain": "A",
+      "ResName": "GLU",
+      "ResNum": "12",
+      "MinDistance_A": 4.806
+    },
+    {
+      "Chain": "A",
+      "ResName": "VAL",
+      "ResNum": "18",
+      "MinDistance_A": 3.575
+    },
+    {
+      "Chain": "A",
+      "ResName": "ALA",
+      "ResNum": "31",
+      "MinDistance_A": 3.528
+    },
+    {
+      "Chain": "A",
+      "ResName": "LYS",
+      "ResNum": "33",
+      "MinDistance_A": 4.28
+    },
+    {
+      "Chain": "A",
+      "ResName": "VAL",
+      "ResNum": "64",
+      "MinDistance_A": 3.974
+    },
+    {
+      "Chain": "A",
+      "ResName": "PHE",
+      "ResNum": "80",
+      "MinDistance_A": 3.261
+    },
+    {
+      "Chain": "A",
+      "ResName": "GLU",
+      "ResNum": "81",
+      "MinDistance_A": 3.007
+    },
+    {
+      "Chain": "A",
+      "ResName": "PHE",
+      "ResNum": "82",
+      "MinDistance_A": 4.284
+    },
+    {
+      "Chain": "A",
+      "ResName": "LEU",
+      "ResNum": "83",
+      "MinDistance_A": 2.904
+    },
+    {
+      "Chain": "A",
+      "ResName": "HIS",
+      "ResNum": "84",
+      "MinDistance_A": 4.95
+    },
+    {
+      "Chain": "A",
+      "ResName": "LEU",
+      "ResNum": "134",
+      "MinDistance_A": 3.336
+    },
+    {
+      "Chain": "A",
+      "ResName": "ALA",
+      "ResNum": "144",
+      "MinDistance_A": 4.814
+    }
+  ],
+  "ligand_atoms": 13
+}

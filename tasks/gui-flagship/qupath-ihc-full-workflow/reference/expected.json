@@ -1,0 +1,121 @@
+{
+  "valid_cases": [
+    "Case01",
+    "Case02",
+    "Case03",
+    "Case04"
+  ],
+  "excluded": [
+    {
+      "case": "Case05",
+      "case_id": "P05",
+      "reason": "empty_field",
+      "status": "fail"
+    }
+  ],
+  "cases": {
+    "Case01": {
+      "case_id": "P01",
+      "image": "Case01",
+      "tissue": "Tumor",
+      "marker": "Ki67",
+      "pixel_size": 0.5,
+      "tissue_area_um2": 44081.033,
+      "cells": 191,
+      "positive": 107,
+      "negative": 84,
+      "positive_pct": 56.0209,
+      "mean_dab_all": 0.26583,
+      "mean_dab_positive": 0.43911,
+      "mean_dab_negative": 0.0451,
+      "mean_nucleus_area": 50.7461,
+      "mean_hematoxylin": 0.31695
+    },
+    "Case02": {
+      "case_id": "P02",
+      "image": "Case02",
+      "tissue": "Tumor",
+      "marker": "Ki67",
+      "pixel_size": 0.5,
+      "tissue_area_um2": 44187.663,
+      "cells": 190,
+      "positive": 59,
+      "negative": 131,
+      "positive_pct": 31.0526,
+      "mean_dab_all": 0.16761,
+      "mean_dab_positive": 0.43767,
+      "mean_dab_negative": 0.04598,
+      "mean_nucleus_area": 50.7882,
+      "mean_hematoxylin": 0.38745
+    },
+    "Case03": {
+      "case_id": "P03",
+      "image": "Case03",
+      "tissue": "Normal",
+      "marker": "Ki67",
+      "pixel_size": 0.5,
+      "tissue_area_um2": 44434.79,
+      "cells": 192,
+      "positive": 19,
+      "negative": 173,
+      "positive_pct": 9.8958,
+      "mean_dab_all": 0.08571,
+      "mean_dab_positive": 0.45187,
+      "mean_dab_negative": 0.0455,
+      "mean_nucleus_area": 50.7448,
+      "mean_hematoxylin": 0.44558
+    },
+    "Case04": {
+      "case_id": "P04",
+      "image": "Case04",
+      "tissue": "Tumor",
+      "marker": "Ki67",
+      "pixel_size": 0.5,
+      "tissue_area_um2": 44504.801,
+      "cells": 194,
+      "positive": 153,
+      "negative": 41,
+      "positive_pct": 78.866,
+      "mean_dab_all": 0.36081,
+      "mean_dab_positive": 0.44536,
+      "mean_dab_negative": 0.04533,
+      "mean_nucleus_area": 49.5245,
+      "mean_hematoxylin": 0.24776
+    }
+  },
+  "cohort": {
+    "valid_cases": 4,
+    "total_cells": 767,
+    "total_positive": 338,
+    "total_negative": 429,
+    "pooled_positive_pct": 44.0678,
+    "mean_case_positive_pct": 43.9588,
+    "highest_case_id": "P04",
+    "highest_case": "Case04",
+    "highest_positive_pct": 78.866,
+    "lowest_case_id": "P03",
+    "lowest_case": "Case03",
+    "lowest_positive_pct": 9.8958,
+    "mean_dab_all": 0.22043
+  },
+  "thresholds": {
+    "tissue_threshold": 235,
+    "tissue_pixel_size_um": 4.0,
+    "tissue_min_area_um2": 2000.0,
+    "tissue_max_hole_area_um2": 300.0,
+    "cell_pixel_size_um": 0.5,
+    "cell_background_radius_um": 8.0,
+    "cell_sigma_um": 1.5,
+    "cell_min_area_um2": 10.0,
+    "cell_max_area_um2": 400.0,
+    "cell_threshold": 0.1,
+    "cell_expansion_um": 5.0,
+    "positive_dab_threshold": 0.3
+  },
+  "report_headings": [
+    "Objective",
+    "Methods",
+    "Results",
+    "Conclusions"
+  ]
+}
