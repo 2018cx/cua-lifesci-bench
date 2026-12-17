@@ -40,7 +40,7 @@ def main():
     # results
     (out / 'results').mkdir(exist_ok=True)
     for name in ('video_bio_oracle.json', 'video_bio_benchmark.json', 'video_bio_benchmark.csv',
-                 'video_bio_benchmark_scores.csv', 'video_bio_benchmark_scores.png', 'video_bio_report.md'):
+                 'video_bio_benchmark_scores.csv', 'video_bio_benchmark_scores.png', 'video_bio_report.md', 'completed_gui_only_tasks_montage.png'):
         src = ROOT / 'evaluation' / 'results' / name
         if src.exists():
             shutil.copyfile(src, out / 'results' / name)
@@ -48,7 +48,7 @@ def main():
     (out / 'scripts').mkdir(exist_ok=True)
     for name in ('run_video_bio_oracle.py', 'run_video_bio_benchmark.py', 'run_video_bio_benchmark_resume.py',
                  'build_video_paper.py', 'build_video_overview.py',
-                 'build_release_figures.py', 'build_readme.py', 'make_timelapse.py'):
+                 'build_release_figures.py', 'build_readme.py', 'make_timelapse.py', 'make_completed_montage.py'):
         src = ROOT / 'evaluation' / name
         if src.exists():
             shutil.copyfile(src, out / 'scripts' / name)
