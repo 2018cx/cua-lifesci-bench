@@ -3,7 +3,7 @@
     {
       "slug": "imagej-fluor-batch-report",
       "path": "tasks/gui-flagship/imagej-fluor-batch-report",
-      "image": "localhost:5000/lifesci-gui:1.5",
+      "image": "localhost:5000/lifesci-gui:1.6",
       "software": [
         "ImageJ/Fiji 1.54g",
         "LibreOffice Calc",
@@ -32,15 +32,15 @@
         "ODT table/text/embedded figure"
       ],
       "oracle": {
-        "run_id": "a188c975",
-        "reward": 1,
-        "seconds": 46
+        "run_id": "bf3cd056",
+        "reward": 1.0,
+        "seconds": 47.0
       }
     },
     {
       "slug": "qupath-ihc-full-workflow",
       "path": "tasks/gui-flagship/qupath-ihc-full-workflow",
-      "image": "localhost:5000/lifesci-gui:1.5",
+      "image": "localhost:5000/lifesci-gui:1.6",
       "software": [
         "QuPath 0.6.0",
         "LibreOffice Calc",
@@ -71,9 +71,9 @@
         "ODT table/embedded figure"
       ],
       "oracle": {
-        "run_id": "7fdc61bd",
-        "reward": 1,
-        "seconds": 47
+        "run_id": "b6860b64",
+        "reward": 1.0,
+        "seconds": 47.6
       }
     }
   ],
@@ -83,5 +83,5 @@
     "BV1ok4y1m7Ca",
     "BV1z9JGzYEMd"
   ],
-  "note": "Videos were used only for local workflow analysis and are not redistributed; all task data are synthetic and generated deterministically."
+  "note": "Source videos are used only for local workflow analysis and provenance; all task data are synthetic or open and generated deterministically."
 }

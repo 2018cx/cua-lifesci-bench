@@ -1,9 +1,11 @@
-# LifeScience-Med CUABench 1.0 (Initial Release) — Strict GUI-Only Report
+# LifeScience-Med CUABench 1.0 (Initial Release) — Report
 
-- **Tasks:** 20 (18 new + 2 flagship), 9 Bilibili tutorials, 20 segments, 60 evidence keyframes.
-- **Strict GUI-only:** image `lifesci-gui:1.6` removes terminals/terminal shortcuts/run dialogs; per-task terminal-process watcher zeroes violating runs.
-- **Oracle:** 20/20 reward=1.0; offline tests 74 passing.
-- **Agent snapshot:** 8/20 evaluated, mean reward 0.0000, median 0.0000, full pass 0/20; 12 tasks in progress/infrastructure retry.
+### Can Frontier CUA Agents Complete Complex Life-Science Tasks?
+
+- **Tasks:** 20 (18 new video-derived + 2 flagship), 9 Bilibili tutorials, 20 segments, 60 evidence keyframes.
+- **Strict GUI-only:** image `lifesci-gui:1.6` removes terminals, terminal shortcuts and run dialogs; a per-task terminal-process watcher zeroes violating runs.
+- **Oracle:** 20/20 reward=1.0; 68 offline tests passing.
+- **Agent snapshot:** 8/20 evaluated, mean reward 0.0000, median 0.0000, full pass 0/20; 12 tasks in progress or infrastructure retry.
 - **Paper:** `docs/video_paper/main.tex` + `docs/video_paper/main.pdf`
 - **Videos:** `evaluation/videos/video_bio_benchmark_overview_h264.mp4`; timelapses `evaluation/videos/timelapse_*_h264.mp4`
 - **Chart:** `evaluation/results/video_bio_benchmark_scores.png`

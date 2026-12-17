@@ -47,8 +47,8 @@ def main():
     # scripts
     (out / 'scripts').mkdir(exist_ok=True)
     for name in ('run_video_bio_oracle.py', 'run_video_bio_benchmark.py', 'run_video_bio_benchmark_resume.py',
-                 'plot_video_bio_benchmark.py', 'build_video_paper.py', 'build_video_overview.py',
-                 'build_release_figures.py', 'build_release_docs.py', 'make_timelapse.py'):
+                 'build_video_paper.py', 'build_video_overview.py',
+                 'build_release_figures.py', 'build_readme.py', 'make_timelapse.py'):
         src = ROOT / 'evaluation' / name
         if src.exists():
             shutil.copyfile(src, out / 'scripts' / name)
@@ -131,7 +131,7 @@ This dataset contains **20 native cua-bench GUI tasks** extracted from **9 publi
 
 - **Real-sandbox Oracle:** {oracle.get('n_passed','?')}/{oracle.get('n_tasks','?')} tasks reward=1.0 on strict GUI-only `lifesci-gui:1.6` (local `runc` containers).
 - **GUI-only guard:** OS terminal emulators, terminal launchers and run-dialog shortcuts are removed from the image; task setup also installs a process-level violation monitor and any terminal process forces reward 0. Pure-script VCF/PDB computations were replaced by pre-parsed GUI input tables.
-- **Offline tests:** 74 pytest checks passing.
+- **Offline tests:** 68 pytest checks passing.
 - **Agent benchmark (preliminary snapshot):** `cua-agent` + `openai/deepseek-v4-1-flash-1214-261214`, {bud_txt} wall-clock cap per task, unlimited steps, {bench.get('concurrency','-')}-way concurrency; **{bench.get('n_evaluated', len(rewards))}/{bench.get('n_tasks', 20)} tasks evaluated**, mean reward **{mean_r:.4f}**, {nonzero}/{len(rewards)} non-zero tasks; **{bench.get('n_in_progress', 0)} tasks** in progress or awaiting infrastructure retry.
 - **Paper:** `paper/main.pdf` (LaTeX source `paper/main.tex`)
 - **Video:** `video/video_bio_benchmark_overview_h264.mp4`

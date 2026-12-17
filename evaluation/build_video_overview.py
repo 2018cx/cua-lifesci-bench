@@ -78,7 +78,7 @@ def slide_pipeline():
         ('20', 'time-indexed\nsegments', '3 keyframes each'),
         ('20', 'task candidates\n(JSONL)', 'goal · subtasks · atomic\nactions · checker hint'),
         ('20', 'native cua-bench\ntasks', '5 GUI families +\nLibreOffice artifacts'),
-        ('20/20', 'real-sandbox\nOracle = 1.0', '74 offline tests\npassing'),
+        ('20/20', 'real-sandbox\nOracle = 1.0', '68 offline tests\npassing'),
     ]
     bw, bh, gap = 310, 260, 46
     x0, y0 = 95, 250
@@ -166,7 +166,7 @@ def slide_oracle(oracle):
         d.rounded_rectangle([1500, y + 2, 1500 + max(bw, 4), y + 26], radius=5, fill=GREEN)
         d.text((1800, y), f'{r.get("seconds")}s ✓', font=font(17, True), fill=TEXT)
         y += 54
-    d.text((90, 920), 'Offline checker suite: 74 tests passing  ·  native state checks (ImageJ ROI ZIP/CSV, IGV XML, QuPath project/GeoJSON, PyMOL PDB/PSE, GIMP XCF, ODS/ODT)', font=font(19), fill=MUTED)
+    d.text((90, 920), 'Offline checker suite: 68 tests passing  ·  native state checks (ImageJ ROI ZIP/CSV, IGV XML, QuPath project/GeoJSON, PyMOL PDB/PSE, GIMP XCF, ODS/ODT)', font=font(19), fill=MUTED)
     return img
 
 def slide_benchmark(bench, chart_path, slide_title_txt=None):

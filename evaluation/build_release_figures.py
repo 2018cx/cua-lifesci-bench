@@ -94,7 +94,7 @@ def main():
         rounded(d,[1236,cy,1236+w,cy+34],10,(237,242,252),outline=(196,210,235))
         d.text((1250,cy+6),ch,font=font(17,True),fill=(44,66,112))
         cy+=44
-    d.text((56,540),'Strict GUI-only   ·   privileged native-state checkers   ·   74 offline tests   ·   real-sandbox Oracle 20/20 reward=1.0',font=font(19),fill=MUTED)
+    d.text((56,540),'Strict GUI-only   ·   privileged native-state checkers   ·   68 offline tests   ·   real-sandbox Oracle 20/20 reward=1.0',font=font(19),fill=MUTED)
     im.save(FIG/'portfolio_figure.png')
 
     # ---------- Oracle runtime figure ----------
