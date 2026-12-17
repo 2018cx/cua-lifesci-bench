@@ -5,11 +5,38 @@ Runs a single `cb run dataset` process over a symlink dataset of the 20 task dir
 cua-bench scheduler controls parallelism (separate cb run task processes race on local Docker networks).
 """
 from __future__ import annotations
-import argparse, csv, json, math, os, re, shutil, subprocess, sys, threading, time
+import argparse, csv, json, math, os, re, shutil, subprocess, sys, tempfile, threading, time
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNS = Path('/Users/max/.local/share/cua-bench/runs')
+
+
+def default_runs_dir() -> Path:
+    """Match cua-bench's rule: $XDG_DATA_HOME/cua-bench/runs."""
+    xdg_data = os.environ.get('XDG_DATA_HOME') or str(Path.home() / '.local' / 'share')
+    return Path(xdg_data).expanduser() / 'cua-bench' / 'runs'
+
+
+def xdg_data_home_for_runs_dir(runs_dir: Path) -> Path:
+    """Return the XDG_DATA_HOME that makes cb write into runs_dir.
+
+    cua-bench always resolves its runs directory as $XDG_DATA_HOME/cua-bench/runs,
+    so a custom --runs-dir must follow that same layout.
+    """
+    if runs_dir.name != 'runs' or runs_dir.parent.name != 'cua-bench':
+        raise ValueError(f'--runs-dir must end with cua-bench/runs to match cua-bench: {runs_dir}')
+    return runs_dir.parent.parent
+
+
+def read_api_key():
+    """Backwards-compatible helper for the resume script; OPENAI_API_KEY is the only source."""
+    return os.environ.get('OPENAI_API_KEY', '').strip() or None
+
+
+DEFAULT_RUNS = default_runs_dir()
+# Import-compatible alias used by evaluation/run_video_bio_benchmark_resume.py.
+RUNS = DEFAULT_RUNS
 LOGDIR = ROOT / 'evaluation' / 'logs' / 'video_bio_benchmark'
 DATASET = ROOT / 'evaluation' / 'video_bio_dataset'
 OUT_JSON = ROOT / 'evaluation' / 'results' / 'video_bio_benchmark.json'
@@ -40,25 +67,57 @@ ANSI = re.compile(r'\x1b\[[0-9;]*m')
 MODEL = 'openai/deepseek-v4-1-flash-1214-261214'
 
 
-def read_api_key() -> str:
-    import yaml
-    cfg = yaml.safe_load(open('/Users/max/.minimax/config.yaml'))
-    def find(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                if k == 'doubao-seed-evolving' and isinstance(v, dict):
-                    return v
-                r = find(v)
-                if r:
-                    return r
-        elif isinstance(o, list):
-            for x in o:
-                r = find(x)
-                if r:
-                    return r
+def git_provenance() -> dict:
+    def git(*args):
+        return subprocess.check_output(
+            ['git', *args], cwd=ROOT, stderr=subprocess.DEVNULL, text=True, timeout=5
+        ).strip()
+
+    try:
+        return {
+            'commit': git('rev-parse', '--verify', 'HEAD'),
+            'tracked_worktree_dirty': bool(git('status', '--porcelain', '--untracked-files=no')),
+        }
+    except (OSError, subprocess.SubprocessError):
+        return {'commit': None, 'tracked_worktree_dirty': None}
+
+
+def write_receipt(path, provenance, *, cmd, args, started_at, start, phase,
+                  log_path, returncode=None, timed_out=False, run_id=None, launch_error=None):
+    if path is None:
+        return
+    record = {
+        'schema_version': 1,
+        'phase': phase,
+        'started_at': started_at,
+        'elapsed_seconds': round(time.monotonic() - start, 3),
+        **provenance,
+        'agent': 'cua-agent',
+        'model': MODEL,
+        'runtime': 'runc',
+        'argv': cmd,
+        'budget_s_per_task': args.budget,
+        'workers': args.workers if phase == 'dataset' else 1,
+        'runs_dir': str(args.runs_dir),
+        'log': log_path.name,
+        'cb_returncode': returncode,
+        'timed_out': timed_out,
+        'run_id': run_id,
+        'launch_error': launch_error,
+    }
+    # Never serialize the subprocess environment or an exception message.
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+    tmp.replace(path)
+
+
+def run_id_from_log(text):
+    match = re.search(r'Run ID:\s+(\S+)', text)
+    if not match:
         return None
-    v = find(cfg) or {}
-    return str((v.get('options') or {}).get('apiKey') or '')
+    value = match.group(1)
+    # Run IDs are single filename components, not paths.
+    return value if re.fullmatch(r'[a-zA-Z0-9_-]+', value) else None
 
 
 def strip_ansi(s: str) -> str:
@@ -106,29 +165,62 @@ def main():
     ap.add_argument('--workers', type=int, default=10)
     ap.add_argument('--retries', type=int, default=1)
     ap.add_argument('--retry-infra', type=int, default=1)
+    ap.add_argument('--runs-dir', type=Path, default=None,
+                    help='cua-bench runs directory containing run-ID subdirectories; must end '
+                         'with cua-bench/runs (default: $XDG_DATA_HOME/cua-bench/runs)')
+    ap.add_argument('--cb-path', type=Path, default=ROOT / '.venv' / 'bin' / 'cb',
+                    help='path to the installed cb executable')
+    ap.add_argument('--receipt-dir', type=Path,
+                    help='write private JSON receipts and process logs in a unique subdirectory')
     args = ap.parse_args()
-    key = read_api_key()
+    args.runs_dir = (args.runs_dir.expanduser().resolve() if args.runs_dir
+                     else default_runs_dir().resolve())
+    try:
+        child_xdg_data_home = xdg_data_home_for_runs_dir(args.runs_dir)
+    except ValueError as exc:
+        ap.error(str(exc))
+    args.cb_path = args.cb_path.expanduser().resolve()
+    key = os.environ.get('OPENAI_API_KEY', '').strip()
     if not key:
-        print('missing doubao-seed-evolving apiKey', file=sys.stderr)
+        print('set OPENAI_API_KEY before running the benchmark', file=sys.stderr)
         return 1
+    provenance = git_provenance() if args.receipt_dir else {}
+    logdir = LOGDIR
+    if args.receipt_dir:
+        base = args.receipt_dir.expanduser().resolve()
+        base.mkdir(parents=True, exist_ok=True)
+        logdir = Path(tempfile.mkdtemp(prefix='video-bio-', dir=base))
+        print(f'[benchmark] receipts: {logdir}', flush=True)
     build_dataset()
-    LOGDIR.mkdir(parents=True, exist_ok=True)
+    logdir.mkdir(parents=True, exist_ok=True)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    log_path = LOGDIR / 'dataset_run.log'
+    log_path = logdir / 'dataset_run.log'
+    dataset_receipt = log_path.with_suffix('.json') if args.receipt_dir else None
     env = os.environ.copy()
     env['OPENAI_API_KEY'] = key
     env['OPENAI_API_BASE'] = env.get('OPENAI_API_BASE', 'https://ark.cn-beijing.volces.com/api/v3')
     env['CUA_AGENT_TIME_LIMIT_S'] = str(args.budget)
-    cmd = [str(ROOT / '.venv' / 'bin' / 'cb'), 'run', 'dataset', str(DATASET),
+    # cua-bench writes runs to $XDG_DATA_HOME/cua-bench/runs; keep the child aligned with --runs-dir.
+    env['XDG_DATA_HOME'] = str(child_xdg_data_home)
+    cmd = [str(args.cb_path), 'run', 'dataset', str(DATASET),
            '--agent', 'cua-agent', '--model', MODEL, '--max-steps', '1000000',
            '--runtime', 'runc', '-j', str(args.workers), '--max-variants', '1',
            '--retries', str(args.retries)]
     print('[benchmark]', ' '.join(cmd), f'budget={args.budget}s workers={args.workers}', flush=True)
     t0 = time.time()
     generated = time.strftime('%Y-%m-%dT%H:%M:%S%z')
+    started_at = datetime.now(timezone.utc).isoformat()
+    start = time.monotonic()
     logf = open(log_path, 'w')
-    p = subprocess.Popen(cmd, cwd=str(ROOT), env=env, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, text=True, bufsize=1)
+    try:
+        p = subprocess.Popen(cmd, cwd=str(ROOT), env=env, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, errors='replace', bufsize=1)
+    except OSError as exc:
+        logf.close()
+        write_receipt(dataset_receipt, provenance, cmd=cmd, args=args, started_at=started_at,
+                      start=start, phase='dataset', log_path=log_path, launch_error=type(exc).__name__)
+        print(f'[benchmark] could not start cb: {type(exc).__name__}', file=sys.stderr)
+        return 1
     captured = []
     def reader():
         for line in p.stdout:
@@ -150,11 +242,13 @@ def main():
     logf.close()
     wall = time.time() - t0
     txt = strip_ansi(''.join(captured))
-    m = re.search(r'Run ID:\s+(\S+)', txt)
-    run_id = m.group(1) if m else None
+    run_id = run_id_from_log(txt)
+    write_receipt(dataset_receipt, provenance, cmd=cmd, args=args, started_at=started_at,
+                  start=start, phase='dataset', log_path=log_path, returncode=p.returncode,
+                  timed_out=killed, run_id=run_id)
     res_by_task = {}
     if run_id:
-        sj = RUNS / run_id / 'summary.json'
+        sj = args.runs_dir / run_id / 'summary.json'
         if sj.exists():
             try:
                 data = json.loads(sj.read_text())
@@ -171,7 +265,7 @@ def main():
         failure = None
         task_log = None
         if run_id:
-            cand_logs = list((RUNS / run_id).glob(f'{slug}_v*/run.log'))
+            cand_logs = list((args.runs_dir / run_id).glob(f'{slug}_v*/run.log'))
             if cand_logs:
                 task_log = str(cand_logs[0])
                 try:
@@ -192,7 +286,7 @@ def main():
             'reward': reward, 'seconds': round(float(seconds), 1) if seconds is not None else None,
             'failure_mode': failure, 'budget_s': args.budget,
             'agent': 'cua-agent', 'model': MODEL,
-            'log': str(log_path.relative_to(ROOT)), 'task_log': task_log,
+            'log': os.path.relpath(log_path, ROOT), 'task_log': task_log,
         })
     # Retry infrastructure failures (desktop-service/transport errors, missing results) sequentially.
     infra_kw = ('UNKNOWN', 'API_ERROR', 'transport', 'unsupported', 'broken pipe', 'screenshot unavailable', 'FailedPrecondition', 'missing')
@@ -211,23 +305,37 @@ def main():
         print(f'[benchmark] retrying {len(retry_slugs)} infra-failed tasks:', [r0['task'] for r0 in retry_slugs], flush=True)
         for rec in retry_slugs:
             slug = rec['task']; path = rec['path']
-            rlog = LOGDIR / f'retry_{slug}_{attempt}.log'
-            cmd = [str(ROOT / '.venv' / 'bin' / 'cb'), 'run', 'task', path, '--agent', 'cua-agent',
+            rlog = logdir / f'retry_{slug}_{attempt}.log'
+            cmd = [str(args.cb_path), 'run', 'task', path, '--agent', 'cua-agent',
                    '--model', MODEL, '--max-steps', '1000000', '--runtime', 'runc', '--retries', str(args.retries)]
             t1 = time.time()
+            retry_started_at = datetime.now(timezone.utc).isoformat()
+            retry_start = time.monotonic()
+            retry_timeout = False
+            retry_receipt = rlog.with_suffix('.json') if args.receipt_dir else None
             with open(rlog, 'w') as lf:
                 lf.write('CMD: ' + ' '.join(cmd) + '\n'); lf.flush()
-                pp = subprocess.Popen(cmd, cwd=str(ROOT), env=env, stdout=lf, stderr=subprocess.STDOUT, text=True)
+                try:
+                    pp = subprocess.Popen(cmd, cwd=str(ROOT), env=env, stdout=lf, stderr=subprocess.STDOUT)
+                except OSError as exc:
+                    write_receipt(retry_receipt, provenance, cmd=cmd, args=args,
+                                  started_at=retry_started_at, start=retry_start, phase='retry',
+                                  log_path=rlog, launch_error=type(exc).__name__)
+                    print(f'[benchmark] could not start retry cb: {type(exc).__name__}', file=sys.stderr)
+                    continue
                 try:
                     pp.wait(timeout=args.budget + 420)
                 except subprocess.TimeoutExpired:
+                    retry_timeout = True
                     pp.kill(); pp.wait(timeout=30)
-            ltxt = strip_ansi(rlog.read_text(errors='ignore'))
-            mm = re.search(r'Run ID:\s+(\S+)', ltxt)
-            rid = mm.group(1) if mm else None
+            ltxt = strip_ansi(rlog.read_text(errors='replace'))
+            rid = run_id_from_log(ltxt)
+            write_receipt(retry_receipt, provenance, cmd=cmd, args=args,
+                          started_at=retry_started_at, start=retry_start, phase='retry',
+                          log_path=rlog, returncode=pp.returncode, timed_out=retry_timeout, run_id=rid)
             rr = {}
             if rid:
-                sj = RUNS / rid / 'summary.json'
+                sj = args.runs_dir / rid / 'summary.json'
                 for _ in range(30):
                     if sj.exists():
                         try:
@@ -238,7 +346,7 @@ def main():
             reward2 = rr.get('reward'); secs2 = rr.get('duration_s'); st2 = rr.get('status') or ('missing' if not rr else 'unknown')
             fm2 = None; tlog = None
             if rid:
-                c2 = list((RUNS / rid).glob(f'{slug}_v*/run.log'))
+                c2 = list((args.runs_dir / rid).glob(f'{slug}_v*/run.log'))
                 if c2:
                     tlog = str(c2[0])
                     tt = c2[0].read_text(errors='ignore')
@@ -247,7 +355,7 @@ def main():
             if rr.get('error'): fm2 = fm2 or str(rr.get('error'))[:200]
             rec.update({'run_id': rid, 'status': st2, 'reward': reward2,
                         'seconds': round(float(secs2), 1) if secs2 is not None else round(time.time()-t1, 1),
-                        'failure_mode': fm2, 'log': str(rlog.relative_to(ROOT)), 'task_log': tlog, 'retry_of': rec.get('run_id')})
+                        'failure_mode': fm2, 'log': os.path.relpath(rlog, ROOT), 'task_log': tlog, 'retry_of': rec.get('run_id')})
             print(f'[benchmark] retry done {slug} reward={reward2} status={st2} run={rid}', flush=True)
             write_outputs(results, args, time.time() - t0, generated)
     summary = write_outputs(results, args, time.time() - t0, generated)

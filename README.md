@@ -127,6 +127,33 @@ images/lifesci-gui/           image build files including the strict GUI-only 1.
 .venv/bin/python evaluation/build_video_paper.py
 ```
 
+The benchmark runner reads `OPENAI_API_KEY` from the environment and honors
+`OPENAI_API_BASE` for the endpoint:
+
+```bash
+export OPENAI_API_KEY=...
+```
+
+Runs are looked up under `$XDG_DATA_HOME/cua-bench/runs` (default
+`~/.local/share/cua-bench/runs`), the same rule cua-bench uses, and the runner
+passes the matching `XDG_DATA_HOME` to the `cb` subprocess. `--runs-dir` accepts
+another directory with that same `.../cua-bench/runs` layout. Set `--cb-path` if
+your executable is not `.venv/bin/cb`.
+
+To also retain per-attempt receipts and separate process logs:
+
+```bash
+.venv/bin/python evaluation/run_video_bio_benchmark.py \
+  --budget 10800 --workers 8 --receipt-dir /path/to/private/receipts
+```
+
+The runner creates a unique directory and records the exact command, Git revision
+(and whether tracked files were dirty), native run ID, exit status, and timeout
+for the dataset run and any infrastructure retries. A receipt establishes what
+the runner invoked, not whether the agent passed. Inspect the native result or
+the benchmark summary for scores. Receipts exclude the environment, but process
+logs can contain private task or provider data; review them before sharing.
+
 Run a single task in a real sandbox:
 
 ```bash
