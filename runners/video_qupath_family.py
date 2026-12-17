@@ -11,11 +11,11 @@ BENCH_ROOT = Path(__file__).resolve().parents[1]
 if str(BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(BENCH_ROOT))
 from runners.gui_native_lib import parse_ods, sheet_values, parse_odt, png_info  # noqa: E402
+from runners.desktop_image import desktop_image  # noqa: E402
 from runners.gui_only import GUI_ONLY_NOTE, enforce_gui_only, gui_only_violated  # noqa: E402
 from runners.video_common import close, build_ods, build_odt  # noqa: E402
 
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.6'
 SHARED = Path(__file__).resolve().parents[1] / 'tasks' / 'video-bio' / '_assets' / 'qupath'
 
 CREATE_GROOVY = r'''import qupath.lib.projects.Projects
@@ -99,7 +99,7 @@ def load_task(here: Path, cfg: dict):
     return [cb.Task(task_id=cfg['task_id'], description=cfg['description'] + '\n\n' + GUI_ONLY_NOTE,
         metadata={'software': 'QuPath 0.6.0 + LibreOffice Calc/Writer', 'workflow': 'video-derived',
                   'domain': 'video-bio', 'source_video': cfg.get('source', {}).get('bvid', '')},
-        computer={'provider': 'native', 'setup_config': {'os_type': 'linux', 'width': 1440, 'height': 960, 'image': IMAGE}})]
+        computer={'provider': 'native', 'setup_config': {'os_type': 'linux', 'width': 1440, 'height': 960, 'image': desktop_image()}})]
 
 async def setup_task(task_cfg, session, here: Path, cfg: dict):
     await session.run_command(f'mkdir -p {IN_DIR}/images {OUT_DIR}/exports/geojson /tmp/qp_scripts', check=False)

@@ -133,6 +133,17 @@ Run a single task in a real sandbox:
 .venv/bin/cb run tasks/video-bio/video-imagej-cell-count --runtime runc
 ```
 
+### Desktop image on other runner hosts
+
+Task loading defaults to `localhost:5000/lifesci-gui:1.6`. Hosts with a different accessible registry can set `LIFESCI_DESKTOP_IMAGE` before invoking `cb` or the evaluation runners:
+
+```bash
+LIFESCI_DESKTOP_IMAGE=registry.example.org/team/lifesci-gui:1.6 \
+  .venv/bin/cb run tasks/video-bio/video-imagej-cell-count --runtime runc
+```
+
+Use a trusted mirror of the strict 1.6 image, preferably pinned with `@sha256:<digest>`. This option selects the image reference only; it does not build the image, change the GUI-only checks, or certify a different image as compatible.
+
 ## Version
 
 **LifeScience-Med CUABench 1.0 (Initial Release)** — December 2026.

@@ -11,13 +11,13 @@ if str(BENCH_ROOT) not in sys.path:
 from runners.gui_viz_lib import png_info, build_ods, ods_has_chart, zip_text  # noqa: E402
 from runners.gui_native_lib import parse_odt  # noqa: E402
 from runners.video_common import build_odt  # noqa: E402
+from runners.desktop_image import desktop_image  # noqa: E402
 from runners.gui_only import GUI_ONLY_NOTE, enforce_gui_only, gui_only_violated  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 SHARED = HERE.parent / '_assets' / 'igv'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.6'
 
 DESCRIPTION = (
     "本任务取材自 Bilibili 教程「基因组可视化软件IGV的使用方法」(BV1RF411E7KM, https://www.bilibili.com/video/BV1RF411E7KM/)。\n"
@@ -39,7 +39,7 @@ def load():
     return [cb.Task(task_id='video-igv-chr22-review', description=DESCRIPTION + '\n\n' + GUI_ONLY_NOTE,
                     metadata={'software': 'IGV + LibreOffice Calc/Writer', 'workflow': 'video-derived',
                               'domain': 'video-bio', 'source_video': 'BV1RF411E7KM'},
-                    computer={'provider': 'native', 'setup_config': {'os_type': 'linux', 'width': 1280, 'height': 900, 'image': IMAGE}})]
+                    computer={'provider': 'native', 'setup_config': {'os_type': 'linux', 'width': 1280, 'height': 900, 'image': desktop_image()}})]
 
 @cb.setup_task(split='train')
 async def setup(task_cfg: cb.Task, session: cb.DesktopSession):

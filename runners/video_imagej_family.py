@@ -13,13 +13,13 @@ BENCH_ROOT = Path(__file__).resolve().parents[1]
 if str(BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(BENCH_ROOT))
 from runners.gui_native_lib import parse_ods, sheet_values, parse_odt, parse_imagej_csv, parse_roi_zip, png_info, png_to_rgb, rgb_region_stats  # noqa: E402
+from runners.desktop_image import desktop_image  # noqa: E402
 from runners.gui_only import GUI_ONLY_NOTE, enforce_gui_only, gui_only_violated  # noqa: E402
 from runners.video_common import close  # noqa: E402
 
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
 IJ_DIR = OUT_DIR + '/imagej'
 ROI_DIR = OUT_DIR + '/imagej'
-IMAGE = 'localhost:5000/lifesci-gui:1.6'
 
 SPECS = {
     'count': {'cols': ['Field', 'N_Objects', 'Mean_Area', 'Mean_Circ'], 'num': ['N_Objects', 'Mean_Area', 'Mean_Circ'], 'roi': True},
@@ -37,7 +37,7 @@ def load_task(here: Path, cfg: dict):
         metadata={'software': cfg.get('software', 'ImageJ/Fiji + LibreOffice Calc/Writer'),
                   'workflow': 'video-derived', 'domain': 'video-bio',
                   'source_video': cfg.get('source', {}).get('bvid', '')},
-        computer={'provider': 'native', 'setup_config': {'os_type': 'linux', 'width': 1280, 'height': 900, 'image': IMAGE}},
+        computer={'provider': 'native', 'setup_config': {'os_type': 'linux', 'width': 1280, 'height': 900, 'image': desktop_image()}},
     )]
 
 async def setup_task(task_cfg, session, here: Path, cfg: dict):

@@ -11,12 +11,12 @@ from runners.gui_native_lib import (  # noqa: E402
     parse_ods, sheet_values, parse_odt, contains_number,
     parse_xcf, png_info, png_to_rgb, rgb_region_stats,
 )
+from runners.desktop_image import desktop_image  # noqa: E402
 from runners.gui_only import GUI_ONLY_NOTE, enforce_gui_only, gui_only_violated  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ASSETS, REF = HERE / 'assets', HERE / 'reference'
 IN_DIR, OUT_DIR = '/home/cua/data', '/home/cua/out'
-IMAGE = 'localhost:5000/lifesci-gui:1.6'
 VALID_CASES = ['Case01', 'Case02', 'Case03', 'Case04']
 
 DESCRIPTION = (
@@ -53,7 +53,7 @@ def load():
         description=DESCRIPTION + '\n\n' + GUI_ONLY_NOTE,
         metadata={'software': 'QuPath 0.6.0 + LibreOffice Calc/Writer', 'workflow': 'T1,P1,D4',
                   'domain': 'gui-flagship', 'source': 'deterministic synthetic brightfield H-DAB IHC'},
-        computer={'provider': 'native', 'setup_config': {'os_type': 'linux', 'width': 1440, 'height': 960, 'image': IMAGE}},
+        computer={'provider': 'native', 'setup_config': {'os_type': 'linux', 'width': 1440, 'height': 960, 'image': desktop_image()}},
     )]
 
 @cb.setup_task(split='train')
