@@ -128,10 +128,17 @@ images/lifesci-gui/           image build files including the strict GUI-only 1.
 ```
 
 The benchmark runner reads `OPENAI_API_KEY` from the environment and honors
-`OPENAI_API_BASE` for the endpoint. Set `--runs-dir` (or `CUA_BENCH_RUNS_DIR`)
-if your cua-bench writes its native run directories somewhere other than
-`~/.local/share/cua-bench/runs`. Set `--cb-path` if your executable is not
-`.venv/bin/cb`.
+`OPENAI_API_BASE` for the endpoint:
+
+```bash
+export OPENAI_API_KEY=...
+```
+
+Runs are looked up under `$XDG_DATA_HOME/cua-bench/runs` (default
+`~/.local/share/cua-bench/runs`), the same rule cua-bench uses, and the runner
+passes the matching `XDG_DATA_HOME` to the `cb` subprocess. `--runs-dir` accepts
+another directory with that same `.../cua-bench/runs` layout. Set `--cb-path` if
+your executable is not `.venv/bin/cb`.
 
 To also retain per-attempt receipts and separate process logs:
 

@@ -10,7 +10,33 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_RUNS = Path.home() / '.local' / 'share' / 'cua-bench' / 'runs'
+
+
+def default_runs_dir() -> Path:
+    """Match cua-bench's rule: $XDG_DATA_HOME/cua-bench/runs."""
+    xdg_data = os.environ.get('XDG_DATA_HOME') or str(Path.home() / '.local' / 'share')
+    return Path(xdg_data).expanduser() / 'cua-bench' / 'runs'
+
+
+def xdg_data_home_for_runs_dir(runs_dir: Path) -> Path:
+    """Return the XDG_DATA_HOME that makes cb write into runs_dir.
+
+    cua-bench always resolves its runs directory as $XDG_DATA_HOME/cua-bench/runs,
+    so a custom --runs-dir must follow that same layout.
+    """
+    if runs_dir.name != 'runs' or runs_dir.parent.name != 'cua-bench':
+        raise ValueError(f'--runs-dir must end with cua-bench/runs to match cua-bench: {runs_dir}')
+    return runs_dir.parent.parent
+
+
+def read_api_key():
+    """Backwards-compatible helper for the resume script; OPENAI_API_KEY is the only source."""
+    return os.environ.get('OPENAI_API_KEY', '').strip() or None
+
+
+DEFAULT_RUNS = default_runs_dir()
+# Import-compatible alias used by evaluation/run_video_bio_benchmark_resume.py.
+RUNS = DEFAULT_RUNS
 LOGDIR = ROOT / 'evaluation' / 'logs' / 'video_bio_benchmark'
 DATASET = ROOT / 'evaluation' / 'video_bio_dataset'
 OUT_JSON = ROOT / 'evaluation' / 'results' / 'video_bio_benchmark.json'
@@ -139,15 +165,20 @@ def main():
     ap.add_argument('--workers', type=int, default=10)
     ap.add_argument('--retries', type=int, default=1)
     ap.add_argument('--retry-infra', type=int, default=1)
-    ap.add_argument('--runs-dir', type=Path,
-                    default=Path(os.environ.get('CUA_BENCH_RUNS_DIR', DEFAULT_RUNS)),
-                    help='cua-bench run directory containing run-ID subdirectories')
+    ap.add_argument('--runs-dir', type=Path, default=None,
+                    help='cua-bench runs directory containing run-ID subdirectories; must end '
+                         'with cua-bench/runs (default: $XDG_DATA_HOME/cua-bench/runs)')
     ap.add_argument('--cb-path', type=Path, default=ROOT / '.venv' / 'bin' / 'cb',
                     help='path to the installed cb executable')
     ap.add_argument('--receipt-dir', type=Path,
                     help='write private JSON receipts and process logs in a unique subdirectory')
     args = ap.parse_args()
-    args.runs_dir = args.runs_dir.expanduser().resolve()
+    args.runs_dir = (args.runs_dir.expanduser().resolve() if args.runs_dir
+                     else default_runs_dir().resolve())
+    try:
+        child_xdg_data_home = xdg_data_home_for_runs_dir(args.runs_dir)
+    except ValueError as exc:
+        ap.error(str(exc))
     args.cb_path = args.cb_path.expanduser().resolve()
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     if not key:
@@ -169,6 +200,8 @@ def main():
     env['OPENAI_API_KEY'] = key
     env['OPENAI_API_BASE'] = env.get('OPENAI_API_BASE', 'https://ark.cn-beijing.volces.com/api/v3')
     env['CUA_AGENT_TIME_LIMIT_S'] = str(args.budget)
+    # cua-bench writes runs to $XDG_DATA_HOME/cua-bench/runs; keep the child aligned with --runs-dir.
+    env['XDG_DATA_HOME'] = str(child_xdg_data_home)
     cmd = [str(args.cb_path), 'run', 'dataset', str(DATASET),
            '--agent', 'cua-agent', '--model', MODEL, '--max-steps', '1000000',
            '--runtime', 'runc', '-j', str(args.workers), '--max-variants', '1',
