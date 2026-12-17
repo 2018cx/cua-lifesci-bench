@@ -15,7 +15,7 @@ for c in cands:
 task_tbl='\n'.join(rows)
 n_eval=bench.get('n_evaluated',8); n_ip=bench.get('n_in_progress',12)
 section = '''<!-- video-gui-only-benchmark -->
-## 🎬 LifeSci-VideoBench 1.0 (Initial Release): Can Frontier GUI Agents Complete Complex Life-Science Tasks?
+## 🎬 LifeScience-Med CUABench 1.0 (Initial Release): Can Frontier CUA Agents Complete Complex Life-Science Tasks?
 
 ![Oracle](https://img.shields.io/badge/Oracle-20%2F20%20reward%3D1.0-brightgreen)
 ![GUI-only](https://img.shields.io/badge/GUI--only-lifesci--gui%3A1.6-blue)
@@ -23,9 +23,9 @@ section = '''<!-- video-gui-only-benchmark -->
 ![Offline tests](https://img.shields.io/badge/offline%20tests-74%20passing-success)
 ![Paper](https://img.shields.io/badge/paper-LaTeX%20%2B%20PDF-orange)
 
-**Research question.** Can today's frontier GUI agents complete complex, multi-application life-science workflows end-to-end when they must operate through the graphical interface alone? Existing scientific CUA evaluations often check only final artifacts, allowing terminal or scripting shortcuts that conflate coding ability with GUI competence.
+**Research question.** Can today's frontier CUA agents complete complex, multi-application life-science workflows end-to-end when they must operate through the graphical interface alone? Existing scientific CUA evaluations often check only final artifacts, allowing terminal or scripting shortcuts that conflate coding ability with GUI competence.
 
-**LifeSci-VideoBench 1.0** is our initial-release answer: a strict GUI-only benchmark derived from **9 public Bilibili life-science tutorials** through a manifest-driven video-to-task pipeline (**20 time-indexed segments**, **60 evidence keyframes**, **20 task candidates**, **20 native cua-bench tasks** under __BT__tasks/video-bio/__BT__ and __BT__tasks/gui-flagship/__BT__), covering ImageJ/Fiji, IGV, QuPath 0.6.0, PyMOL, GIMP 2.10 and LibreOffice Calc/Writer. Terminal emulators, launchers and run dialogs are removed, a process watcher zeroes any terminal violation, and pure-script VCF/PDB computations are replaced by GUI reference tables. All 20 tasks pass their Oracle (reward 1.0); in the preliminary strict GUI-only agent snapshot, the frontier agent earns **0 full passes** on the evaluated tasks despite spending the full 3-hour budget inside visible GUI applications—a qualitative failure of interaction efficiency and long-horizon state tracking rather than artifact plausibility.
+**LifeScience-Med CUABench 1.0** is our initial-release answer: a strict GUI-only benchmark derived from **9 public Bilibili life-science tutorials** through a manifest-driven video-to-task pipeline (**20 time-indexed segments**, **60 evidence keyframes**, **20 task candidates**, **20 native cua-bench tasks** under __BT__tasks/video-bio/__BT__ and __BT__tasks/gui-flagship/__BT__), covering ImageJ/Fiji, IGV, QuPath 0.6.0, PyMOL, GIMP 2.10 and LibreOffice Calc/Writer. Terminal emulators, launchers and run dialogs are removed, a process watcher zeroes any terminal violation, and pure-script VCF/PDB computations are replaced by GUI reference tables. All 20 tasks pass their Oracle (reward 1.0); in the preliminary strict GUI-only agent snapshot, the frontier agent earns **0 full passes** on the evaluated tasks despite spending the full 3-hour budget inside visible GUI applications—a qualitative failure of interaction efficiency and long-horizon state tracking rather than artifact plausibility.
 
 ![Pipeline](docs/video_paper/figures/pipeline_figure.png)
 ![Portfolio](docs/video_paper/figures/portfolio_figure.png)
@@ -70,7 +70,7 @@ else:
     idx=txt.find('## Demo videos')
     txt=(txt[:idx]+section+txt[idx:]) if idx>0 else (txt+'\n\n'+section)
 readme.write_text(txt)
-rep=['# Strict GUI-Only Video-Derived Benchmark — Report','',
+rep=['# LifeScience-Med CUABench 1.0 (Initial Release) — Strict GUI-Only Report','',
      '- **Tasks:** 20 (18 new + 2 flagship), 9 Bilibili tutorials, 20 segments, 60 evidence keyframes.',
      '- **Strict GUI-only:** image __BT__lifesci-gui:1.6__BT__ removes terminals/terminal shortcuts/run dialogs; per-task terminal-process watcher zeroes violating runs.',
      f"- **Oracle:** {oracle['n_passed']}/{oracle['n_tasks']} reward=1.0; offline tests 74 passing.",

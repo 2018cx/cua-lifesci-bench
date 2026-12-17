@@ -1,4 +1,4 @@
-# Strict GUI-Only Video-Derived Benchmark — Report
+# LifeScience-Med CUABench 1.0 (Initial Release) — Strict GUI-Only Report
 
 - **Tasks:** 20 (18 new + 2 flagship), 9 Bilibili tutorials, 20 segments, 60 evidence keyframes.
 - **Strict GUI-only:** image `lifesci-gui:1.6` removes terminals/terminal shortcuts/run dialogs; per-task terminal-process watcher zeroes violating runs.

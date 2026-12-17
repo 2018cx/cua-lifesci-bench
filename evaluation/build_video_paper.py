@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the LifeSci-VideoBench 1.0 paper (research-question-driven, strict GUI-only snapshot)."""
+"""Generate the LifeScience-Med CUABench 1.0 paper (research-question-driven, strict GUI-only snapshot)."""
 from __future__ import annotations
 import argparse, json, shutil, statistics as st
 from pathlib import Path
@@ -66,7 +66,7 @@ def main():
                        f"Every evaluated trajectory spent its three-hour budget inside visible desktop applications (Thunar, ImageJ, GIMP, IGV, LibreOffice and Java GUI windows) "
                        f"with zero terminal-process violations, yet none assembled the multi-application deliverables required by the native checkers. "
                        f"We treat this frozen snapshot as preliminary evidence rather than a final leaderboard; the remaining tasks will update it when the batch completes.")
-        conclusion_txt = (f"LifeSci-VideoBench 1.0 asks whether frontier GUI agents can complete complex life-science tasks end-to-end. "
+        conclusion_txt = (f"LifeScience-Med CUABench 1.0 asks whether frontier CUA agents can complete complex life-science tasks end-to-end. "
                           f"Under strict GUI-only enforcement, our preliminary snapshot of {n_eval}/{len(cands)} evaluated tasks shows 0 full passes and mean reward {mean_r:.3f}, "
                           f"despite Oracle 20/20 reward 1.0 and strong language-model competence. The bottleneck is interaction efficiency and long-horizon state management "
                           f"across native applications, not artifact plausibility. We release tasks, manifests, strict GUI-only image, paper, videos and results to make this failure mode measurable.")
@@ -79,7 +79,7 @@ def main():
         results_txt = (f"All {bench.get('n_run', len(cands))}/{len(cands)} tasks completed evaluation. Mean reward is {mean_r:.4f}, median {med_r:.4f}, "
                        f"and {n_pass}/{len(cands)} tasks reach full reward 1.0; {len(nonzero)} tasks earn non-zero reward (maximum {max_r:.3f}). "
                        f"Figure~\\ref{{fig:scores}} shows per-task scores.")
-        conclusion_txt = (f"LifeSci-VideoBench 1.0 asks whether frontier GUI agents can complete complex life-science tasks end-to-end. "
+        conclusion_txt = (f"LifeScience-Med CUABench 1.0 asks whether frontier CUA agents can complete complex life-science tasks end-to-end. "
                           f"Across {len(cands)} strict GUI-only tasks, the agent reaches mean reward {mean_r:.3f} and {n_pass} full passes, "
                           f"showing a substantial gap between artifact plausibility and end-to-end GUI competence.")
         snap_phrase = "final"
@@ -118,9 +118,8 @@ def main():
 \setlist[itemize]{leftmargin=1.2em,itemsep=0.15em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=1.4em,itemsep=0.15em,topsep=0.2em}
 \title{
-{\normalsize\bfseries LifeSci-VideoBench 1.0 --- Initial Release}\\[6pt]
-\textbf{Can Frontier GUI Agents Complete Complex Life-Science Tasks?}\\[4pt]
-{\large A Strict GUI-Only, Video-Derived 20-Task Benchmark and Preliminary Evidence}
+{\normalsize\bfseries LifeScience-Med CUABench 1.0 --- Initial Release}\\[8pt]
+\textbf{Can Frontier CUA Agents Complete Complex Life-Science Tasks?}
 }
 \author{scalingX\\\small\url{https://github.com/scalingx666-ai/cua-lifesci-bench}}
 \date{December 2026}
@@ -128,18 +127,18 @@ def main():
 \maketitle
 
 \begin{abstract}
-Frontier multimodal agents are increasingly evaluated on desktop tasks, yet it remains unclear whether they can finish genuinely complex life-science workflows through graphical interfaces alone. Existing scientific CUA evaluations often check only final files, allowing agents to bypass the GUI with terminals or generated scripts; an artifact-passing score can therefore conflate visual interaction ability with coding ability. We introduce \textbf{LifeSci-VideoBench 1.0 (Initial Release)}, a 20-task native benchmark extracted from <<N_VIDEOS>> public Bilibili life-science software tutorials through a manifest-driven video-to-task pipeline (<<N_SEG>> segments, 60 evidence keyframes, deterministic assets). Tasks run in a strict GUI-only Linux image that removes terminal emulators, launchers and run dialogs, and a process-level monitor zeroes any run in which a terminal process appears; script-heavy VCF/PDB statistics are replaced by pre-parsed GUI input tables. All 20 tasks pass their real-sandbox Oracle with reward 1.0. <<EVAL_ABS>>
+Frontier multimodal agents are increasingly evaluated on desktop tasks, yet it remains unclear whether they can finish genuinely complex life-science workflows through graphical interfaces alone. Existing scientific CUA evaluations often check only final files, allowing agents to bypass the GUI with terminals or generated scripts; an artifact-passing score can therefore conflate visual interaction ability with coding ability. We introduce \textbf{LifeScience-Med CUABench 1.0 (Initial Release)}, a 20-task native benchmark extracted from <<N_VIDEOS>> public Bilibili life-science software tutorials through a manifest-driven video-to-task pipeline (<<N_SEG>> segments, 60 evidence keyframes, deterministic assets). Tasks run in a strict GUI-only Linux image that removes terminal emulators, launchers and run dialogs, and a process-level monitor zeroes any run in which a terminal process appears; script-heavy VCF/PDB statistics are replaced by pre-parsed GUI input tables. All 20 tasks pass their real-sandbox Oracle with reward 1.0. <<EVAL_ABS>>
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
-A central promise of computer-use agents (CUAs) is that natural-language instructions can be translated into real work inside professional desktop software. OSWorld~\cite{osworld} established the real-VM, state-evaluated methodology; ScienceBoard~\cite{scienceboard} demonstrated that scientific workflows remain difficult for leading models; macOSWorld~\cite{macosworld} and MMBench-GUI~\cite{mmbenchgui} broadened platform coverage and safety assessment. Yet a fundamental question for life-science and medical applications remains unanswered: \emph{can today's frontier GUI agents actually complete complex, multi-application scientific workflows end-to-end when they must operate through the graphical interface?}
+A central promise of computer-use agents (CUAs) is that natural-language instructions can be translated into real work inside professional desktop software. OSWorld~\cite{osworld} established the real-VM, state-evaluated methodology; ScienceBoard~\cite{scienceboard} demonstrated that scientific workflows remain difficult for leading models; macOSWorld~\cite{macosworld} and MMBench-GUI~\cite{mmbenchgui} broadened platform coverage and safety assessment. Yet a fundamental question for life-science and medical applications remains unanswered: \emph{can today's frontier CUA agents actually complete complex, multi-application scientific workflows end-to-end when they must operate through the graphical interface?}
 
 Answering this question requires more than another set of artifact-checked tasks. Many reported scientific CUA evaluations accept any final file that satisfies a checker; an agent with shell access can write a Python script and produce the expected CSV, ODS or figure without ever clicking a menu or reading an application window. Such evaluation measures tool use and coding competence, not graphical interaction. It also hides the real bottleneck of scientific GUI work: discovering controls across several applications, maintaining state across dialogs, and recovering from mistakes over long horizons. The field lacks a benchmark that both \emph{derives tasks from real scientific tutorials} and \emph{seals the graphical interface}.
 
-We answer this call with \textbf{LifeSci-VideoBench 1.0}, an initial-release benchmark of 20 strict GUI-only tasks extracted from <<N_VIDEOS>> public Bilibili tutorials covering ImageJ/Fiji, IGV, QuPath 0.6.0, PyMOL, GIMP and LibreOffice Calc/Writer. Our study asks three research questions:
+We answer this call with \textbf{LifeScience-Med CUABench 1.0}, an initial-release benchmark of 20 strict GUI-only tasks extracted from <<N_VIDEOS>> public Bilibili tutorials covering ImageJ/Fiji, IGV, QuPath 0.6.0, PyMOL, GIMP and LibreOffice Calc/Writer. Our study asks three research questions:
 \begin{itemize}
-\item \textbf{RQ1 (Feasibility):} Can a frontier GUI agent complete complex life-science tasks end-to-end under strict GUI-only control and a three-hour wall-clock budget?
+\item \textbf{RQ1 (Feasibility):} Can a frontier CUA agent complete complex life-science tasks end-to-end under strict GUI-only control and a three-hour wall-clock budget?
 \item \textbf{RQ2 (Characterising failure):} If not, what dominates failure---domain knowledge, checker mismatch, or interaction efficiency and long-horizon state tracking?
 \item \textbf{RQ3 (Evaluation validity):} What changes when GUI-only enforcement replaces artifact-only scoring?
 \end{itemize}
@@ -150,13 +149,13 @@ Our contributions are fourfold. First, we present a provenance-preserving video-
 \label{sec:related}
 \textbf{Desktop CUA benchmarks.} OSWorld~\cite{osworld} defined real-VM tasks with executable state evaluators; macOSWorld~\cite{macosworld} brought multilingual coverage to macOS; MMBench-GUI~\cite{mmbenchgui} adds hierarchical multi-platform evaluation including safety; OSWorld-MCP~\cite{osworldmcp} and $\tau$-bench~\cite{tau} study tool-augmented interaction. These suites are primarily general-purpose OS or office benchmarks. Our tasks target open-source research software with rich native state (ROI sets, session XML, project files, molecular scenes and layered images).
 
-\textbf{Scientific and clinical CUA.} ScienceBoard~\cite{scienceboard} is the closest structured scientific GUI benchmark, covering six open-source applications through three-phase JSON tasks; MedUIGym~\cite{meduigym} and clinical CUA suites add safety-aware evaluation. However, existing scientific evaluations rarely separate visual GUI competence from script-mediated artifact production. We position LifeSci-VideoBench as a diagnostic complement: every task is derived from an actual tutorial workflow, and the environment audits GUI-only compliance.
+\textbf{Scientific and clinical CUA.} ScienceBoard~\cite{scienceboard} is the closest structured scientific GUI benchmark, covering six open-source applications through three-phase JSON tasks; MedUIGym~\cite{meduigym} and clinical CUA suites add safety-aware evaluation. However, existing scientific evaluations rarely separate visual GUI competence from script-mediated artifact production. We position LifeScience-Med CUABench as a diagnostic complement: every task is derived from an actual tutorial workflow, and the environment audits GUI-only compliance.
 
 \textbf{Video-to-task pipelines.} Video tutorials encode authentic expert workflows and are a natural source of long-horizon tasks. Our pipeline follows the PALLA artifact-first, manifest-driven architecture~\cite{palla} with explicit stage outputs, local provenance and human verification of segments and task candidates. Unlike purely artifact-driven synthesis, we treat the video segment itself as evidence of a real software workflow and preserve source BVID, URL, time interval, keyframes and parameter hashes.
 
 \textbf{Why strict GUI-only matters.} Three observations motivate our auditing design: (i) file-based checkers cannot observe the modality used to create files; (ii) life-science software exposes both rich GUIs and command-line entry points (ImageJ macros, PyMOL scripts, QuPath scripts, GIMP batch), so agents drift toward scripting; (iii) scientific workflows require cross-application state transfer (e.g., measurements $\to$ Calc $\to$ Writer/GIMP). Removing terminal shortcuts and replacing script-only computations with GUI reference tables isolates the graphical capability of interest.
 
-\section{LifeSci-VideoBench 1.0: Construction and Tasks}
+\section{LifeScience-Med CUABench 1.0: Construction and Tasks}
 \label{sec:bench}
 \begin{figure*}[t]
 \centering
@@ -203,7 +202,7 @@ All <<N_TASKS>> tasks are feasible by construction: we execute each task's Oracl
 \label{fig:oracle}
 \end{figure}
 
-\section{Can Frontier GUI Agents Complete the Tasks?}
+\section{Can Frontier CUA Agents Complete the Tasks?}
 \label{sec:eval}
 \paragraph{Protocol.} We evaluate \texttt{cua-agent} with \texttt{openai/deepseek-v4-1-flash-1214-261214} on all <<N_TASKS>> tasks, one attempt per task. The agent has no practical step cap (\texttt{--max-steps 1000000}) and a wall-clock limit of <<BUDGET_TXT>> per task, with up to <<CONCURRENCY>> concurrent fresh sandboxes. The agent receives only screenshots and peripheral computer actions and is scored by the real checker even when the wall-clock limit is reached. All runs use the strict GUI-only image and terminal-violation gate.
 
@@ -222,7 +221,7 @@ All <<N_TASKS>> tasks are feasible by construction: we execute each task's Oracl
 
 \section{Discussion and Broader Implications}
 \label{sec:discussion}
-Our preliminary answer to the title question is \emph{not yet}. Frontier models possess substantial scientific knowledge and can reason about the required deliverables, but current GUI agents cannot reliably execute complex life-science workflows end-to-end through visible interfaces within three hours. Three design lessons follow for the community. First, scientific CUA benchmarks should report \emph{GUI-only audited scores} separately from script-assisted artifact scores; terminal access changes the measured capability qualitatively. Second, progress requires better interaction efficiency---faster visual grounding, stronger keyboard/menu shortcuts, hierarchical planning and checkpointing across applications---rather than only larger domain knowledge. Third, video-derived tasks are a scalable source of realistic, multi-application workflows: the tutorials naturally contain parameter choices, QC exclusions and reporting conventions that synthetic toy tasks miss.
+Our preliminary answer to the title question is \emph{not yet}. Frontier models possess substantial scientific knowledge and can reason about the required deliverables, but current CUA agents cannot reliably execute complex life-science workflows end-to-end through visible interfaces within three hours. Three design lessons follow for the community. First, scientific CUA benchmarks should report \emph{GUI-only audited scores} separately from script-assisted artifact scores; terminal access changes the measured capability qualitatively. Second, progress requires better interaction efficiency---faster visual grounding, stronger keyboard/menu shortcuts, hierarchical planning and checkpointing across applications---rather than only larger domain knowledge. Third, video-derived tasks are a scalable source of realistic, multi-application workflows: the tutorials naturally contain parameter choices, QC exclusions and reporting conventions that synthetic toy tasks miss.
 
 \section{Threats to Validity and Limitations}
 \label{sec:limits}

@@ -97,7 +97,7 @@ def main():
         ag = str(b.get('reward')) if state_label == 'evaluated' and b.get('reward') is not None else state_label
         rows.append(f"| {slug} | {c['source']['bvid']} | {o.get('reward','-')} | {ag} |")
     card = f"""---
-pretty_name: Video-Derived GUI Tasks for Life-Science CUA
+pretty_name: LifeScience-Med CUABench 1.0 (Initial Release)
 tags:
 - computer-use-agents
 - gui-agents
@@ -108,7 +108,9 @@ task_categories:
 - other
 ---
 
-# Video-Derived GUI Tasks for Life-Science Computer-Use Agents
+# LifeScience-Med CUABench 1.0 (Initial Release)
+
+**Can Frontier CUA Agents Complete Complex Life-Science Tasks?**
 
 This dataset contains **20 native cua-bench GUI tasks** extracted from **9 public Bilibili life-science software tutorials** through a manifest-driven video-to-task pipeline. Source videos are used only for local workflow analysis and provenance and are **not redistributed**; all task inputs are deterministic synthetic or open assets.
 
