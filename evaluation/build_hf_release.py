@@ -47,6 +47,7 @@ def main():
     # scripts
     (out / 'scripts').mkdir(exist_ok=True)
     for name in ('run_video_bio_oracle.py', 'run_video_bio_benchmark.py', 'run_video_bio_benchmark_resume.py',
+                 'merge_final_benchmark.py',
                  'build_video_paper.py', 'build_video_overview.py',
                  'build_release_figures.py', 'build_readme.py', 'make_timelapse.py', 'make_completed_montage.py'):
         src = ROOT / 'evaluation' / name
@@ -85,9 +86,27 @@ def main():
     # dataset card
     rewards = [float(r['reward']) for r in bench['results'] if r.get('reward') is not None]
     mean_r = float(bench.get('mean_reward') or (st.mean(rewards) if rewards else 0.0))
+    med_r = float(bench.get('median_reward') or 0.0)
+    max_r = float(bench.get('max_reward') or (max(rewards) if rewards else 0.0))
     nonzero = sum(1 for x in rewards if x > 0)
+    n_pass = int(bench.get('n_passed') or sum(1 for x in rewards if x >= 0.999))
+    n_eval = int(bench.get('n_evaluated', len(rewards)))
+    n_ip = int(bench.get('n_in_progress', 0))
+    is_final = bench.get('status') in ('final', 'complete') and n_ip == 0 and n_eval >= 20
     bud = int(bench.get('budget_s_per_task') or 0)
     bud_txt = f'{bud/3600:g} h' if bud >= 3600 else f'{bud} s'
+    steps_med = bench.get('steps_median')
+    nz_rows = sorted([r for r in bench['results'] if r.get('reward') is not None and float(r['reward']) > 0], key=lambda r: -float(r['reward']))
+    nz_desc = ', '.join(f"{r['task']} {float(r['reward']):.3f}" for r in nz_rows) or 'none'
+    if is_final:
+        bench_line = (f"- **Agent benchmark (final):** `cua-agent` + `openai/deepseek-v4-1-flash-1214-261214`, {bud_txt} wall-clock cap per task, unlimited steps, strict GUI-only image; "
+                      f"**{n_eval}/{bench.get('n_tasks', 20)} tasks evaluated**, mean reward **{mean_r:.4f}**, median **{med_r:.4f}**, {n_pass}/{bench.get('n_tasks', 20)} full passes, "
+                      f"**{nonzero} tasks earning non-zero partial credit** ({nz_desc}; maximum {max_r:.3f}); no tasks pending.")
+        tail_line = f"- **Trajectory statistics:** median {float(steps_med):.0f} model steps per task (range {bench.get('steps_min')}–{bench.get('steps_max')}); zero terminal-process violations." if steps_med is not None else ''
+    else:
+        bench_line = (f"- **Agent benchmark (preliminary snapshot):** `cua-agent` + `openai/deepseek-v4-1-flash-1214-261214`, {bud_txt} wall-clock cap per task, unlimited steps, {bench.get('concurrency','-')}-way concurrency; "
+                      f"**{n_eval}/{bench.get('n_tasks', 20)} tasks evaluated**, mean reward **{mean_r:.4f}**, {nonzero}/{len(rewards)} non-zero tasks; **{n_ip} tasks** in progress or awaiting infrastructure retry.")
+        tail_line = ''
     rows = []
     for c in cands:
         slug = c['cua_task_slug']
@@ -132,7 +151,8 @@ This dataset contains **20 native cua-bench GUI tasks** extracted from **9 publi
 - **Real-sandbox Oracle:** {oracle.get('n_passed','?')}/{oracle.get('n_tasks','?')} tasks reward=1.0 on strict GUI-only `lifesci-gui:1.6` (local `runc` containers).
 - **GUI-only guard:** OS terminal emulators, terminal launchers and run-dialog shortcuts are removed from the image; task setup also installs a process-level violation monitor and any terminal process forces reward 0. Pure-script VCF/PDB computations were replaced by pre-parsed GUI input tables.
 - **Offline tests:** 68 pytest checks passing.
-- **Agent benchmark (preliminary snapshot):** `cua-agent` + `openai/deepseek-v4-1-flash-1214-261214`, {bud_txt} wall-clock cap per task, unlimited steps, {bench.get('concurrency','-')}-way concurrency; **{bench.get('n_evaluated', len(rewards))}/{bench.get('n_tasks', 20)} tasks evaluated**, mean reward **{mean_r:.4f}**, {nonzero}/{len(rewards)} non-zero tasks; **{bench.get('n_in_progress', 0)} tasks** in progress or awaiting infrastructure retry.
+{bench_line}
+{tail_line}
 - **Paper:** `paper/main.pdf` (LaTeX source `paper/main.tex`)
 - **Video:** `video/video_bio_benchmark_overview_h264.mp4`
 - **Code:** https://github.com/scalingx666-ai/LifeScience-Med-CUABench
@@ -146,11 +166,12 @@ This dataset contains **20 native cua-bench GUI tasks** extracted from **9 publi
 ## Reproduction
 
 ```bash
-pip install -r requirements.txt  # cua-bench environment (local image lifesci-gui:1.5)
+pip install -r requirements.txt  # cua-bench environment (local image lifesci-gui:1.6)
 pytest -q tasks/video-bio tasks/gui-flagship
 python scripts/run_video_bio_oracle.py
-python scripts/run_video_bio_benchmark.py --budget 10800 --workers 10
-python scripts/plot_video_bio_benchmark.py
+python scripts/run_video_bio_benchmark.py --budget 10800 --workers 12
+python scripts/build_release_figures.py
+python scripts/build_video_paper.py
 ```
 
 ## Provenance and licensing

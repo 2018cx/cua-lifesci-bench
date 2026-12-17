@@ -30,7 +30,7 @@
 \maketitle
 
 \begin{abstract}
-Frontier multimodal agents are increasingly evaluated on desktop tasks, yet it remains unclear whether they can finish genuinely complex life-science workflows through graphical interfaces alone. Existing scientific CUA evaluations often check only final files, allowing agents to bypass the GUI with terminals or generated scripts; an artifact-passing score can therefore conflate visual interaction ability with coding ability. We introduce \textbf{LifeScience-Med CUABench 1.0 (Initial Release)}, a 20-task native benchmark extracted from 9 public Bilibili life-science software tutorials through a manifest-driven video-to-task pipeline (20 segments, 60 evidence keyframes, deterministic assets). Tasks run in a strict GUI-only Linux image that removes terminal emulators, launchers and run dialogs, and a process-level monitor zeroes any run in which a terminal process appears; script-heavy VCF/PDB statistics are replaced by pre-parsed GUI input tables. All 20 tasks pass their real-sandbox Oracle with reward 1.0. In a preliminary release snapshot (8/20 tasks evaluated; 12 still running or awaiting infrastructure retry), the frontier agent attains mean reward 0.000, median 0.000, and 0/20 full passes; all evaluated runs exhaust the 3-hour cap after only ~200 GUI steps, leaving no complete deliverable set. The gap is therefore not a small accuracy deficit but a qualitative failure to execute long-horizon life-science workflows through graphical interfaces alone.
+Frontier multimodal agents are increasingly evaluated on desktop tasks, yet it remains unclear whether they can finish genuinely complex life-science workflows through graphical interfaces alone. Existing scientific CUA evaluations often check only final files, allowing agents to bypass the GUI with terminals or generated scripts; an artifact-passing score can therefore conflate visual interaction ability with coding ability. We introduce \textbf{LifeScience-Med CUABench 1.0 (Initial Release)}, a 20-task native benchmark extracted from 9 public Bilibili life-science software tutorials through a manifest-driven video-to-task pipeline (20 segments, 60 evidence keyframes, deterministic assets). Tasks run in a strict GUI-only Linux image that removes terminal emulators, launchers and run dialogs, and a process-level monitor zeroes any run in which a terminal process appears; script-heavy VCF/PDB statistics are replaced by pre-parsed GUI input tables. All 20 tasks pass their real-sandbox Oracle with reward 1.0. Across all 20 tasks under strict GUI-only enforcement, the frontier agent attains mean reward 0.086, median 0.000, and 0/20 full passes, with 5 tasks earning non-zero partial credit (maximum 0.591). Despite Oracle 20/20 reward 1.0, no task is completed end-to-end; the gap is therefore not a small accuracy deficit but a qualitative failure to execute long-horizon life-science workflows through graphical interfaces alone.
 \end{abstract}
 
 \section{Introduction}
@@ -46,7 +46,7 @@ We answer this call with \textbf{LifeScience-Med CUABench 1.0}, an initial-relea
 \item \textbf{RQ3 (Evaluation validity):} What changes when GUI-only enforcement replaces artifact-only scoring?
 \end{itemize}
 
-Our contributions are fourfold. First, we present a provenance-preserving video-to-task workflow producing 20 native tasks, structured JSONL manifests and 60 evidence keyframes. Second, we introduce a strict GUI-only image and monitor: terminal emulators and run dialogs are removed, and any terminal process yields reward 0. Third, we validate every task with a real-sandbox Oracle (20/20 reward 1.0) and 68 offline tests. Fourth, we provide an early empirical answer: in a 3 hours, unlimited-step evaluation of \texttt{cua-agent} with \texttt{deepseek-v4-1-flash-1214-261214}, the evaluated 8/20 tasks yield 0 full passes and mean reward 0.000; trajectories remain inside visible GUI applications for the full budget but complete only about 200 model steps. The insight is that \emph{frontier agents fail complex life-science tasks not because they cannot produce plausible artifacts, but because they cannot navigate and coordinate multi-application GUIs efficiently enough over long horizons.} Artifact-only evaluation can mask this gap; GUI-only evaluation exposes it.
+Our contributions are fourfold. First, we present a provenance-preserving video-to-task workflow producing 20 native tasks, structured JSONL manifests and 60 evidence keyframes. Second, we introduce a strict GUI-only image and monitor: terminal emulators and run dialogs are removed, and any terminal process yields reward 0. Third, we validate every task with a real-sandbox Oracle (20/20 reward 1.0) and 68 offline tests. Fourth, we provide a final empirical answer from a 3-hour, unlimited-step evaluation of \texttt{cua-agent} with \texttt{deepseek-v4-1-flash-1214-261214} across all 20 tasks: 0 full passes, mean reward 0.086, median 0.000, and 5 tasks with non-zero partial credit. Trajectories remain inside visible GUI applications with zero terminal violations and use a median of 1488 model steps (range 109--3763). The insight is that \emph{frontier agents fail complex life-science tasks not because they cannot produce plausible artifacts, but because they cannot navigate and coordinate multi-application GUIs efficiently enough over long horizons.} Artifact-only evaluation can mask this gap; GUI-only evaluation exposes it.
 
 \section{Related Work and Positioning}
 \label{sec:related}
@@ -73,7 +73,7 @@ Our contributions are fourfold. First, we present a provenance-preserving video-
 
 \begin{table*}[t]
 \centering
-\caption{The 20 strict GUI-only tasks: software, source BVID, real-sandbox Oracle reward and agent benchmark snapshot (3 hours cap).}
+\caption{The 20 strict GUI-only tasks: software, source BVID, real-sandbox Oracle reward and agent benchmark reward (3-hour cap).}
 \label{tab:tasks}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -82,21 +82,21 @@ Our contributions are fourfold. First, we present a provenance-preserving video-
 Task & Software & Source BVID & Oracle & Agent & Time (s) \\
 \midrule
 \texttt{video-imagej-cell-count} & ImageJ/Fiji + Calc/Writer & BV1W6CEY6E7q & 1.0 & 0.000 & 11233 \\
-\texttt{video-imagej-intensity-area} & ImageJ/Fiji + Calc/Writer & BV1Xi4y1e77Z & 1.0 & infra\_retry & 266 \\
-\texttt{video-imagej-roi-intensity} & ImageJ/Fiji + Calc/Writer & BV1uNZDBNEkB & 1.0 & in\_progress & - \\
+\texttt{video-imagej-intensity-area} & ImageJ/Fiji + Calc/Writer & BV1Xi4y1e77Z & 1.0 & 0.000 & 11253 \\
+\texttt{video-imagej-roi-intensity} & ImageJ/Fiji + Calc/Writer & BV1uNZDBNEkB & 1.0 & 0.000 & 11348 \\
 \texttt{video-fiji-batch-threshold} & ImageJ/Fiji + Calc/Writer & BV1ok4y1m7Ca & 1.0 & 0.000 & 10941 \\
-\texttt{video-imagej-scale-density} & ImageJ/Fiji + Calc/Writer & BV1ok4y1m7Ca & 1.0 & infra\_retry & 1634 \\
-\texttt{video-imagej-channel-ratio} & ImageJ/Fiji + Calc/Writer & BV1Xi4y1e77Z & 1.0 & in\_progress & - \\
-\texttt{video-imagej-colony-confluence} & ImageJ/Fiji + Calc/Writer & BV1ok4y1m7Ca & 1.0 & in\_progress & - \\
+\texttt{video-imagej-scale-density} & ImageJ/Fiji + Calc/Writer & BV1ok4y1m7Ca & 1.0 & 0.000 & 11126 \\
+\texttt{video-imagej-channel-ratio} & ImageJ/Fiji + Calc/Writer & BV1Xi4y1e77Z & 1.0 & 0.000 & 11124 \\
+\texttt{video-imagej-colony-confluence} & ImageJ/Fiji + Calc/Writer & BV1ok4y1m7Ca & 1.0 & 0.000 & 11322 \\
 \texttt{video-igv-lead-locus} & IGV + Calc/Writer & BV1RF411E7KM & 1.0 & 0.000 & 10941 \\
-\texttt{video-igv-region-summary} & IGV + Calc/Writer & BV1WMsBzZEXT & 1.0 & in\_progress & - \\
+\texttt{video-igv-region-summary} & IGV + Calc/Writer & BV1WMsBzZEXT & 1.0 & 0.000 & 11185 \\
 \texttt{video-igv-multi-locus-panel} & IGV + GIMP + Calc/Writer & BV16J411s7Gf & 1.0 & 0.000 & 10916 \\
-\texttt{video-qupath-single-case} & QuPath 0.6.0 + Calc/Writer & BV1z9JGzYEMd & 1.0 & infra\_retry & 1456 \\
-\texttt{video-qupath-two-case} & QuPath 0.6.0 + Calc/Writer & BV1z9JGzYEMd & 1.0 & in\_progress & - \\
-\texttt{video-qupath-qc-exclusion} & QuPath 0.6.0 + Calc/Writer & BV1z9JGzYEMd & 1.0 & infra\_retry & 266 \\
-\texttt{video-pymol-clean-1eve} & PyMOL + Calc/Writer & BV1JPV7e3EUu & 1.0 & in\_progress & - \\
-\texttt{video-pymol-pocket-1eve} & PyMOL + Calc/Writer & BV1JPV7e3EUu & 1.0 & infra\_retry & 1456 \\
-\texttt{video-pymol-pocket-1p5e} & PyMOL + Calc/Writer & BV1JPV7e3EUu & 1.0 & in\_progress & - \\
+\texttt{video-qupath-single-case} & QuPath 0.6.0 + Calc/Writer & BV1z9JGzYEMd & 1.0 & 0.163 & 11141 \\
+\texttt{video-qupath-two-case} & QuPath 0.6.0 + Calc/Writer & BV1z9JGzYEMd & 1.0 & 0.124 & 11132 \\
+\texttt{video-qupath-qc-exclusion} & QuPath 0.6.0 + Calc/Writer & BV1z9JGzYEMd & 1.0 & 0.000 & 10951 \\
+\texttt{video-pymol-clean-1eve} & PyMOL + Calc/Writer & BV1JPV7e3EUu & 1.0 & 0.591 & 11351 \\
+\texttt{video-pymol-pocket-1eve} & PyMOL + Calc/Writer & BV1JPV7e3EUu & 1.0 & 0.426 & 11130 \\
+\texttt{video-pymol-pocket-1p5e} & PyMOL + Calc/Writer & BV1JPV7e3EUu & 1.0 & 0.426 & 11124 \\
 \texttt{video-gimp-fluorescence-panel} & GIMP + Calc/Writer & BV1uNZDBNEkB & 1.0 & 0.000 & 10899 \\
 \texttt{video-igv-chr22-review} & IGV + Python + Calc & BV1RF411E7KM & 1.0 & 0.000 & 10916 \\
 \texttt{imagej-fluor-batch-report} & ImageJ/Fiji + GIMP + Calc/Writer & BV1ok4y1m7Ca & 1.0 & 0.000 & 10994 \\
@@ -112,7 +112,7 @@ Task & Software & Source BVID & Oracle & Agent & Time (s) \\
 \label{fig:portfolio}
 \end{figure}
 
-\paragraph{Task families and native checkers.} The portfolio spans ImageJ/Fiji (8), IGV (4), QuPath (4), PyMOL (3) and GIMP (1). Each task has an \texttt{evaluate\_task} that reads state out of band: ImageJ Results CSV and ROI Manager zip geometry; IGV session XML and snapshot dimensions; QuPath \texttt{summary.json}, measurements CSV, GeoJSON, ODS/ODT; PyMOL cleaned PDB / pocket residue CSV / PSE / PNG; GIMP XCF layers and PNG statistics; ODS formulas/charts and ODT tables/figures. Component weights are normalized by each task's achievable maximum during validation, yielding oracle scores of exactly 1.0 without any LLM judge. The video-bio and flagship suites are covered by 74 passing offline tests including negative cases.
+\paragraph{Task families and native checkers.} The portfolio spans ImageJ/Fiji (8), IGV (4), QuPath (4), PyMOL (3) and GIMP (1). Each task has an \texttt{evaluate\_task} that reads state out of band: ImageJ Results CSV and ROI Manager zip geometry; IGV session XML and snapshot dimensions; QuPath \texttt{summary.json}, measurements CSV, GeoJSON, ODS/ODT; PyMOL cleaned PDB / pocket residue CSV / PSE / PNG; GIMP XCF layers and PNG statistics; ODS formulas/charts and ODT tables/figures. Component weights are normalized by each task's achievable maximum during validation, yielding oracle scores of exactly 1.0 without any LLM judge. The video-bio and flagship suites are covered by 68 passing offline tests including negative cases.
 
 \section{Real-Sandbox Oracle Validation}
 \label{sec:oracle}
@@ -128,31 +128,31 @@ All 20 tasks are feasible by construction: we execute each task's Oracle in a fr
 \label{sec:eval}
 \paragraph{Protocol.} We evaluate \texttt{cua-agent} with \texttt{openai/deepseek-v4-1-flash-1214-261214} on all 20 tasks, one attempt per task. The agent has no practical step cap (\texttt{--max-steps 1000000}) and a wall-clock limit of 3 hours per task, with up to 12 concurrent fresh sandboxes. The agent receives only screenshots and peripheral computer actions and is scored by the real checker even when the wall-clock limit is reached. All runs use the strict GUI-only image and terminal-violation gate.
 
-\paragraph{RQ1: Feasibility.} Table~\ref{tab:tasks} and Figure~\ref{fig:scores} report the release snapshot: 8/20 tasks have completed evaluation, while 12 tasks remain in progress or await infrastructure retry. Among evaluated tasks, mean reward is 0.0000, median 0.0000, and full-pass count is 0/20; 0 evaluated tasks earn non-zero reward (maximum 0.000). Every evaluated trajectory spent its three-hour budget inside visible desktop applications (Thunar, ImageJ, GIMP, IGV, LibreOffice and Java GUI windows) with zero terminal-process violations, yet none assembled the multi-application deliverables required by the native checkers. We treat this frozen snapshot as preliminary evidence rather than a final leaderboard; the remaining tasks will update it when the batch completes.
+\paragraph{RQ1: Feasibility.} Table~\ref{tab:tasks} and Figure~\ref{fig:scores} report all 20 tasks evaluated under the 3-hour wall-clock cap. Mean reward is 0.0865, median 0.0000, and full-pass count is 0/20; 5 tasks earn non-zero partial credit (maximum 0.591): video-pymol-clean-1eve (0.591); video-pymol-pocket-1eve (0.426); video-pymol-pocket-1p5e (0.426); video-qupath-single-case (0.163); video-qupath-two-case (0.124). 20/20 runs reach the wall-clock limit. Every recorded trajectory stays inside visible desktop applications (Thunar, ImageJ, GIMP, IGV, QuPath, PyMOL and LibreOffice windows) with zero terminal-process violations. Runs complete a median of 1488 model steps (range 109--3763), yet none assembles the full multi-application deliverable set required by the native checkers.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/benchmark_status.png}
-\caption{Strict GUI-only benchmark snapshot for \texttt{cua-agent + deepseek-v4-1-flash-1214-261214} (3 hours cap, unlimited steps). Red rows are completed evaluations at reward 0, gray rows are pending infrastructure retry, blue rows are still in progress.}
+\caption{Strict GUI-only benchmark results for \texttt{cua-agent + deepseek-v4-1-flash-1214-261214} (3-hour cap, unlimited steps). Red rows are completed evaluations at reward 0, orange rows earn partial credit, and green rows reach a full pass.}
 \label{fig:scores}
 \end{figure*}
 
-\paragraph{RQ2: What dominates failure?} The trajectories provide a clear qualitative answer. Every evaluated run satisfies the GUI-only constraint (zero terminal violations). Screenshots show the agent opening Thunar, GIMP create-image dialogs, LibreOffice Calc/Writer, IGV and PyMOL windows, and typing into application-local text fields. Yet a three-hour run completes only about 200 model steps: identifying the right desktop launcher, navigating file pickers, setting parameters in modal dialogs and verifying outputs consumes tens of seconds to minutes per interaction. By contrast, the Oracle produces complete artifact sets in 20.0--82.8\,s. The gap is therefore dominated by \emph{interaction efficiency and long-horizon state tracking across applications}, not by missing domain knowledge or checker intolerance. The agent frequently produces partial directory skeletons (e.g., empty \texttt{imagej/} or \texttt{rois/} folders) but cannot finish the full measurement $\to$ spreadsheet $\to$ figure $\to$ report chain within the budget.
+\paragraph{RQ2: What dominates failure?} The trajectories provide a clear qualitative answer. Every evaluated run satisfies the GUI-only constraint (zero terminal violations). Screenshots show the agent opening Thunar, GIMP create-image dialogs, LibreOffice Calc/Writer, IGV and PyMOL windows, and typing into application-local text fields. Yet a three-hour run completes 1488 model steps (range 109--3763): identifying the right desktop launcher, navigating file pickers, setting parameters in modal dialogs and verifying outputs consumes tens of seconds to minutes per interaction. By contrast, the Oracle produces complete artifact sets in 20.0--82.8\,s. The gap is therefore dominated by \emph{interaction efficiency and long-horizon state tracking across applications}, not by missing domain knowledge or checker intolerance. The agent frequently produces partial directory skeletons (e.g., empty \texttt{imagej/} or \texttt{rois/} folders) but cannot finish the full measurement $\to$ spreadsheet $\to$ figure $\to$ report chain within the budget.
 
-\paragraph{RQ3: Why strict GUI-only evaluation matters.} Artifact-only benchmarks accept whatever process creates a valid file. In our own early engineering runs with terminal access enabled, a scripting-capable agent could write CSVs, ODS or reports through the terminal while bypassing the visual tools altogether. After removing terminals and replacing script-only computations with GUI input tables, the same artifact checkers yield zero complete solutions in the evaluated snapshot. This contrast is the central methodological finding: \emph{GUI benchmark scores are only interpretable when the interface is sealed and audited}; otherwise artifact plausibility masquerades as GUI competence.
+\paragraph{RQ3: Why strict GUI-only evaluation matters.} Artifact-only benchmarks accept whatever process creates a valid file. In our own early engineering runs with terminal access enabled, a scripting-capable agent could write CSVs, ODS or reports through the terminal while bypassing the visual tools altogether. After removing terminals and replacing script-only computations with GUI input tables, the same artifact checkers yield zero complete solutions and mean reward 0.086 across all 20 tasks, with non-zero partial credit only on 5 tasks. This contrast is the central methodological finding: \emph{GUI benchmark scores are only interpretable when the interface is sealed and audited}; otherwise artifact plausibility masquerades as GUI competence.
 
 \section{Discussion and Broader Implications}
 \label{sec:discussion}
-Our preliminary answer to the title question is \emph{not yet}. Frontier models possess substantial scientific knowledge and can reason about the required deliverables, but current CUA agents cannot reliably execute complex life-science workflows end-to-end through visible interfaces within three hours. Three design lessons follow for the community. First, scientific CUA benchmarks should report \emph{GUI-only audited scores} separately from script-assisted artifact scores; terminal access changes the measured capability qualitatively. Second, progress requires better interaction efficiency---faster visual grounding, stronger keyboard/menu shortcuts, hierarchical planning and checkpointing across applications---rather than only larger domain knowledge. Third, video-derived tasks are a scalable source of realistic, multi-application workflows: the tutorials naturally contain parameter choices, QC exclusions and reporting conventions that synthetic toy tasks miss.
+Our final answer to the title question is \emph{not yet}. Frontier models possess substantial scientific knowledge and can reason about the required deliverables, but current CUA agents cannot reliably execute complex life-science workflows end-to-end through visible interfaces within three hours. Three design lessons follow for the community. First, scientific CUA benchmarks should report \emph{GUI-only audited scores} separately from script-assisted artifact scores; terminal access changes the measured capability qualitatively. Second, progress requires better interaction efficiency---faster visual grounding, stronger keyboard/menu shortcuts, hierarchical planning and checkpointing across applications---rather than only larger domain knowledge. Third, video-derived tasks are a scalable source of realistic, multi-application workflows: the tutorials naturally contain parameter choices, QC exclusions and reporting conventions that synthetic toy tasks miss.
 
 \section{Threats to Validity and Limitations}
 \label{sec:limits}
 \begin{itemize}
-\item \textbf{Preliminary snapshot}: only 8/20 tasks have completed the 3-hour evaluation in this release (12 in progress or awaiting infrastructure retry). Findings are directional and will be updated when the run completes.
+
 \item \textbf{Tasks and videos.} 9 Chinese-language tutorials yield 20 tasks; extraction is human-verified and may miss workflows from other software or languages. Inputs are synthetic or open reference data rather than patient records.
 \item \textbf{Single model and single attempt.} The benchmark reports one model and one attempt per task; no pass@$k$ confidence intervals are claimed. Different frontier models or agent scaffolds may behave differently.
 \item \textbf{Oracle vs.\ agent distinction.} Oracle scripts are privileged reference generators; they establish feasibility of assets and checkers, not GUI capability of a model.
-\item \textbf{Snapshot.} preliminary snapshot: 8/20 evaluated, 12 in progress/retry. Results are directional and will be updated as remaining tasks complete.
+\item \textbf{Snapshot.} final release evaluation: all 20/20 tasks evaluated under the 3-hour cap. Each task is evaluated once; partial scores are checker-weighted and do not imply full task completion.
 \end{itemize}
 
 \section{Reproducibility and Artifact Release}
@@ -170,7 +170,7 @@ The overview video is \texttt{evaluation/videos/video\_bio\_benchmark\_overview\
 
 \section{Conclusion}
 \label{sec:conclusion}
-LifeScience-Med CUABench 1.0 asks whether frontier CUA agents can complete complex life-science tasks end-to-end. Under strict GUI-only enforcement, our preliminary snapshot of 8/20 evaluated tasks shows 0 full passes and mean reward 0.000, despite Oracle 20/20 reward 1.0 and strong language-model competence. The bottleneck is interaction efficiency and long-horizon state management across native applications, not artifact plausibility. We release tasks, manifests, strict GUI-only image, paper, videos and results to make this failure mode measurable.
+LifeScience-Med CUABench 1.0 asks whether frontier CUA agents can complete complex life-science tasks end-to-end. Under strict GUI-only enforcement across all 20 tasks, the agent reaches mean reward 0.086, median 0.000, and 0 full passes, with partial credit on 5 tasks, despite Oracle 20/20 reward 1.0 and strong language-model competence. The bottleneck is interaction efficiency and long-horizon state management across native applications, not artifact plausibility. We release tasks, manifests, strict GUI-only image, paper, videos and results to make this failure mode measurable.
 
 \begin{thebibliography}{99}
 \small

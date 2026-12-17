@@ -44,7 +44,10 @@ def main():
     d.rectangle([0,0,W,8],fill=(63,135,242))
     d.text((50,28),'Video-to-Task Pipeline — PALLA-style, artifact-first',font=font(36,True),fill=INK)
     d.text((52,78),'9 public Bilibili tutorials  →  structured manifests  →  20 strict GUI-only native cua-bench tasks',font=font(20),fill=MUTED)
-    stages=[('9','videos','118 min local analysis'),('20','segments','60 evidence keyframes'),('20','task candidates','JSONL provenance'),('20','native tasks','5 GUI families + Calc/Writer'),('20/20','Oracle = 1.0','real runc sandbox'),('8/20','benchmark snapshot','3h cap · in progress')]
+    n_eval0=int(bench.get('n_evaluated',8)); n_ip0=int(bench.get('n_in_progress',max(0,20-n_eval0)))
+    is_final=bench.get('status') in ('final','complete') and n_ip0==0 and n_eval0>=20
+    snap_stage=(f'{n_eval0}/20','benchmark complete',f"3h cap · mean {float(bench.get('mean_reward') or 0):.3f}") if is_final else (f'{n_eval0}/20','benchmark snapshot','3h cap · in progress')
+    stages=[('9','videos','118 min local analysis'),('20','segments','60 evidence keyframes'),('20','task candidates','JSONL provenance'),('20','native tasks','5 GUI families + Calc/Writer'),('20/20','Oracle = 1.0','real runc sandbox'),snap_stage]
     bw,bh,gap=245,220,28; x0=48; y0=160
     for i,(big,mid,small) in enumerate(stages):
         x=x0+i*(bw+gap)
@@ -117,9 +120,15 @@ def main():
     # ---------- Benchmark snapshot chart ----------
     W,H=1800,1240; im=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(im)
     d.rectangle([0,0,W,8],fill=(240,150,54))
-    d.text((60,28),'Strict GUI-Only Benchmark — cua-agent + deepseek (preliminary snapshot)',font=font(36,True),fill=INK)
     n_eval=bench.get('n_evaluated',8); n_ip=bench.get('n_in_progress',12)
-    sub=f"20 tasks · 3 h wall-clock cap per task · unlimited steps · snapshot: {n_eval}/20 evaluated · mean reward {bench.get('mean_reward',0):.3f} · 0 full pass · {n_ip} remaining/retry"
+    is_final=bench.get('status') in ('final','complete') and n_ip==0 and n_eval>=20
+    n_pass=int(bench.get('n_passed',0)); n_nz=int(bench.get('n_nonzero',sum(1 for r in bench['results'] if (r.get('reward') or 0)>0)))
+    title_txt='Strict GUI-Only Benchmark — cua-agent + deepseek' + ('' if is_final else ' (preliminary snapshot)')
+    d.text((60,28),title_txt,font=font(36,True),fill=INK)
+    if is_final:
+        sub=f"20 tasks · 3 h wall-clock cap per task · unlimited steps · all {n_eval}/20 evaluated · mean reward {bench.get('mean_reward',0):.3f} · {n_nz} with partial credit · {n_pass} full passes"
+    else:
+        sub=f"20 tasks · 3 h wall-clock cap per task · unlimited steps · snapshot: {n_eval}/20 evaluated · mean reward {bench.get('mean_reward',0):.3f} · 0 full pass · {n_ip} remaining/retry"
     d.text((62,84),sub,font=font(21),fill=MUTED)
     left,right,top,bottom=500,130,155,105; plot_w=W-left-right
     row_h=(H-top-bottom)//max(len(bench['results']),1)
@@ -136,7 +145,7 @@ def main():
         if state=='evaluated' and reward is not None:
             val=float(reward); bw=max(3,int(val*plot_w)); col=(52,170,110) if val>=0.999 else ((224,93,112) if val==0 else (240,150,54))
             rounded(d,[left,y,left+bw,y+bh],6,col)
-            txt=f'{val:.3f}  (evaluated, {float(r.get("seconds") or 0):.0f}s)'
+            txt=f'{val:.3f}  ({float(r.get("seconds") or 0):.0f}s)' if is_final else f'{val:.3f}  (evaluated, {float(r.get("seconds") or 0):.0f}s)'
             tx=left+bw+10 if bw<plot_w-260 else left+bw-240
             d.text((tx,y+(bh-20)//2),txt,font=font(16,True),fill=INK)
         elif state=='infra_retry':
@@ -145,12 +154,13 @@ def main():
         else:
             rounded(d,[left,y,left+220,y+bh],6,(96,150,235))
             d.text((left+230,y+(bh-20)//2),'in progress (3 h cap)',font=font(16),fill=(70,98,150))
-    d.text((60,H-40),'Snapshot frozen for release: evaluated rows are completed 3-hour runs under the strict GUI-only image; remaining rows continue in background. Oracle baseline: 20/20 reward=1.0.',font=font(16),fill=MUTED)
+    footer_txt=('Final release evaluation: every row is a completed 3-hour run under the strict GUI-only image; Oracle baseline: 20/20 reward=1.0.' if is_final else 'Snapshot frozen for release: evaluated rows are completed 3-hour runs under the strict GUI-only image; remaining rows are in progress or awaiting infrastructure retry. Oracle baseline: 20/20 reward=1.0.')
+    d.text((60,H-40),footer_txt,font=font(16),fill=MUTED)
     im.save(FIG/'benchmark_status.png')
     im.save(RES/'video_bio_benchmark_scores.png')
     # CSV
     with open(RES/'video_bio_benchmark_scores.csv','w',newline='') as f:
-        w=csv.writer(f); w.writerow(['task','agent_reward','evaluation_state','status','seconds','oracle_reward','oracle_run_id'])
+        w=csv.writer(f, lineterminator='\n'); w.writerow(['task','agent_reward','evaluation_state','status','seconds','oracle_reward','oracle_run_id'])
         for r in bench['results']:
             o=o_by.get(r['task'],{})
             w.writerow([r['task'],r.get('reward'),r.get('evaluation_state'),r.get('status'),r.get('seconds'),o.get('reward'),o.get('run_id')])

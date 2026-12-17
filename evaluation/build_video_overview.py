@@ -64,7 +64,13 @@ def slide_title(data):
         d.text((x + 22, 570), c, font=font(26, True), fill=TEXT)
         x += w + 16
     d.text((98, 700), 'Real-sandbox Oracle: 20 / 20  reward = 1.0  ·  strict GUI-only', font=font(32, True), fill=GREEN)
-    d.text((98, 760), 'Benchmark: cua-agent + deepseek · 3 h wall-clock cap · unlimited steps · 8 concurrent', font=font(27), fill=TEXT)
+    n_ip = int(data.get('n_in_progress', 1)) if isinstance(data, dict) else 1
+    is_final = isinstance(data, dict) and data.get('status') in ('final', 'complete') and n_ip == 0 and int(data.get('n_evaluated', 0)) >= 20
+    if is_final:
+        bench_line = f"Benchmark: cua-agent + deepseek · 3 h wall-clock cap · unlimited steps · all {data.get('n_evaluated', 20)}/20 evaluated · mean reward {float(data.get('mean_reward') or 0):.3f}"
+    else:
+        bench_line = f"Benchmark: cua-agent + deepseek · 3 h wall-clock cap · unlimited steps · {data.get('n_evaluated', 8) if isinstance(data, dict) else 8}/20 evaluated"
+    d.text((98, 760), bench_line, font=font(27), fill=TEXT)
     d.text((98, 970), 'scalingX  ·  github.com/scalingx666-ai/LifeScience-Med-CUABench  ·  huggingface.co/datasets/scalingX/LifeScience-Med-CUABench', font=font(22), fill=MUTED)
     return img
 
@@ -149,7 +155,7 @@ def slide_oracle(oracle):
     d.text((90, 140), f'{passed} / {oracle.get("n_tasks", len(o))} tasks  ·  reward = 1.0', font=font(54, True), fill=GREEN)
     secs = [float(r['seconds']) for r in o if r.get('seconds') is not None]
     if secs:
-        d.text((90, 218), f'runtime {min(secs):.1f}–{max(secs):.1f}s  ·  mean {sum(secs)/len(secs):.1f}s  ·  local runc containers  ·  image lifesci-gui:1.5', font=font(26), fill=MUTED)
+        d.text((90, 218), f'runtime {min(secs):.1f}–{max(secs):.1f}s  ·  mean {sum(secs)/len(secs):.1f}s  ·  local runc containers  ·  image lifesci-gui:1.6', font=font(26), fill=MUTED)
     # two columns bars
     maxs = max(secs) if secs else 1.0
     y = 290
@@ -202,7 +208,8 @@ def slide_bench_top(bench):
     if not nz:
         d.text((90, 260), 'No task reached a non-zero reward under this budget.', font=font(28), fill=MUTED)
     nz_txt = f'{len(nz)}'
-    d.text((90, 830), f'Tasks with reward > 0: {nz_txt}   ·   Termination: wall-clock TIME_LIMIT_EXCEEDED for all runs   ·   failures still scored on artifacts written before the limit.', font=font(22), fill=MUTED)
+    n_to = sum(1 for r in res if 'TIME_LIMIT' in str(r.get('failure_mode') or ''))
+    d.text((90, 830), f'Tasks with reward > 0: {nz_txt}   ·   Termination: wall-clock TIME_LIMIT_EXCEEDED for {n_to}/{len(res)} runs   ·   failures still scored on artifacts written before the limit.', font=font(22), fill=MUTED)
     d.text((90, 890), 'This separates partial progress (native artifacts) from full completion and highlights long-horizon planning and UI recovery as open challenges.', font=font(22), fill=MUTED)
     return img
 

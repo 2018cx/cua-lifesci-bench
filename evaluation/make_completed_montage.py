@@ -1,35 +1,27 @@
 #!/usr/bin/env python3
-"""Compose a large evidence montage from real trajectory screenshots of the 8 evaluated strict GUI-only tasks."""
+"""Compose a large evidence montage from real trajectory screenshots of all evaluated strict GUI-only tasks."""
 from __future__ import annotations
-import json, os
+import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path('/Users/max/codebase/rsi/cua-lifesci-bench')
-RUN = Path('/Users/max/.local/share/cua-bench/runs/1c0c3d73')
+RUNS = Path('/Users/max/.local/share/cua-bench/runs')
+BENCH = ROOT/'evaluation'/'results'/'video_bio_benchmark.json'
 OUT = ROOT/'evaluation'/'results'/'completed_gui_only_tasks_montage.png'
-TASKS = [
-    ('imagej-fluor-batch-report', 'ImageJ/Fiji + GIMP + LibreOffice'),
-    ('qupath-ihc-full-workflow', 'QuPath 0.6.0 + LibreOffice'),
-    ('video-imagej-cell-count', 'ImageJ/Fiji + LibreOffice'),
-    ('video-fiji-batch-threshold', 'Fiji/ImageJ + LibreOffice'),
-    ('video-igv-chr22-review', 'IGV + LibreOffice'),
-    ('video-igv-lead-locus', 'IGV + LibreOffice'),
-    ('video-igv-multi-locus-panel', 'IGV + GIMP + LibreOffice'),
-    ('video-gimp-fluorescence-panel', 'GIMP + LibreOffice'),
-]
 FONT_R='/System/Library/Fonts/Supplemental/Arial.ttf'
 FONT_B='/System/Library/Fonts/Supplemental/Arial Bold.ttf'
+
 def font(sz, bold=False):
     try: return ImageFont.truetype(FONT_B if bold else FONT_R, sz)
     except Exception: return ImageFont.load_default()
 
-def to_img(p: Path):
-    return Image.open(p).convert('RGB')
-
-def frames_of(slug):
-    d = RUN/f'{slug}_v0'
-    data = json.loads((d/'trajectory.json').read_text())
+def frames_of(rid, slug):
+    d = RUNS/rid/f'{slug}_v0'
+    tp = d/'trajectory.json'
+    if not tp.exists():
+        return [], 0, None
+    data = json.loads(tp.read_text())
     steps = data.get('steps') or []
     frames = []
     for i, st in enumerate(steps):
@@ -37,59 +29,87 @@ def frames_of(slug):
         for rr in (obs.get('results') or []):
             for it in (rr.get('content') or []):
                 if isinstance(it, dict) and it.get('type') == 'image':
-                    p = it.get('source', {}).get('path')
-                    if p:
-                        ip = d/p
-                        if not ip.exists(): ip = Path(p)
-                        if ip.exists(): frames.append((i+1, ip))
-    return data, frames
+                    p = (it.get('source') or {}).get('path')
+                    if not p:
+                        continue
+                    ip = path = Path(p)
+                    if not path.is_absolute():
+                        ip = d/path
+                    if not ip.exists():
+                        ip = path
+                    if ip.exists():
+                        frames.append((i+1, ip))
+    reward = data.get('final_metrics', {}).get('extra', {}).get('reward')
+    return frames, len(steps), reward
 
 def pick(frames, n_total):
-    # choose representative frames near 40% and 88% of the trajectory timeline
-    if not frames: return []
+    if not frames:
+        return []
     def nearest(frac):
-        target = int(frac*(n_total-1))
+        target = int(frac*(max(1, n_total-1)))
         return min(frames, key=lambda x: abs(x[0]-target))
     a = nearest(0.42); b = nearest(0.88)
-    return [a, b] if a[1] != b[1] else [a]
+    if a[1] == b[1]:
+        if len(frames) > 1:
+            # choose another distinct frame near the end
+            b = frames[-1] if frames[-1][1] != a[1] else frames[0]
+        else:
+            return [a]
+    return [a, b]
 
 def main():
-    W = 2480
+    bench = json.loads(BENCH.read_text())
+    results = list(bench['results'])
+    results_sorted = sorted(results, key=lambda r: (-(float(r.get('reward') or 0)), r['task']))
+    cols = 4
+    rows = (len(results_sorted) + cols - 1) // cols
     header_h = 150
-    cols = 2
-    rows = 4
-    cell_w = 1160
-    cell_h = 450
-    gap = 40
-    canvas_w = 60*2 + cols*cell_w + (cols-1)*gap
-    canvas_h = header_h + rows*cell_h + (rows-1)*30 + 80
+    cell_w, cell_h = 610, 380
+    gap_x, gap_y = 26, 22
+    margin = 56
+    canvas_w = margin*2 + cols*cell_w + (cols-1)*gap_x
+    canvas_h = header_h + rows*cell_h + (rows-1)*gap_y + 80
     img = Image.new('RGB', (canvas_w, canvas_h), (246, 248, 252))
     d = ImageDraw.Draw(img)
     d.rectangle([0,0,canvas_w,8], fill=(224,93,112))
-    d.text((60, 32), 'LifeScience-Med CUABench 1.0 — Strict GUI-Only Evaluated Tasks', font=font(40, True), fill=(22,30,48))
-    d.text((62, 86), 'Real trajectory screenshots from the released snapshot: 8 / 20 tasks evaluated  ·  reward 0.000 on all 8  ·  3-hour wall-clock cap  ·  zero terminal violations  ·  Oracle 20/20', font=font(21), fill=(90,104,130))
-    for idx, (slug, software) in enumerate(TASKS):
-        data, frames = frames_of(slug)
-        picked = pick(frames, len(data.get('steps') or []))
-        reward = None
-        try: reward = data.get('final_metrics', {}).get('extra', {}).get('reward')
-        except Exception: pass
+    n_eval = bench.get('n_evaluated', len(results))
+    mean_r = float(bench.get('mean_reward') or 0)
+    n_nz = bench.get('n_nonzero', sum(1 for r in results if float(r.get('reward') or 0) > 0))
+    d.text((margin, 30), 'LifeScience-Med CUABench 1.0 — Strict GUI-Only Evaluated Tasks', font=font(38, True), fill=(22,30,48))
+    subtitle = (f'Real trajectory screenshots from the released evaluation: {n_eval}/20 tasks evaluated  ·  mean reward {mean_r:.3f}  ·  '
+                f'{n_nz} tasks with non-zero partial credit  ·  3-hour wall-clock cap  ·  zero terminal violations  ·  Oracle 20/20')
+    d.text((margin+2, 84), subtitle, font=font(19), fill=(90,104,130))
+    fw, fh = 285, 272
+    for idx, r in enumerate(results_sorted):
+        slug = r['task']; rid = r.get('run_id') or ''
+        frames, n_steps, traj_reward = frames_of(rid, slug)
+        picked = pick(frames, n_steps)
+        reward = r.get('reward')
+        if reward is None: reward = traj_reward
+        reward = float(reward or 0.0)
         col = idx % cols; row = idx // cols
-        x = 60 + col*(cell_w+gap); y = header_h + row*(cell_h+30)
-        d.rounded_rectangle([x, y, x+cell_w, y+cell_h], radius=16, fill=(255,255,255), outline=(210,218,234), width=2)
-        # header within cell
-        d.text((x+20, y+14), slug, font=font(25, True), fill=(24,32,50))
-        d.text((x+20, y+50), f'{software}   ·   reward {reward if reward is not None else 0.0:.3f}   ·   {len(data.get("steps") or [])} steps', font=font(17), fill=(98,110,134))
-        fw, fh = 548, 330
-        for j, (step, fp) in enumerate(picked[:2]):
-            im = to_img(fp); im.thumbnail((fw, fh), Image.LANCZOS)
-            px = x + 18 + j*(fw+16); py = y + 88
-            img.paste(im, (px + (fw-im.width)//2, py + (fh-im.height)//2))
-            d.rectangle([px, py, px+fw, py+fh], outline=(224,230,240), width=2)
-            label = ('mid-run' if j == 0 else 'late-run') + f'  ·  step {step}'
-            d.rectangle([px, py+fh-26, px+190, py+fh], fill=(24,32,50))
-            d.text((px+8, py+fh-23), label, font=font(14, True), fill=(245,247,252))
-    d.text((60, canvas_h-42), 'No evaluated task completed the required multi-application deliverable set; partial screenshot evidence only. Remaining 12 tasks were still running or awaiting infrastructure retry at snapshot time.', font=font(17), fill=(98,110,134))
+        x = margin + col*(cell_w+gap_x); y = header_h + row*(cell_h+gap_y)
+        d.rounded_rectangle([x, y, x+cell_w, y+cell_h], radius=14, fill=(255,255,255), outline=(210,218,234), width=2)
+        name = slug if len(slug) <= 34 else slug[:33] + '…'
+        d.text((x+16, y+10), name, font=font(17, True), fill=(24,32,50))
+        soft = str(r.get('software') or '')[:30]
+        d.text((x+16, y+36), f'{soft}  ·  reward {reward:.3f}  ·  {n_steps} steps', font=font(12), fill=(98,110,134))
+        if picked:
+            for j, (step, fp) in enumerate(picked[:2]):
+                try:
+                    im = Image.open(fp).convert('RGB')
+                except Exception:
+                    continue
+                im.thumbnail((fw, fh), Image.LANCZOS)
+                px = x + 14 + j*(fw+12); py = y + 62
+                img.paste(im, (px + (fw-im.width)//2, py + (fh-im.height)//2))
+                d.rectangle([px, py, px+fw, py+fh], outline=(224,230,240), width=2)
+                label = ('mid-run' if j == 0 else 'late-run') + f'  ·  step {step}'
+                d.rectangle([px, py+fh-22, px+172, py+fh], fill=(24,32,50))
+                d.text((px+6, py+fh-19), label, font=font(12, True), fill=(245,247,252))
+        else:
+            d.text((x+16, y+120), 'trajectory screenshots unavailable', font=font(14), fill=(130,140,160))
+    d.text((margin, canvas_h-46), 'Every task was evaluated once under the strict GUI-only image (lifesci-gui:1.6) with a 3-hour wall-clock cap and unlimited steps; screenshots are actual trajectory frames from the selected run for each task.', font=font(15), fill=(98,110,134))
     img.save(OUT, optimize=True)
     print('wrote', OUT, img.size, OUT.stat().st_size)
 

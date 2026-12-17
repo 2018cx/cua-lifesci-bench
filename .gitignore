@@ -17,3 +17,5 @@ evaluation/logs/
 evaluation/video_bio_dataset/
 release/
 evaluation/video_bio_resume_dataset_*/
+evaluation/video_bio_retry*_dataset/
+evaluation/video_bio_extra*_dataset/

@@ -5,7 +5,7 @@
 - **Tasks:** 20 (18 new video-derived + 2 flagship), 9 Bilibili tutorials, 20 segments, 60 evidence keyframes.
 - **Strict GUI-only:** image `lifesci-gui:1.6` removes terminals, terminal shortcuts and run dialogs; a per-task terminal-process watcher zeroes violating runs.
 - **Oracle:** 20/20 reward=1.0; 68 offline tests passing.
-- **Agent snapshot:** 8/20 evaluated, mean reward 0.0000, median 0.0000, full pass 0/20; 12 tasks in progress or infrastructure retry.
+- **Agent benchmark:** 20/20 evaluated, mean reward 0.0865, median 0.0000, full pass 0/20, 5 non-zero tasks (max 0.591); 0 tasks pending.
 - **Paper:** `docs/video_paper/main.tex` + `docs/video_paper/main.pdf`
 - **Videos:** `evaluation/videos/video_bio_benchmark_overview_h264.mp4`; timelapses `evaluation/videos/timelapse_*_h264.mp4`
 - **Chart:** `evaluation/results/video_bio_benchmark_scores.png`
@@ -36,27 +36,27 @@
 | video-pymol-pocket-1p5e | cc3af988 | 1.0 | 22.4 |
 | video-gimp-fluorescence-panel | e0f2fb7c | 1.0 | 20.1 |
 
-## Strict GUI-only agent snapshot
+## Strict GUI-only agent benchmark
 
-| Task | state | status | reward | seconds | failure |
-|---|---|---|---|---|---|
-| imagej-fluor-batch-report | evaluated | failed | 0.0 | 10993.9 | TIME_LIMIT_EXCEEDED |
-| qupath-ihc-full-workflow | evaluated | failed | 0.0 | 10941.1 | TIME_LIMIT_EXCEEDED |
-| video-imagej-cell-count | evaluated | failed | 0.0 | 11232.6 | TIME_LIMIT_EXCEEDED |
-| video-imagej-intensity-area | infra_retry | infra_retry | None | 266.1 | agent failure: FailureMode.UNKNOWN |
-| video-imagej-roi-intensity | in_progress | in_progress | None | None | None |
-| video-fiji-batch-threshold | evaluated | failed | 0.0 | 10941.1 | TIME_LIMIT_EXCEEDED |
-| video-imagej-scale-density | infra_retry | infra_retry | None | 1634.4 | agent failure: FailureMode.UNKNOWN |
-| video-imagej-channel-ratio | in_progress | in_progress | None | None | None |
-| video-imagej-colony-confluence | in_progress | in_progress | None | None | None |
-| video-igv-chr22-review | evaluated | failed | 0.0 | 10916.3 | TIME_LIMIT_EXCEEDED |
-| video-igv-lead-locus | evaluated | failed | 0.0 | 10941.1 | TIME_LIMIT_EXCEEDED |
-| video-igv-region-summary | in_progress | in_progress | None | None | None |
-| video-igv-multi-locus-panel | evaluated | failed | 0.0 | 10916.3 | TIME_LIMIT_EXCEEDED |
-| video-qupath-single-case | infra_retry | infra_retry | None | 1456.0 | agent failure: FailureMode.UNKNOWN |
-| video-qupath-two-case | in_progress | in_progress | None | None | None |
-| video-qupath-qc-exclusion | infra_retry | infra_retry | None | 266.0 | agent failure: FailureMode.UNKNOWN |
-| video-pymol-clean-1eve | in_progress | in_progress | None | None | None |
-| video-pymol-pocket-1eve | infra_retry | infra_retry | None | 1456.0 | agent failure: FailureMode.API_ERROR |
-| video-pymol-pocket-1p5e | in_progress | in_progress | None | None | None |
-| video-gimp-fluorescence-panel | evaluated | failed | 0.0 | 10899.3 | TIME_LIMIT_EXCEEDED |
+| Task | state | status | reward | seconds | steps | failure |
+|---|---|---|---|---|---|---|
+| imagej-fluor-batch-report | evaluated | failed | 0.0 | 10993.9 | 203 | TIME_LIMIT_EXCEEDED |
+| qupath-ihc-full-workflow | evaluated | failed | 0.0 | 10941.1 | 209 | TIME_LIMIT_EXCEEDED |
+| video-imagej-cell-count | evaluated | failed | 0.0 | 11232.6 | 109 | TIME_LIMIT_EXCEEDED |
+| video-imagej-intensity-area | evaluated | failed | 0.0 | 11253.0 | 1497 | TIME_LIMIT_EXCEEDED |
+| video-imagej-roi-intensity | evaluated | failed | 0.0 | 11347.8 | 1506 | TIME_LIMIT_EXCEEDED |
+| video-fiji-batch-threshold | evaluated | failed | 0.0 | 10941.1 | 205 | TIME_LIMIT_EXCEEDED |
+| video-imagej-scale-density | evaluated | failed | 0.0 | 11126.2 | 2208 | TIME_LIMIT_EXCEEDED |
+| video-imagej-channel-ratio | evaluated | failed | 0.0 | 11123.7 | 1524 | TIME_LIMIT_EXCEEDED |
+| video-imagej-colony-confluence | evaluated | failed | 0.0 | 11322.1 | 2193 | TIME_LIMIT_EXCEEDED |
+| video-igv-chr22-review | evaluated | failed | 0.0 | 10916.3 | 205 | TIME_LIMIT_EXCEEDED |
+| video-igv-lead-locus | evaluated | failed | 0.0 | 10941.1 | 207 | TIME_LIMIT_EXCEEDED |
+| video-igv-region-summary | evaluated | failed | 0.0 | 11184.9 | 1476 | TIME_LIMIT_EXCEEDED |
+| video-igv-multi-locus-panel | evaluated | failed | 0.0 | 10916.3 | 209 | TIME_LIMIT_EXCEEDED |
+| video-qupath-single-case | evaluated | failed | 0.163 | 11141.0 | 3763 | TIME_LIMIT_EXCEEDED |
+| video-qupath-two-case | evaluated | failed | 0.124 | 11132.4 | 3604 | TIME_LIMIT_EXCEEDED |
+| video-qupath-qc-exclusion | evaluated | failed | 0.0 | 10951.0 | 1495 | TIME_LIMIT_EXCEEDED |
+| video-pymol-clean-1eve | evaluated | failed | 0.591 | 11350.9 | 1482 | TIME_LIMIT_EXCEEDED |
+| video-pymol-pocket-1eve | evaluated | failed | 0.426 | 11129.6 | 2086 | TIME_LIMIT_EXCEEDED |
+| video-pymol-pocket-1p5e | evaluated | failed | 0.426 | 11123.7 | 1496 | TIME_LIMIT_EXCEEDED |
+| video-gimp-fluorescence-panel | evaluated | failed | 0.0 | 10899.3 | 209 | TIME_LIMIT_EXCEEDED |
