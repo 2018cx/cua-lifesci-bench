@@ -386,6 +386,20 @@ async def evaluate_task(task_cfg, session, here: Path, cfg: dict):
                 if ok_rows and 'Mean_Area' in r:
                     ma = sum(x['area_px'] for x in rois) / max(len(rois), 1) * (e['pixel_sizes'][field] ** 2)
                     ok_rows = ok_rows and close(ma, r.get('Mean_Area', r.get('Mean_Area_um2')), rel=0.10, abs_tol=5.0)
+            if ok_rows and cfg['variant'] in ('count', 'batch'):
+                # Results and ROI Manager describe the same exported objects.
+                # Check the pair before accepting their independently plausible totals.
+                csv_areas = [row['Area'] for row in rows]
+                roi_areas = [roi['area_px'] * e['pixel_sizes'][field] ** 2 for roi in rois]
+                ok_rows = (
+                    len(csv_areas) == len(roi_areas)
+                    and all(0 < area < float('inf') for area in csv_areas + roi_areas)
+                    and close(
+                        sum(csv_areas) / len(csv_areas),
+                        sum(roi_areas) / len(roi_areas),
+                        rel=0.10, abs_tol=5.0,
+                    )
+                )
             if ok_rows and 'Mean_Circ' in r:
                 mc = sum(x['Circ'] for x in rows if x.get('Circ') is not None) / max(len(rows), 1)
                 ok_rows = ok_rows and close(mc, r['Mean_Circ'], rel=0.08, abs_tol=0.05)
