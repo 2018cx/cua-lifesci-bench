@@ -50,6 +50,8 @@ artifact plausibility from genuine GUI capability.
 
 ![Strict GUI-only benchmark snapshot](evaluation/results/video_bio_benchmark_scores.png)
 
+![Strict GUI-only evaluated tasks montage](evaluation/results/completed_gui_only_tasks_montage.png)
+
 - **Real-sandbox Oracle:** 20/20 reward = 1.0 in fresh local
   `runc` containers on `lifesci-gui:1.6` (`evaluation/results/video_bio_oracle.json`).
 - **Agent protocol:** `cua-agent` + `openai/deepseek-v4-1-flash-1214-261214`,
