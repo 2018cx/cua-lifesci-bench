@@ -1,0 +1,53 @@
+{
+  "rows": [
+    {
+      "Field": "Field01",
+      "N_Objects": 22.0,
+      "Mean_Area_um2": 38.0114,
+      "Density_per_mm2": 1342.773
+    },
+    {
+      "Field": "Field02",
+      "N_Objects": 27.0,
+      "Mean_Area_um2": 58.5554,
+      "Density_per_mm2": 975.118
+    },
+    {
+      "Field": "Field03",
+      "N_Objects": 25.0,
+      "Mean_Area_um2": 9.7429,
+      "Density_per_mm2": 3611.548
+    },
+    {
+      "Field": "Field04",
+      "N_Objects": 21.0,
+      "Mean_Area_um2": 5.2054,
+      "Density_per_mm2": 5126.953
+    }
+  ],
+  "field_counts": {
+    "Field01": 22,
+    "Field02": 27,
+    "Field03": 25,
+    "Field04": 21
+  },
+  "pixel_sizes": {
+    "Field01": 0.5,
+    "Field02": 0.65,
+    "Field03": 0.325,
+    "Field04": 0.25
+  },
+  "roi_counts": {
+    "Field01": 22,
+    "Field02": 27,
+    "Field03": 25,
+    "Field04": 21
+  },
+  "roi_mean_area": {
+    "Field01": 38.01136363636363,
+    "Field02": 58.55537037037037,
+    "Field03": 9.74285,
+    "Field04": 5.205357142857143
+  },
+  "variant": "scale"
+}

@@ -1,8 +1,0 @@
-Created `output/mr_summary.ods` with:
-
-- Data sorted by `p` ascending
-- Red conditional formatting for rows with `p < 0.05`
-- Embedded OR scatter chart with lower/upper confidence-limit error bars
-- Hidden helper sheet for chart coordinates and error values
-
-Validated the ODS ZIP structure, XML well-formedness, embedded chart object, and conditional formatting definition.

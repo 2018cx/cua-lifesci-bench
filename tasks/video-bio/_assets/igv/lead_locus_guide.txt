@@ -1,0 +1,7 @@
+lead_rsid=rs136152
+lead_pos=36655261
+lead_ref=C
+lead_alt=T
+lead_info_af=0.9998
+lead_info_dp=18321
+review_locus=22:36653761-36656761

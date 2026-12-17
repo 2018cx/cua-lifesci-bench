@@ -1,4 +1,0 @@
-Created and validated `output/sabgal_results.csv` with:
-
-- `Area`: 262,144
-- `%Area`: 15.000 (39,321 positive pixels)

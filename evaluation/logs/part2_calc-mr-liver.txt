@@ -1,3 +1,0 @@
-== running calc-mr-liver
-{"workdir": "calc-mr-liver", "score": 1.0, "pass": true, "produced": ["mr_summary.ods"], "seconds": 473.1}
-wrote evaluation/results/part2_calc-mr-liver.json

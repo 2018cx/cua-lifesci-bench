@@ -1,3 +1,0 @@
-== running cytoscape-senescence
-{"workdir": "cytoscape-senescence", "score": 0.0, "pass": false, "produced": [], "seconds": 420.0}
-wrote evaluation/results/part_cytoscape-senescence.json

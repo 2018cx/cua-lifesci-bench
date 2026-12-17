@@ -1,0 +1,309 @@
+{
+  "valid_fields": [
+    "Field01",
+    "Field02",
+    "Field03",
+    "Field04",
+    "Field05",
+    "Field06",
+    "Field07",
+    "Field08"
+  ],
+  "excluded": [
+    {
+      "field": "Field09",
+      "condition": "DrugX_10nM",
+      "reason": "out_of_focus"
+    },
+    {
+      "field": "Field10",
+      "condition": "Vehicle",
+      "reason": "empty_field"
+    }
+  ],
+  "metadata": {
+    "Field01": {
+      "well": "B03",
+      "condition": "Vehicle",
+      "replicate": 1,
+      "pixel_size": 0.65
+    },
+    "Field02": {
+      "well": "B04",
+      "condition": "DrugX_10nM",
+      "replicate": 1,
+      "pixel_size": 0.65
+    },
+    "Field03": {
+      "well": "B05",
+      "condition": "DrugX_100nM",
+      "replicate": 1,
+      "pixel_size": 0.65
+    },
+    "Field04": {
+      "well": "B06",
+      "condition": "DrugY_1uM",
+      "replicate": 1,
+      "pixel_size": 0.65
+    },
+    "Field05": {
+      "well": "C03",
+      "condition": "Vehicle",
+      "replicate": 2,
+      "pixel_size": 0.65
+    },
+    "Field06": {
+      "well": "C04",
+      "condition": "DrugX_10nM",
+      "replicate": 2,
+      "pixel_size": 0.65
+    },
+    "Field07": {
+      "well": "C05",
+      "condition": "DrugX_100nM",
+      "replicate": 2,
+      "pixel_size": 0.325
+    },
+    "Field08": {
+      "well": "C06",
+      "condition": "DrugY_1uM",
+      "replicate": 2,
+      "pixel_size": 0.65
+    },
+    "Field09": {
+      "well": "D04",
+      "condition": "DrugX_10nM",
+      "replicate": 3,
+      "pixel_size": 0.65
+    },
+    "Field10": {
+      "well": "D03",
+      "condition": "Vehicle",
+      "replicate": 3,
+      "pixel_size": 0.65
+    }
+  },
+  "fields": {
+    "Field01": {
+      "well": "B03",
+      "condition": "Vehicle",
+      "replicate": 1,
+      "pixel_size": 0.65,
+      "n": 70,
+      "mean_area": 138.6524,
+      "sd_area": 35.1944,
+      "mean_gfp": 9605.0063,
+      "mean_rfp": 29486.8181,
+      "mean_ratio": 0.32623,
+      "sd_ratio": 0.125274,
+      "sem_ratio": 0.014973,
+      "positive_count": 0,
+      "positive_pct": 0.0
+    },
+    "Field02": {
+      "well": "B04",
+      "condition": "DrugX_10nM",
+      "replicate": 1,
+      "pixel_size": 0.65,
+      "n": 69,
+      "mean_area": 143.9562,
+      "sd_area": 36.3185,
+      "mean_gfp": 24954.619,
+      "mean_rfp": 30378.6912,
+      "mean_ratio": 0.820995,
+      "sd_ratio": 0.28515,
+      "sem_ratio": 0.034328,
+      "positive_count": 15,
+      "positive_pct": 21.7391
+    },
+    "Field03": {
+      "well": "B05",
+      "condition": "DrugX_100nM",
+      "replicate": 1,
+      "pixel_size": 0.65,
+      "n": 71,
+      "mean_area": 143.4774,
+      "sd_area": 37.8549,
+      "mean_gfp": 47638.2421,
+      "mean_rfp": 30753.4074,
+      "mean_ratio": 1.571496,
+      "sd_ratio": 0.281574,
+      "sem_ratio": 0.033417,
+      "positive_count": 69,
+      "positive_pct": 97.1831
+    },
+    "Field04": {
+      "well": "B06",
+      "condition": "DrugY_1uM",
+      "replicate": 1,
+      "pixel_size": 0.65,
+      "n": 77,
+      "mean_area": 142.4264,
+      "sd_area": 37.3547,
+      "mean_gfp": 5828.1809,
+      "mean_rfp": 29846.7578,
+      "mean_ratio": 0.19405,
+      "sd_ratio": 0.058054,
+      "sem_ratio": 0.006616,
+      "positive_count": 0,
+      "positive_pct": 0.0
+    },
+    "Field05": {
+      "well": "C03",
+      "condition": "Vehicle",
+      "replicate": 2,
+      "pixel_size": 0.65,
+      "n": 80,
+      "mean_area": 146.0266,
+      "sd_area": 37.6323,
+      "mean_gfp": 11790.6702,
+      "mean_rfp": 29733.1832,
+      "mean_ratio": 0.397245,
+      "sd_ratio": 0.155127,
+      "sem_ratio": 0.017344,
+      "positive_count": 0,
+      "positive_pct": 0.0
+    },
+    "Field06": {
+      "well": "C04",
+      "condition": "DrugX_10nM",
+      "replicate": 2,
+      "pixel_size": 0.65,
+      "n": 69,
+      "mean_area": 140.4659,
+      "sd_area": 38.8878,
+      "mean_gfp": 28935.7979,
+      "mean_rfp": 29339.7355,
+      "mean_ratio": 0.989318,
+      "sd_ratio": 0.342541,
+      "sem_ratio": 0.041237,
+      "positive_count": 25,
+      "positive_pct": 36.2319
+    },
+    "Field07": {
+      "well": "C05",
+      "condition": "DrugX_100nM",
+      "replicate": 2,
+      "pixel_size": 0.325,
+      "n": 64,
+      "mean_area": 134.2362,
+      "sd_area": 40.9959,
+      "mean_gfp": 49529.7988,
+      "mean_rfp": 30647.2631,
+      "mean_ratio": 1.63273,
+      "sd_ratio": 0.246362,
+      "sem_ratio": 0.030795,
+      "positive_count": 63,
+      "positive_pct": 98.4375
+    },
+    "Field08": {
+      "well": "C06",
+      "condition": "DrugY_1uM",
+      "replicate": 2,
+      "pixel_size": 0.65,
+      "n": 75,
+      "mean_area": 138.1124,
+      "sd_area": 38.4405,
+      "mean_gfp": 7285.6334,
+      "mean_rfp": 29771.8334,
+      "mean_ratio": 0.245952,
+      "sd_ratio": 0.080824,
+      "sem_ratio": 0.009333,
+      "positive_count": 0,
+      "positive_pct": 0.0
+    }
+  },
+  "conditions": {
+    "Vehicle": {
+      "Condition": "Vehicle",
+      "N_Fields": 2,
+      "N_Nuclei": 150,
+      "Mean_Normalized_GFP": 0.3617,
+      "SD_Field_Means": 0.0502,
+      "SEM_Field_Means": 0.0355,
+      "Fold_vs_Vehicle": 1.0,
+      "Positive_Pct": 0.0,
+      "fields": [
+        "Field01",
+        "Field05"
+      ]
+    },
+    "DrugX_10nM": {
+      "Condition": "DrugX_10nM",
+      "N_Fields": 2,
+      "N_Nuclei": 138,
+      "Mean_Normalized_GFP": 0.9052,
+      "SD_Field_Means": 0.119,
+      "SEM_Field_Means": 0.0842,
+      "Fold_vs_Vehicle": 2.5026,
+      "Positive_Pct": 28.99,
+      "fields": [
+        "Field02",
+        "Field06"
+      ]
+    },
+    "DrugX_100nM": {
+      "Condition": "DrugX_100nM",
+      "N_Fields": 2,
+      "N_Nuclei": 135,
+      "Mean_Normalized_GFP": 1.6021,
+      "SD_Field_Means": 0.0433,
+      "SEM_Field_Means": 0.0306,
+      "Fold_vs_Vehicle": 4.4294,
+      "Positive_Pct": 97.78,
+      "fields": [
+        "Field03",
+        "Field07"
+      ]
+    },
+    "DrugY_1uM": {
+      "Condition": "DrugY_1uM",
+      "N_Fields": 2,
+      "N_Nuclei": 152,
+      "Mean_Normalized_GFP": 0.22,
+      "SD_Field_Means": 0.0367,
+      "SEM_Field_Means": 0.026,
+      "Fold_vs_Vehicle": 0.6082,
+      "Positive_Pct": 0.0,
+      "fields": [
+        "Field04",
+        "Field08"
+      ]
+    }
+  },
+  "total_cells": 575,
+  "figure": {
+    "width": 1280,
+    "height": 420,
+    "panel_size": 320,
+    "panel_y": 90,
+    "conditions": [
+      "Vehicle",
+      "DrugX_10nM",
+      "DrugX_100nM",
+      "DrugY_1uM"
+    ],
+    "panels": [
+      {
+        "condition": "Vehicle",
+        "x": 0,
+        "label": "Vehicle"
+      },
+      {
+        "condition": "DrugX_10nM",
+        "x": 320,
+        "label": "DrugX 10nM"
+      },
+      {
+        "condition": "DrugX_100nM",
+        "x": 640,
+        "label": "DrugX 100nM"
+      },
+      {
+        "condition": "DrugY_1uM",
+        "x": 960,
+        "label": "DrugY 1uM"
+      }
+    ]
+  }
+}

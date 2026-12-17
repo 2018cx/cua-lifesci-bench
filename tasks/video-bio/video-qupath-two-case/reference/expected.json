@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "Case02": {
+      "case_id": "P02",
+      "image": "Case02",
+      "tissue": "Tumor",
+      "marker": "Ki67",
+      "pixel_size": 0.5,
+      "tissue_area_um2": 44187.663,
+      "cells": 190,
+      "positive": 59,
+      "negative": 131,
+      "positive_pct": 31.0526,
+      "mean_dab_all": 0.16761,
+      "mean_dab_positive": 0.43767,
+      "mean_dab_negative": 0.04598,
+      "mean_nucleus_area": 50.7882,
+      "mean_hematoxylin": 0.38745,
+      "qc_status": "pass",
+      "qc_reason": "-"
+    },
+    "Case03": {
+      "case_id": "P03",
+      "image": "Case03",
+      "tissue": "Normal",
+      "marker": "Ki67",
+      "pixel_size": 0.5,
+      "tissue_area_um2": 44434.79,
+      "cells": 192,
+      "positive": 19,
+      "negative": 173,
+      "positive_pct": 9.8958,
+      "mean_dab_all": 0.08571,
+      "mean_dab_positive": 0.45187,
+      "mean_dab_negative": 0.0455,
+      "mean_nucleus_area": 50.7448,
+      "mean_hematoxylin": 0.44558,
+      "qc_status": "pass",
+      "qc_reason": "-"
+    }
+  }
+}
