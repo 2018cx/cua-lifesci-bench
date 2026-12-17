@@ -170,6 +170,73 @@ Image 1.5 adds QuPath 0.6.0 built from upstream v0.6.0 source for Linux aarch64 
 `manifests/gui_flagship_tasks.json`, and `evaluation/results/gui_flagship_oracle.json`.
 
 <!-- video-gui-only-benchmark -->
+## 🎬 LifeSci-VideoBench 1.0 (Initial Release): Can Frontier GUI Agents Complete Complex Life-Science Tasks?
+
+![Oracle](https://img.shields.io/badge/Oracle-20%2F20%20reward%3D1.0-brightgreen)
+![GUI-only](https://img.shields.io/badge/GUI--only-lifesci--gui%3A1.6-blue)
+![Tasks](https://img.shields.io/badge/tasks-20-6f42c1)
+![Offline tests](https://img.shields.io/badge/offline%20tests-74%20passing-success)
+![Paper](https://img.shields.io/badge/paper-LaTeX%20%2B%20PDF-orange)
+
+**Research question.** Can today's frontier GUI agents complete complex, multi-application life-science workflows end-to-end when they must operate through the graphical interface alone? Existing scientific CUA evaluations often check only final artifacts, allowing terminal or scripting shortcuts that conflate coding ability with GUI competence.
+
+**LifeSci-VideoBench 1.0** is our initial-release answer: a strict GUI-only benchmark derived from **9 public Bilibili life-science tutorials** through a manifest-driven video-to-task pipeline (**20 time-indexed segments**, **60 evidence keyframes**, **20 task candidates**, **20 native cua-bench tasks** under `tasks/video-bio/` and `tasks/gui-flagship/`), covering ImageJ/Fiji, IGV, QuPath 0.6.0, PyMOL, GIMP 2.10 and LibreOffice Calc/Writer. Terminal emulators, launchers and run dialogs are removed, a process watcher zeroes any terminal violation, and pure-script VCF/PDB computations are replaced by GUI reference tables. All 20 tasks pass their Oracle (reward 1.0); in the preliminary strict GUI-only agent snapshot, the frontier agent earns **0 full passes** on the evaluated tasks despite spending the full 3-hour budget inside visible GUI applications—a qualitative failure of interaction efficiency and long-horizon state tracking rather than artifact plausibility.
+
+![Pipeline](docs/video_paper/figures/pipeline_figure.png)
+![Portfolio](docs/video_paper/figures/portfolio_figure.png)
+
+### Strict GUI-only enforcement
+
+- New image **`localhost:5000/lifesci-gui:1.6`**: removes `xfce4-terminal`/`xterm` and other terminal emulators, terminal desktop entries, terminal/run-dialog shortcuts and terminal dock launchers; adds QuPath/ImageJ/IGV/PyMOL/GIMP/LibreOffice desktop entries.
+- Every task setup starts an out-of-band process watcher (`/usr/local/sbin/gui_only_watch.sh`); any terminal process is logged and the checker returns **reward 0**.
+- Pure-script VCF/PDB statistics were replaced by pre-parsed GUI input tables (`variant_table.csv`, `loci_targets.csv`, `sample_stats.csv`, `structure_stats_1eve.csv`, `pocket_residues_*.csv`) so tasks run through visible application interfaces and Calc/Writer.
+- Source videos are used only locally for workflow analysis/provenance and are not redistributed; task inputs are deterministic synthetic/open assets.
+
+### Results snapshot
+
+![Strict GUI-only benchmark snapshot](evaluation/results/video_bio_benchmark_scores.png)
+
+- **Real-sandbox Oracle:** **20/20 reward = 1.0** in fresh local `runc` containers on `lifesci-gui:1.6` (`evaluation/results/video_bio_oracle.json`).
+- **Offline tests:** 74 pytest checks passing (`tasks/video-bio`, `tasks/gui-flagship`, manifests).
+- **`cua-agent` + `openai/deepseek-v4-1-flash-1214-261214`:** 3-hour wall-clock cap per task, unlimited steps (`--max-steps 1000000`), up to 12-way concurrency.
+  - **Current release snapshot:** **8/20 tasks evaluated**, all reward **0.0** (mean 0.000, median 0.000, full-pass 0/20); **12 tasks** are in progress or queued for infrastructure retry. Evaluated runs spent the three-hour budget in visible GUI applications (Thunar, ImageJ, GIMP, IGV, LibreOffice, Java GUI) with no terminal process; trajectories contain roughly 200 model steps per run.
+  - Snapshot frozen at `evaluation/results/video_bio_benchmark.json` / `.csv`; the remaining batch continues in the background and will update this snapshot when complete.
+
+### Release artifacts
+
+- **Paper (LaTeX + PDF):** `docs/video_paper/main.tex`, `docs/video_paper/main.pdf`
+- **Benchmark overview video (H.264, 1080p):** `evaluation/videos/video_bio_benchmark_overview_h264.mp4`
+- **Tiny GUI-only timelapse videos (~80–175 KB each):** `evaluation/videos/timelapse_*_h264.mp4`
+- **Figures:** `docs/video_paper/figures/` (pipeline, portfolio, oracle runtimes, benchmark status)
+- **Hugging Face dataset mirror:** https://huggingface.co/datasets/scalingX/cua-lifesci-video-bench
+- **Provenance manifests:** `manifests/segments.jsonl` (20 segments), `manifests/task_candidates.jsonl` (20 candidates), `manifests/video_pipeline_stats.json`
+
+### Task table
+
+| Task | Source BVID | Oracle | Agent (snapshot) |
+|---|---|---:|---:|
+| `video-imagej-cell-count` | BV1W6CEY6E7q | 1.0 | 0.000 |
+| `video-imagej-intensity-area` | BV1Xi4y1e77Z | 1.0 | infra retry |
+| `video-imagej-roi-intensity` | BV1uNZDBNEkB | 1.0 | in progress |
+| `video-fiji-batch-threshold` | BV1ok4y1m7Ca | 1.0 | 0.000 |
+| `video-imagej-scale-density` | BV1ok4y1m7Ca | 1.0 | infra retry |
+| `video-imagej-channel-ratio` | BV1Xi4y1e77Z | 1.0 | in progress |
+| `video-imagej-colony-confluence` | BV1ok4y1m7Ca | 1.0 | in progress |
+| `video-igv-lead-locus` | BV1RF411E7KM | 1.0 | 0.000 |
+| `video-igv-region-summary` | BV1WMsBzZEXT | 1.0 | in progress |
+| `video-igv-multi-locus-panel` | BV16J411s7Gf | 1.0 | 0.000 |
+| `video-qupath-single-case` | BV1z9JGzYEMd | 1.0 | infra retry |
+| `video-qupath-two-case` | BV1z9JGzYEMd | 1.0 | in progress |
+| `video-qupath-qc-exclusion` | BV1z9JGzYEMd | 1.0 | infra retry |
+| `video-pymol-clean-1eve` | BV1JPV7e3EUu | 1.0 | in progress |
+| `video-pymol-pocket-1eve` | BV1JPV7e3EUu | 1.0 | infra retry |
+| `video-pymol-pocket-1p5e` | BV1JPV7e3EUu | 1.0 | in progress |
+| `video-gimp-fluorescence-panel` | BV1uNZDBNEkB | 1.0 | 0.000 |
+| `video-igv-chr22-review` | BV1RF411E7KM | 1.0 | 0.000 |
+| `imagej-fluor-batch-report` | BV1ok4y1m7Ca | 1.0 | 0.000 |
+| `qupath-ihc-full-workflow` | BV1z9JGzYEMd | 1.0 | 0.000 |
+
+
 ## 🎬 Video-derived strict GUI-only benchmark (20 tasks)
 
 ![Oracle](https://img.shields.io/badge/Oracle-20%2F20%20reward%3D1.0-brightgreen)
