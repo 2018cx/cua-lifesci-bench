@@ -71,8 +71,8 @@ artifact plausibility from genuine GUI capability.
 | Score/status snapshot | `evaluation/results/video_bio_benchmark_scores.png` |
 | Provenance manifests | `manifests/segments.jsonl`, `manifests/task_candidates.jsonl`, `manifests/video_pipeline_stats.json` |
 | Evidence keyframes | `evaluation/video_frames/` |
-| Hugging Face dataset mirror | https://huggingface.co/datasets/scalingX/cua-lifesci-video-bench |
-| GitHub repository | https://github.com/scalingx666-ai/cua-lifesci-bench |
+| Hugging Face dataset mirror | https://huggingface.co/datasets/scalingX/LifeScience-Med-CUABench |
+| GitHub repository | https://github.com/scalingx666-ai/LifeScience-Med-CUABench |
 
 Source videos are used only locally for workflow analysis and provenance and are **not
 redistributed**; task inputs are deterministic synthetic or open assets.

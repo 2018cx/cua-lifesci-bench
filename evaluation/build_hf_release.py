@@ -135,7 +135,7 @@ This dataset contains **20 native cua-bench GUI tasks** extracted from **9 publi
 - **Agent benchmark (preliminary snapshot):** `cua-agent` + `openai/deepseek-v4-1-flash-1214-261214`, {bud_txt} wall-clock cap per task, unlimited steps, {bench.get('concurrency','-')}-way concurrency; **{bench.get('n_evaluated', len(rewards))}/{bench.get('n_tasks', 20)} tasks evaluated**, mean reward **{mean_r:.4f}**, {nonzero}/{len(rewards)} non-zero tasks; **{bench.get('n_in_progress', 0)} tasks** in progress or awaiting infrastructure retry.
 - **Paper:** `paper/main.pdf` (LaTeX source `paper/main.tex`)
 - **Video:** `video/video_bio_benchmark_overview_h264.mp4`
-- **Code:** https://github.com/scalingx666-ai/cua-lifesci-bench
+- **Code:** https://github.com/scalingx666-ai/LifeScience-Med-CUABench
 
 ## Tasks
 

@@ -98,8 +98,8 @@ artifact plausibility from genuine GUI capability.
 | Score/status snapshot | {c('evaluation/results/video_bio_benchmark_scores.png')} |
 | Provenance manifests | {c('manifests/segments.jsonl')}, {c('manifests/task_candidates.jsonl')}, {c('manifests/video_pipeline_stats.json')} |
 | Evidence keyframes | {c('evaluation/video_frames/')} |
-| Hugging Face dataset mirror | https://huggingface.co/datasets/scalingX/cua-lifesci-video-bench |
-| GitHub repository | https://github.com/scalingx666-ai/cua-lifesci-bench |
+| Hugging Face dataset mirror | https://huggingface.co/datasets/scalingX/LifeScience-Med-CUABench |
+| GitHub repository | https://github.com/scalingx666-ai/LifeScience-Med-CUABench |
 
 Source videos are used only locally for workflow analysis and provenance and are **not
 redistributed**; task inputs are deterministic synthetic or open assets.
@@ -154,7 +154,7 @@ rep = ['# LifeScience-Med CUABench 1.0 (Initial Release) — Report', '',
        '- **Paper:** ' + c('docs/video_paper/main.tex') + ' + ' + c('docs/video_paper/main.pdf'),
        '- **Videos:** ' + c('evaluation/videos/video_bio_benchmark_overview_h264.mp4') + '; timelapses ' + c('evaluation/videos/timelapse_*_h264.mp4'),
        '- **Chart:** ' + c('evaluation/results/video_bio_benchmark_scores.png'),
-       '- **Hugging Face:** https://huggingface.co/datasets/scalingX/cua-lifesci-video-bench', '',
+       '- **Hugging Face:** https://huggingface.co/datasets/scalingX/LifeScience-Med-CUABench', '',
        '## Oracle results', '', '| Task | run_id | reward | seconds |', '|---|---|---|---|']
 for r in oracle['results']:
     rep.append(f"| {r['task']} | {r.get('run_id')} | {r.get('reward')} | {r.get('seconds')} |")

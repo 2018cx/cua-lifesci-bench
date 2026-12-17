@@ -65,7 +65,7 @@ def slide_title(data):
         x += w + 16
     d.text((98, 700), 'Real-sandbox Oracle: 20 / 20  reward = 1.0  ·  strict GUI-only', font=font(32, True), fill=GREEN)
     d.text((98, 760), 'Benchmark: cua-agent + deepseek · 3 h wall-clock cap · unlimited steps · 8 concurrent', font=font(27), fill=TEXT)
-    d.text((98, 970), 'scalingX  ·  github.com/scalingx666-ai/cua-lifesci-bench  ·  huggingface.co/datasets/scalingX/cua-lifesci-video-bench', font=font(22), fill=MUTED)
+    d.text((98, 970), 'scalingX  ·  github.com/scalingx666-ai/LifeScience-Med-CUABench  ·  huggingface.co/datasets/scalingX/LifeScience-Med-CUABench', font=font(22), fill=MUTED)
     return img
 
 def slide_pipeline():
@@ -211,8 +211,8 @@ def slide_outro():
     d.rectangle([0, 0, W, 10], fill=ACCENT)
     d.text((90, 250), 'Artifacts', font=font(58, True), fill=TEXT)
     lines = [
-        ('GitHub', 'github.com/scalingx666-ai/cua-lifesci-bench'),
-        ('Hugging Face', 'huggingface.co/datasets/scalingX/cua-lifesci-video-bench'),
+        ('GitHub', 'github.com/scalingx666-ai/LifeScience-Med-CUABench'),
+        ('Hugging Face', 'huggingface.co/datasets/scalingX/LifeScience-Med-CUABench'),
         ('Paper (LaTeX + PDF)', 'docs/video_paper/main.tex  ·  docs/video_paper/main.pdf'),
         ('Task packages', 'tasks/video-bio/ (18)  +  tasks/gui-flagship/ (2)'),
         ('Provenance', 'manifests/segments.jsonl  ·  manifests/task_candidates.jsonl'),

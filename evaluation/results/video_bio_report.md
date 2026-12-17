@@ -9,7 +9,7 @@
 - **Paper:** `docs/video_paper/main.tex` + `docs/video_paper/main.pdf`
 - **Videos:** `evaluation/videos/video_bio_benchmark_overview_h264.mp4`; timelapses `evaluation/videos/timelapse_*_h264.mp4`
 - **Chart:** `evaluation/results/video_bio_benchmark_scores.png`
-- **Hugging Face:** https://huggingface.co/datasets/scalingX/cua-lifesci-video-bench
+- **Hugging Face:** https://huggingface.co/datasets/scalingX/LifeScience-Med-CUABench
 
 ## Oracle results
 

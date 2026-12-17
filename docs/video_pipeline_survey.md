@@ -21,7 +21,7 @@ GUI-video 数据挖掘工作。
 2. **重要提醒（领域差异）**：生成式视频数据管线里的常见过滤（去文字密集、低美学分、低运动量）
    对 GUI 教程视频恰恰是**反向的**——GUI 画面文字多、美学分低、运动少。CUA 排序 rubric 必须重写：
    屏幕共享/光标可见、目标软件匹配、步骤可切分、旁白/字幕质量、文字清晰度、可任务化、合规。
-3. 对 `cua-lifesci-bench`，建议先做 v0 轻量脚本链（yt-dlp 元数据搜索 → 光标/GUI 筛选 →
+3. 对 `LifeScience-Med CUABench`，建议先做 v0 轻量脚本链（yt-dlp 元数据搜索 → 光标/GUI 筛选 →
    Qwen3-VL 打分 → 场景/动作切分 + ASR + OCR + 关键帧/动作叙述 → 落 JSON manifest），
    用 `Data-Juicer` 的 YAML 形态固化算子；等量级上来再考虑 NeMo/Cosmos Curator。
 
@@ -205,7 +205,7 @@ GUI 相关性、软件匹配、可任务化、安全/合规）→ `embedding` / 
 
 ---
 
-## 5. 针对 cua-lifesci-bench 的推荐落地组合
+## 5. 针对 LifeScience-Med CUABench 的推荐落地组合
 
 **v0（几百条视频，CPU/少量 GPU 即可）：**
 

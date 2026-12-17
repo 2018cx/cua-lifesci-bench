@@ -121,7 +121,7 @@ def main():
 {\normalsize\bfseries LifeScience-Med CUABench 1.0 --- Initial Release}\\[8pt]
 \textbf{Can Frontier CUA Agents Complete Complex Life-Science Tasks?}
 }
-\author{scalingX\\\small\url{https://github.com/scalingx666-ai/cua-lifesci-bench}}
+\author{scalingX\\\small\url{https://github.com/scalingx666-ai/LifeScience-Med-CUABench}}
 \date{December 2026}
 \begin{document}
 \maketitle
@@ -235,7 +235,7 @@ Our preliminary answer to the title question is \emph{not yet}. Frontier models 
 
 \section{Reproducibility and Artifact Release}
 \label{sec:release}
-All task packages, provenance manifests, expected outputs, oracle results, benchmark snapshot, paper source/PDF and videos are released in the GitHub repository \url{https://github.com/scalingx666-ai/cua-lifesci-bench} and mirrored as a Hugging Face dataset at \url{https://huggingface.co/datasets/scalingX/cua-lifesci-video-bench}. Key commands:
+All task packages, provenance manifests, expected outputs, oracle results, benchmark snapshot, paper source/PDF and videos are released in the GitHub repository \url{https://github.com/scalingx666-ai/LifeScience-Med-CUABench} and mirrored as a Hugging Face dataset at \url{https://huggingface.co/datasets/scalingX/LifeScience-Med-CUABench}. Key commands:
 {\small
 \begin{verbatim}
 pytest -q tasks/video-bio tasks/gui-flagship
