@@ -1,0 +1,6 @@
+Image,CaseID,Tissue,Marker,PixelSize_um,qc_status,qc_reason
+images/Case01.tif,P01,Tumor,Ki67,0.5,pass,-
+images/Case02.tif,P02,Tumor,Ki67,0.5,pass,-
+images/Case03.tif,P03,Normal,Ki67,0.5,pass,-
+images/Case04.tif,P04,Tumor,Ki67,0.5,pass,-
+images/Case05.tif,P05,Tumor,Ki67,0.5,fail,empty_field

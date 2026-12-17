@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-16",
+  "image": "localhost:5000/lifesci-gui:1.5",
+  "runtime": "local-runc",
+  "results": [
+    {
+      "task": "imagej-fluor-batch-report",
+      "run_id": "a188c975",
+      "reward": 1,
+      "seconds": 46,
+      "status": "passed"
+    },
+    {
+      "task": "qupath-ihc-full-workflow",
+      "run_id": "7fdc61bd",
+      "reward": 1,
+      "seconds": 47,
+      "status": "passed"
+    }
+  ]
+}

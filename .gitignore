@@ -13,3 +13,7 @@ manifests/*.log
 *.bbl
 *.blg
 docs/paper/*.log
+evaluation/logs/
+evaluation/video_bio_dataset/
+release/
+evaluation/video_bio_resume_dataset_*/

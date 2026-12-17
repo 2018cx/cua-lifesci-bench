@@ -1,0 +1,32 @@
+{
+  "variant": "region",
+  "regions": [
+    {
+      "name": "Region1",
+      "start": 36647140,
+      "end": 36653272,
+      "N_Variants": 228,
+      "N_SNP": 224,
+      "N_INDEL": 4,
+      "Mean_AF": 0.015
+    },
+    {
+      "name": "Region2",
+      "start": 36653272,
+      "end": 36659404,
+      "N_Variants": 250,
+      "N_SNP": 241,
+      "N_INDEL": 9,
+      "Mean_AF": 0.0704
+    },
+    {
+      "name": "Region3",
+      "start": 36659404,
+      "end": 36665539,
+      "N_Variants": 265,
+      "N_SNP": 259,
+      "N_INDEL": 6,
+      "Mean_AF": 0.0658
+    }
+  ]
+}

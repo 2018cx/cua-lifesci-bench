@@ -1,0 +1,43 @@
+{
+  "rows": [
+    {
+      "Field": "Field01",
+      "N_Objects": 24.0,
+      "Mean_Area": 34.8229,
+      "Mean_Circ": 0.9703
+    },
+    {
+      "Field": "Field02",
+      "N_Objects": 17.0,
+      "Mean_Area": 38.1912,
+      "Mean_Circ": 0.9634
+    },
+    {
+      "Field": "Field03",
+      "N_Objects": 26.0,
+      "Mean_Area": 35.5769,
+      "Mean_Circ": 0.9669
+    }
+  ],
+  "field_counts": {
+    "Field01": 24,
+    "Field02": 17,
+    "Field03": 26
+  },
+  "pixel_sizes": {
+    "Field01": 0.5,
+    "Field02": 0.5,
+    "Field03": 0.5
+  },
+  "roi_counts": {
+    "Field01": 24,
+    "Field02": 17,
+    "Field03": 26
+  },
+  "roi_mean_area": {
+    "Field01": 34.822916666666664,
+    "Field02": 38.19117647058823,
+    "Field03": 35.57692307692308
+  },
+  "variant": "count"
+}

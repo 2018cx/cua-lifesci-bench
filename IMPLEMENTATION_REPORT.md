@@ -170,3 +170,26 @@ PyMOL 打 `patch_pymol.py` 兼容 Python 3.12 无 `imp` 模块问题），推送
 - 已用 `tasks/paper-bio/` 下 10 个多方法复杂任务替换并删除旧 `tasks/repo-bio/` 10 个任务；每个任务 5 个离线测试（共 50 个）全部通过。
 - 任务：vs-fixed-budget-benchmark、qsar-ecfp4-calibration、plip-literature-interactions、plip-halogen-interactions、vina-redock-1eve-plip、vina-redock-1p5e-plip、vina-redock-1acj-plip、mcs-virtual-screening-ppar、mcs-virtual-screening-herg、qsar-egfr-herg-multitarget。
 - 镜像 `lifesci-gui:1.4` 加入 RDKit 2026.9.3、PLIP 3.0.1、Open Babel、AutoDock Vina 1.2.5；全部 10 个任务真实沙箱 oracle reward=1.0（19–44s），结果 `evaluation/results/paper_bio_oracle.json`；来源清单 `manifests/paper_task_sources.json`。
+
+## 16. GUI-first 超难旗舰任务（2 个，2026-12-16）
+
+- 按用户「真实 GUI-first、多应用、长时程、能难倒前沿模型」要求新增
+  `tasks/gui-flagship/` 两个旗舰任务，与现有 `tasks/paper-bio/` 10 个任务并存：
+  1. `imagej-fluor-batch-report`：10 视野×3 通道 16-bit 荧光 TIFF（8 个 QC-pass、
+     2 个 QC-fail，混合 0.65/0.325 µm/px 标定、575 个细胞）；ImageJ 逐视野分割/ROI/
+     三通道测量 → Calc 公式工作簿+图表 → GIMP 多面板分层 XCF/PNG → Writer 报告+嵌入图。
+  2. `qupath-ihc-full-workflow`：5 例 H-DAB Ki67 IHC 合成病理图（4 个有效病例共 767
+     细胞，阳性 338；Case05 empty_field 排除）；QuPath 0.6.0 项目/组织检测/细胞检测/
+     DAB 0.30 二分类/项目 summary 原生状态/测量 CSV/逐例 GeoJSON → Calc 公式工作簿+
+     图表 → Writer 报告+QuPath 覆盖图。
+- 镜像升级到 `localhost:5000/lifesci-gui:1.5`：从上游 v0.6.0 源码为 Linux aarch64
+  构建 QuPath 0.6.0（JavaFX 23 arm64、OpenCV natives，`/opt/qupath/bin/QuPath`），
+  并加入 `python3-uno`；Dockerfile/补丁在 `images/lifesci-gui/`。
+- 两个任务均实现严格原生格式 checker（ImageJ ROI 多边形面积、ODS 公式缓存值与图表、
+  GIMP XCF 图层/偏移/文字 parasite、PNG 像素通道统计、QuPath project data/summary.json
+  /GeoJSON 组织面积与 DAB 分类、ODT 表格/文本/嵌入图），并带负向单测。
+- 全量 pytest 通过；真实 cua-bench 沙箱（`--runtime runc`）oracle：
+  `imagej-fluor-batch-report` run `a188c975` reward=1.0（46s）；
+  `qupath-ihc-full-workflow` run `7fdc61bd` reward=1.0（47s）。结果见
+  `evaluation/results/gui_flagship_oracle.json`，说明见
+  `tasks/gui-flagship/README.md`。

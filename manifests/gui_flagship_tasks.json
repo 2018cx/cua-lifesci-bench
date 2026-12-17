@@ -1,0 +1,87 @@
+{
+  "tasks": [
+    {
+      "slug": "imagej-fluor-batch-report",
+      "path": "tasks/gui-flagship/imagej-fluor-batch-report",
+      "image": "localhost:5000/lifesci-gui:1.5",
+      "software": [
+        "ImageJ/Fiji 1.54g",
+        "LibreOffice Calc",
+        "LibreOffice Writer",
+        "GIMP 2.10"
+      ],
+      "data": "deterministic synthetic 16-bit multichannel fluorescence TIFFs (10 fields x 3 channels), field_metadata.csv, qc_flags.csv",
+      "generator": "tasks/gui-flagship/imagej-fluor-batch-report/assets/build_assets.py",
+      "oracle_scripts": [
+        "tasks/gui-flagship/imagej-fluor-batch-report/assets/oracle_prepare_outputs.py",
+        "tasks/gui-flagship/imagej-fluor-batch-report/assets/oracle_libreoffice.py"
+      ],
+      "deliverables": [
+        "out/imagej/<Field>_{DAPI,GFP,RFP}.csv",
+        "out/imagej/<Field>_nuclei.zip",
+        "out/fluorescence_analysis.ods",
+        "out/fluorescence_figure.xcf",
+        "out/fluorescence_figure.png",
+        "out/fluorescence_report.odt"
+      ],
+      "native_checks": [
+        "ImageJ ROI polygon area vs CSV",
+        "ODS formulas/chart",
+        "XCF layer structure",
+        "PNG panel channel stats",
+        "ODT table/text/embedded figure"
+      ],
+      "oracle": {
+        "run_id": "a188c975",
+        "reward": 1,
+        "seconds": 46
+      }
+    },
+    {
+      "slug": "qupath-ihc-full-workflow",
+      "path": "tasks/gui-flagship/qupath-ihc-full-workflow",
+      "image": "localhost:5000/lifesci-gui:1.5",
+      "software": [
+        "QuPath 0.6.0",
+        "LibreOffice Calc",
+        "LibreOffice Writer"
+      ],
+      "data": "deterministic synthetic brightfield H-DAB IHC TIFFs (5 cases, 0.5 um/px), cases.csv",
+      "generator": "tasks/gui-flagship/qupath-ihc-full-workflow/assets/build_assets.py",
+      "oracle_scripts": [
+        "tasks/gui-flagship/qupath-ihc-full-workflow/assets/qupath/create_project.groovy",
+        "tasks/gui-flagship/qupath-ihc-full-workflow/assets/qupath/analyze.groovy",
+        "tasks/gui-flagship/qupath-ihc-full-workflow/assets/qupath/export_measurements.groovy",
+        "tasks/gui-flagship/qupath-ihc-full-workflow/assets/oracle_prepare_outputs.py",
+        "tasks/gui-flagship/qupath-ihc-full-workflow/assets/oracle_libreoffice.py"
+      ],
+      "deliverables": [
+        "out/ihc_project/project.qpproj (+data/<entryID>/summary.json, data.qpdata)",
+        "out/exports/ihc_measurements.csv",
+        "out/exports/geojson/Case01..04.geojson",
+        "out/ihc_summary.ods",
+        "out/qupath_overlay.png",
+        "out/ihc_report.odt"
+      ],
+      "native_checks": [
+        "qpproj JSON + per-entry summary.json class counts",
+        "GeoJSON tissue area/cell classes/DAB",
+        "QuPath measurements CSV",
+        "ODS formulas/chart",
+        "ODT table/embedded figure"
+      ],
+      "oracle": {
+        "run_id": "7fdc61bd",
+        "reward": 1,
+        "seconds": 47
+      }
+    }
+  ],
+  "workflow_inspiration_videos": [
+    "BV1W6CEY6E7q",
+    "BV1Xi4y1e77Z",
+    "BV1ok4y1m7Ca",
+    "BV1z9JGzYEMd"
+  ],
+  "note": "Videos were used only for local workflow analysis and are not redistributed; all task data are synthetic and generated deterministically."
+}
